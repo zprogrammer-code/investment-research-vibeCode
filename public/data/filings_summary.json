@@ -1,0 +1,503 @@
+{
+  "lastUpdated": "2026-08-27T11:57:16.620931",
+  "tickers": {
+    "MSFT": [
+      {
+        "date": "2026-07-29",
+        "form": "10-K",
+        "ticker": "MSFT",
+        "sections": {
+          "business": {
+            "length": 224,
+            "preview": "Business   &#160;   3   &#160;         &#160;   &#160;   &#160;       &#160;   &#160;   &#160;   &#160;   Information about our Executive Officers   &#160;   12   &#160;         &#160;   &#160;   &#160;       &#160;   &#160;",
+            "capexHighlights": []
+          },
+          "controls": {
+            "length": 8452,
+            "preview": "ITEM 9A. CONTROLS AND PROCEDURES Under the supervision and with the participation of our management, including the Chief Executive Officer and Chief Financial Officer, we have evaluated the effectiveness of our disclosure controls and procedures as r",
+            "capexHighlights": []
+          },
+          "financials": {
+            "length": 3366,
+            "preview": "financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. &#9744; Indicate by check mark whether any of those error corrections are restatements that required a recover",
+            "capexHighlights": []
+          },
+          "risk_factors": {
+            "length": 90,
+            "preview": "Risk Factors   &#160;   14   &#160;         &#160;   &#160;   &#160;       &#160;   &#160;",
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2026-07-29_10-K_MSFT_cleaned.txt",
+          "2026-07-29_10-K_MSFT_collapsed.txt",
+          "2026-07-29_10-K_MSFT_section_business.txt",
+          "2026-07-29_10-K_MSFT_section_controls.txt",
+          "2026-07-29_10-K_MSFT_section_financials.txt",
+          "2026-07-29_10-K_MSFT_section_risk_factors.txt"
+        ]
+      },
+      {
+        "date": "2026-07-29",
+        "form": "8-K",
+        "ticker": "MSFT",
+        "sections": {
+          "earnings": {
+            "length": 1658,
+            "preview": "Item 2.02.   Results of Operations and Financial Condition     On July 29, 2026, Microsoft Corporation issued a press release announcing its financial results for the fiscal quarter and year ended June 30, 2026. A copy of the press release is furnish",
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2026-07-29_8-K_MSFT_cleaned.txt",
+          "2026-07-29_8-K_MSFT_collapsed.txt",
+          "2026-07-29_8-K_MSFT_section_earnings.txt"
+        ]
+      },
+      {
+        "date": "2026-06-05",
+        "form": "8-K",
+        "ticker": "MSFT",
+        "sections": {},
+        "files": [
+          "2026-06-05_8-K_MSFT_cleaned.txt",
+          "2026-06-05_8-K_MSFT_collapsed.txt"
+        ]
+      },
+      {
+        "date": "2026-04-29",
+        "form": "10-Q",
+        "ticker": "MSFT",
+        "sections": {
+          "controls": {
+            "length": 466,
+            "preview": "Item 4.   Controls and Procedures   48         &#160;   &#160;   &#160;   &#160;       PART II.   OTHER INFORMATION   &#160;         &#160;   &#160;   &#160;   &#160;         Item 1.   Legal Proceedings   49         &#160;   &#160;   &#160;   &#160;",
+            "capexHighlights": []
+          },
+          "financials": {
+            "length": 1041,
+            "preview": "Item 1.   Financial Statements   &#160;         &#160;   &#160;   &#160;   &#160;           a)   Income Statements for the Three and Nine Months Ended March 31, 2026 and 2025   3         &#160;   &#160;   &#160;   &#160;         &#160;   b)   Compreh",
+            "capexHighlights": []
+          },
+          "risk_factors": {
+            "length": 70,
+            "preview": "Item 1A.   Risk Factors   49         &#160;   &#160;   &#160;   &#160;",
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2026-04-29_10-Q_MSFT_cleaned.txt",
+          "2026-04-29_10-Q_MSFT_collapsed.txt",
+          "2026-04-29_10-Q_MSFT_section_controls.txt",
+          "2026-04-29_10-Q_MSFT_section_financials.txt",
+          "2026-04-29_10-Q_MSFT_section_risk_factors.txt"
+        ]
+      },
+      {
+        "date": "2025-07-30",
+        "form": "10-K",
+        "ticker": "MSFT",
+        "sections": {
+          "business": {
+            "length": 224,
+            "preview": "Business   &#160;   3   &#160;         &#160;   &#160;   &#160;       &#160;   &#160;   &#160;   &#160;   Information about our Executive Officers   &#160;   14   &#160;         &#160;   &#160;   &#160;       &#160;   &#160;",
+            "capexHighlights": []
+          },
+          "controls": {
+            "length": 7284,
+            "preview": "ITEM 9A. CONTROLS AND PROCEDURES Under the supervision and with the participation of our management, including the Chief Executive Officer and Chief Financial Officer, we have evaluated the effectiveness of our disclosure controls and procedures as r",
+            "capexHighlights": []
+          },
+          "financials": {
+            "length": 3366,
+            "preview": "financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. &#9744; Indicate by check mark whether any of those error corrections are restatements that required a recover",
+            "capexHighlights": []
+          },
+          "risk_factors": {
+            "length": 90,
+            "preview": "Risk Factors   &#160;   16   &#160;         &#160;   &#160;   &#160;       &#160;   &#160;",
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2025-07-30_10-K_MSFT_cleaned.txt",
+          "2025-07-30_10-K_MSFT_collapsed.txt",
+          "2025-07-30_10-K_MSFT_section_business.txt",
+          "2025-07-30_10-K_MSFT_section_controls.txt",
+          "2025-07-30_10-K_MSFT_section_financials.txt",
+          "2025-07-30_10-K_MSFT_section_risk_factors.txt"
+        ]
+      }
+    ],
+    "GOOG": [
+      {
+        "date": "2026-08-10",
+        "form": "8-K",
+        "ticker": "GOOG",
+        "sections": {
+          "other_events": {
+            "length": 4194,
+            "preview": "Other Events. Alphabet Inc. U.S. Dollar-Denominated Senior Notes Offering On August&#160;10, 2026, Alphabet Inc. (&#8220;Alphabet&#8221;) closed its underwritten public offering of $25&#160;billion aggregate principal amount of U.S. dollar-denominate",
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2026-08-10_8-K_GOOG_cleaned.txt",
+          "2026-08-10_8-K_GOOG_collapsed.txt",
+          "2026-08-10_8-K_GOOG_section_other_events.txt"
+        ]
+      },
+      {
+        "date": "2026-07-23",
+        "form": "10-Q",
+        "ticker": "GOOG",
+        "sections": {
+          "controls": {
+            "length": 19489,
+            "preview": "ITEM 4. CONTROLS AND PROCEDURES Evaluation of Disclosure Controls and Procedures Our management, with the participation of our chief executive officer and chief financial officer, evaluated the effectiveness of our disclosure controls and procedures",
+            "capexHighlights": [
+              "We have invested and expect to significantly expand our investment in property and equipment, including our technical infrastructure, and we expect these assets to benefit our business over their estimated useful lives.",
+              "These include certain financial guarantees, such as backstops to support the build-out of third-party data centers and power infrastructure."
+            ]
+          },
+          "financials": {
+            "length": 121395,
+            "preview": "ITEM 1. FINANCIAL STATEMENTS Alphabet Inc. CONSOLIDATED BALANCE SHEETS (in millions, except per share amounts) As of December 31, 2025 As of June 30, 2026 (unaudited) Assets Current assets: Cash and cash equivalents $ 30,708 &#160; $ 55,911 &#160; Ma",
+            "capexHighlights": [
+              "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
+              "These services provide access to solutions such as artificial intelligence (AI) offerings including our enterprise AI infrastructure, Vertex AI platform, and Gemini Enterprise; cybersecurity offerings; and data and analytics solutions."
+            ]
+          },
+          "mdna": {
+            "length": 176634,
+            "preview": "Management's Discussion and Analysis of Financial Condition and Results of Operations\" in this Quarterly Report on Form 10-Q and Part I, Item 1A, &#8220;Risk Factors&#8221; in our Annual Report on Form 10-K for the fiscal year ended December&#160;31,",
+            "capexHighlights": [
+              "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
+              "These services provide access to solutions such as artificial intelligence (AI) offerings including our enterprise AI infrastructure, Vertex AI platform, and Gemini Enterprise; cybersecurity offerings; and data and analytics solutions."
+            ]
+          },
+          "risk_factors": {
+            "length": 16711,
+            "preview": "ITEM 1A. RISK FACTORS &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; Our operations and financial results are subject to various risks and uncertainties, including but not limited to those described i",
+            "capexHighlights": [
+              "We have invested and expect to significantly expand our investment in property and equipment, including our technical infrastructure, and we expect these assets to benefit our business over their estimated useful lives.",
+              "These include certain financial guarantees, such as backstops to support the build-out of third-party data centers and power infrastructure."
+            ]
+          }
+        },
+        "files": [
+          "2026-07-23_10-Q_GOOG_cleaned.txt",
+          "2026-07-23_10-Q_GOOG_collapsed.txt",
+          "2026-07-23_10-Q_GOOG_section_controls.txt",
+          "2026-07-23_10-Q_GOOG_section_financials.txt",
+          "2026-07-23_10-Q_GOOG_section_mdna.txt",
+          "2026-07-23_10-Q_GOOG_section_risk_factors.txt"
+        ]
+      },
+      {
+        "date": "2026-07-22",
+        "form": "8-K",
+        "ticker": "GOOG",
+        "sections": {
+          "earnings": {
+            "length": 1557,
+            "preview": "Item 2.02. &#160;&#160;&#160;&#160;Results of Operations and Financial Condition. On July&#160;22, 2026, Alphabet Inc. (&#8220; Alphabet &#8221; or the &#8220; Company &#8221;) is issuing a press release and holding a conference call regarding its fi",
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2026-07-22_8-K_GOOG_cleaned.txt",
+          "2026-07-22_8-K_GOOG_collapsed.txt",
+          "2026-07-22_8-K_GOOG_section_earnings.txt"
+        ]
+      },
+      {
+        "date": "2026-06-11",
+        "form": "8-K",
+        "ticker": "GOOG",
+        "sections": {},
+        "files": [
+          "2026-06-11_8-K_GOOG_cleaned.txt",
+          "2026-06-11_8-K_GOOG_collapsed.txt"
+        ]
+      },
+      {
+        "date": "2026-04-30",
+        "form": "10-Q",
+        "ticker": "GOOG",
+        "sections": {
+          "controls": {
+            "length": 8721,
+            "preview": "ITEM 4. CONTROLS AND PROCEDURES Evaluation of Disclosure Controls and Procedures Our management, with the participation of our chief executive officer and chief financial officer, evaluated the effectiveness of our disclosure controls and procedures",
+            "capexHighlights": [
+              "We have invested and expect to significantly expand our investment in property and equipment, including our technical infrastructure, and we expect these assets to benefit our business over their estimated useful lives.",
+              "These include certain financial guarantees, such as backstops to support the build-out of third-party data centers and power infrastructure."
+            ]
+          },
+          "financials": {
+            "length": 88733,
+            "preview": "ITEM 1. FINANCIAL STATEMENTS Alphabet Inc. CONSOLIDATED BALANCE SHEETS (in millions, except par value per share amounts) As of December 31, 2025 As of March 31, 2026 (unaudited) Assets Current assets: Cash and cash equivalents $ 30,708 &#160; $ 38,06",
+            "capexHighlights": [
+              "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
+              "We also enter into derivatives as a result of agreements with certain third parties to backstop certain payment obligations related to data centers, which we account for as credit derivatives."
+            ]
+          },
+          "mdna": {
+            "length": 139138,
+            "preview": "Management's Discussion and Analysis of Financial Condition and Results of Operations\" in this Quarterly Report on Form 10-Q and Part I, Item 1A, &#8220;Risk Factors&#8221; in our Annual Report on Form 10-K for the fiscal year ended December&#160;31,",
+            "capexHighlights": [
+              "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
+              "We also enter into derivatives as a result of agreements with certain third parties to backstop certain payment obligations related to data centers, which we account for as credit derivatives."
+            ]
+          },
+          "risk_factors": {
+            "length": 6272,
+            "preview": "ITEM 1A. RISK FACTORS &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; Our operations and financial results are subject to various risks and uncertainties, including but not limited to those described i",
+            "capexHighlights": [
+              "We have invested and expect to significantly expand our investment in property and equipment, including our technical infrastructure, and we expect these assets to benefit our business over their estimated useful lives.",
+              "These include certain financial guarantees, such as backstops to support the build-out of third-party data centers and power infrastructure."
+            ]
+          }
+        },
+        "files": [
+          "2026-04-30_10-Q_GOOG_cleaned.txt",
+          "2026-04-30_10-Q_GOOG_collapsed.txt",
+          "2026-04-30_10-Q_GOOG_section_controls.txt",
+          "2026-04-30_10-Q_GOOG_section_financials.txt",
+          "2026-04-30_10-Q_GOOG_section_mdna.txt",
+          "2026-04-30_10-Q_GOOG_section_risk_factors.txt"
+        ]
+      },
+      {
+        "date": "2026-02-05",
+        "form": "10-K",
+        "ticker": "GOOG",
+        "sections": {
+          "business": {
+            "length": 26,
+            "preview": "Item 1 \"Business;\" Part I,",
+            "capexHighlights": []
+          },
+          "controls": {
+            "length": 5416,
+            "preview": "ITEM 9A. CONTROLS AND PROCEDURES Evaluation of Disclosure Controls and Procedures Our management, with the participation of our chief executive officer and chief financial officer, evaluated the effectiveness of our disclosure controls and procedures",
+            "capexHighlights": []
+          },
+          "financials": {
+            "length": 141029,
+            "preview": "ITEM 8. FINANCIAL STATEMENTS AND SUPPLEMENTARY DATA Alphabet Inc. INDEX TO CONSOLIDATED FINANCIAL STATEMENTS &#160; Page Reports of Independent Registered Public Accounting Firm (PCAOB ID: 42 ) 45 Financial Statements: Consolidated Balance Sheets 48",
+            "capexHighlights": [
+              "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments and goodwill; income taxes; inventory; and useful lives of property and equipment, among others.",
+              "Property and Equipment Property and equipment is comprised of technical infrastructure, office space, corporate and other assets currently in service, and assets not yet in service."
+            ]
+          },
+          "mdna": {
+            "length": 138358,
+            "preview": "Management's Discussion and Analysis of Financial Condition and Results of Operations.\" These forward-looking statements are based on current expectations and assumptions that are subject to risks and uncertainties, which could cause our actual resul",
+            "capexHighlights": [
+              "We are focused on driving efficiencies in our data centers, allowing us to leverage our technical infrastructure to deliver our products and services at an increasing scale while simultaneously enabling world-class research and model development.",
+              "&#8226; AI-optimized Infrastructure: runs on our Cloud, at the edge, or in customers' data centers."
+            ]
+          },
+          "risk_factors": {
+            "length": 92123,
+            "preview": "Item 1A Risk Factors of this Annual Report on Form 10-K. Culture and Workforce Our people are critical for our continued success, so we work hard to create an environment where employees can have fulfilling careers and perform at a high level. We off",
+            "capexHighlights": [
+              "We have invested and expect to significantly expand our investment in property and equipment, including our technical infrastructure, and we expect these assets to benefit our business over their estimated useful lives.",
+              "A significant supply interruption that affects us or our vendors could delay critical data center or network infrastructure upgrades or expansions and delay consumer product availability."
+            ]
+          }
+        },
+        "files": [
+          "2026-02-05_10-K_GOOG_cleaned.txt",
+          "2026-02-05_10-K_GOOG_collapsed.txt",
+          "2026-02-05_10-K_GOOG_section_business.txt",
+          "2026-02-05_10-K_GOOG_section_controls.txt",
+          "2026-02-05_10-K_GOOG_section_financials.txt",
+          "2026-02-05_10-K_GOOG_section_mdna.txt",
+          "2026-02-05_10-K_GOOG_section_risk_factors.txt"
+        ]
+      }
+    ],
+    "AMZN": [
+      {
+        "date": "2026-07-31",
+        "form": "10-Q",
+        "ticker": "AMZN",
+        "sections": {
+          "controls": {
+            "length": 201345,
+            "preview": "Controls and Procedures 37 PART&#160;II. OTHER INFORMATION Item&#160;1. Legal Proceedings 38 Item&#160;1A. Risk Factors 38 Item&#160;2. Unregistered Sales of Equity Securities and Use of Proceeds 50 Item&#160;3. Defaults Upon Senior Securities 50 Ite",
+            "capexHighlights": [
+              "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in &#8220; Property and equipment, net &#8221; and were $ 55.6 billion as of December&#160;31, 2025 and June&#160;30, 2026.",
+              "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets."
+            ]
+          },
+          "financials": {
+            "length": 201769,
+            "preview": "Financial Statements 3 Consolidated Statements of Cash Flows 3 Consolidated Statements of Operations 4 Consolidated Statements of Comprehensive Income 5 Consolidated Balance Sheets 6 Notes to Consolidated Financial Statements 7 Item&#160;2. Managemen",
+            "capexHighlights": [
+              "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in &#8220; Property and equipment, net &#8221; and were $ 55.6 billion as of December&#160;31, 2025 and June&#160;30, 2026.",
+              "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets."
+            ]
+          },
+          "risk_factors": {
+            "length": 201238,
+            "preview": "Risk Factors 38 Item&#160;2. Unregistered Sales of Equity Securities and Use of Proceeds 50 Item&#160;3. Defaults Upon Senior Securities 50 Item&#160;4. Mine Safety Disclosures 50 Item&#160;5. Other Information 50 Item&#160;6. Exhibits 51 Signatures",
+            "capexHighlights": [
+              "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in &#8220; Property and equipment, net &#8221; and were $ 55.6 billion as of December&#160;31, 2025 and June&#160;30, 2026.",
+              "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets."
+            ]
+          }
+        },
+        "files": [
+          "2026-07-31_10-Q_AMZN_cleaned.txt",
+          "2026-07-31_10-Q_AMZN_collapsed.txt",
+          "2026-07-31_10-Q_AMZN_section_controls.txt",
+          "2026-07-31_10-Q_AMZN_section_financials.txt",
+          "2026-07-31_10-Q_AMZN_section_risk_factors.txt"
+        ]
+      },
+      {
+        "date": "2026-07-30",
+        "form": "8-K",
+        "ticker": "AMZN",
+        "sections": {
+          "earnings": {
+            "length": 1491,
+            "preview": "RESULTS OF OPERATIONS AND FINANCIAL CONDITION. 3 ITEM&#160;9.01.&#160;&#160;FINANCIAL STATEMENTS AND EXHIBITS. 3 SIGNATURES 4 EXHIBIT 99.1 EXHIBIT 99.2 Table of Contents ITEM&#160;2.02.&#160;&#160;RESULTS OF OPERATIONS AND FINANCIAL CONDITION. On Jul",
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2026-07-30_8-K_AMZN_cleaned.txt",
+          "2026-07-30_8-K_AMZN_collapsed.txt",
+          "2026-07-30_8-K_AMZN_section_earnings.txt"
+        ]
+      },
+      {
+        "date": "2026-07-09",
+        "form": "8-K",
+        "ticker": "AMZN",
+        "sections": {
+          "other_events": {
+            "length": 48,
+            "preview": "ITEM 8.01. OTHER EVENTS.   3     &#160;   &#160;",
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2026-07-09_8-K_AMZN_cleaned.txt",
+          "2026-07-09_8-K_AMZN_collapsed.txt",
+          "2026-07-09_8-K_AMZN_section_other_events.txt"
+        ]
+      },
+      {
+        "date": "2026-06-12",
+        "form": "8-K",
+        "ticker": "AMZN",
+        "sections": {
+          "other_events": {
+            "length": 50,
+            "preview": "ITEM 8.01. OTHER EVENTS.   3       &#160;   &#160;",
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2026-06-12_8-K_AMZN_cleaned.txt",
+          "2026-06-12_8-K_AMZN_collapsed.txt",
+          "2026-06-12_8-K_AMZN_section_other_events.txt"
+        ]
+      },
+      {
+        "date": "2026-06-10",
+        "form": "8-K",
+        "ticker": "AMZN",
+        "sections": {},
+        "files": [
+          "2026-06-10_8-K_AMZN_cleaned.txt",
+          "2026-06-10_8-K_AMZN_collapsed.txt"
+        ]
+      },
+      {
+        "date": "2026-04-30",
+        "form": "10-Q",
+        "ticker": "AMZN",
+        "sections": {
+          "controls": {
+            "length": 182311,
+            "preview": "Controls and Procedures 35 PART&#160;II. OTHER INFORMATION Item&#160;1. Legal Proceedings 36 Item&#160;1A. Risk Factors 36 Item&#160;2. Unregistered Sales of Equity Securities and Use of Proceeds 48 Item&#160;3. Defaults Upon Senior Securities 48 Ite",
+            "capexHighlights": [
+              "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in &#8220; Property and equipment, net &#8221; and were $ 55.6 billion and $ 56.4 billion as of December&#160;31, 2025 and March&#160;31, 2026.",
+              "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets."
+            ]
+          },
+          "financials": {
+            "length": 182735,
+            "preview": "Financial Statements 3 Consolidated Statements of Cash Flows 3 Consolidated Statements of Operations 4 Consolidated Statements of Comprehensive Income 5 Consolidated Balance Sheets 6 Notes to Consolidated Financial Statements 7 Item&#160;2. Managemen",
+            "capexHighlights": [
+              "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in &#8220; Property and equipment, net &#8221; and were $ 55.6 billion and $ 56.4 billion as of December&#160;31, 2025 and March&#160;31, 2026.",
+              "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets."
+            ]
+          },
+          "risk_factors": {
+            "length": 182204,
+            "preview": "Risk Factors 36 Item&#160;2. Unregistered Sales of Equity Securities and Use of Proceeds 48 Item&#160;3. Defaults Upon Senior Securities 48 Item&#160;4. Mine Safety Disclosures 48 Item&#160;5. Other Information 48 Item&#160;6. Exhibits 49 Signatures",
+            "capexHighlights": [
+              "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in &#8220; Property and equipment, net &#8221; and were $ 55.6 billion and $ 56.4 billion as of December&#160;31, 2025 and March&#160;31, 2026.",
+              "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets."
+            ]
+          }
+        },
+        "files": [
+          "2026-04-30_10-Q_AMZN_cleaned.txt",
+          "2026-04-30_10-Q_AMZN_collapsed.txt",
+          "2026-04-30_10-Q_AMZN_section_controls.txt",
+          "2026-04-30_10-Q_AMZN_section_financials.txt",
+          "2026-04-30_10-Q_AMZN_section_risk_factors.txt"
+        ]
+      },
+      {
+        "date": "2026-02-06",
+        "form": "10-K",
+        "ticker": "AMZN",
+        "sections": {
+          "business": {
+            "length": 10,
+            "preview": "Business 3",
+            "capexHighlights": []
+          },
+          "controls": {
+            "length": 278751,
+            "preview": "Controls and Procedures 72 Item&#160;9B. Other Information 74 Item&#160;9C. Disclosure Regarding Foreign Jurisdictions that Prevent Inspections 74 PART&#160;III Item&#160;10. Directors, Executive Officers, and Corporate Governance 74 Item&#160;11. Ex",
+            "capexHighlights": [
+              "As we continue to add fulfillment and data center capability or add new businesses with different requirements, our fulfillment and data center networks become increasingly complex and operating them becomes more challenging.",
+              "We also rely on a significant number of personnel to operate our stores, fulfillment network, and data centers and carry out our other operations."
+            ]
+          },
+          "financials": {
+            "length": 293749,
+            "preview": "financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. &#9744; Indicate by check mark whether any of those error corrections are restatements that required a recover",
+            "capexHighlights": [
+              "As we continue to add fulfillment and data center capability or add new businesses with different requirements, our fulfillment and data center networks become increasingly complex and operating them becomes more challenging.",
+              "We also rely on a significant number of personnel to operate our stores, fulfillment network, and data centers and carry out our other operations."
+            ]
+          },
+          "risk_factors": {
+            "length": 23,
+            "preview": "Item 1A. Risk Factors 6",
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2026-02-06_10-K_AMZN_cleaned.txt",
+          "2026-02-06_10-K_AMZN_collapsed.txt",
+          "2026-02-06_10-K_AMZN_section_business.txt",
+          "2026-02-06_10-K_AMZN_section_controls.txt",
+          "2026-02-06_10-K_AMZN_section_financials.txt",
+          "2026-02-06_10-K_AMZN_section_risk_factors.txt"
+        ]
+      }
+    ]
+  }
+}

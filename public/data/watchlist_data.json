@@ -1,0 +1,283 @@
+{
+  "lastUpdated": "2026-08-27T11:57:16.564174",
+  "totalTracked": 8,
+  "tickers": [
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corp.",
+      "cik": "0000789019",
+      "sector": "Technology / Cloud & AI",
+      "category": "Cloud Hyperscaler / Mag 7",
+      "latestFilingDate": "2026-07-29",
+      "latestForm": "10-K",
+      "hasProcessedFilings": true,
+      "filingsCount": 5,
+      "recentFilings": [
+        {
+          "date": "2026-07-29",
+          "form": "10-K",
+          "availableSections": [
+            "business",
+            "controls",
+            "financials",
+            "risk_factors"
+          ],
+          "filesCount": 6
+        },
+        {
+          "date": "2026-07-29",
+          "form": "8-K",
+          "availableSections": [
+            "earnings"
+          ],
+          "filesCount": 3
+        },
+        {
+          "date": "2026-06-05",
+          "form": "8-K",
+          "availableSections": [],
+          "filesCount": 2
+        },
+        {
+          "date": "2026-04-29",
+          "form": "10-Q",
+          "availableSections": [
+            "controls",
+            "financials",
+            "risk_factors"
+          ],
+          "filesCount": 5
+        },
+        {
+          "date": "2025-07-30",
+          "form": "10-K",
+          "availableSections": [
+            "business",
+            "controls",
+            "financials",
+            "risk_factors"
+          ],
+          "filesCount": 6
+        }
+      ],
+      "metrics": {
+        "revenueRunRate": 123.6,
+        "rpo": 392.0,
+        "customSilicon": 4,
+        "latestCapex": 19.0
+      }
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet Inc.",
+      "cik": "0001652044",
+      "sector": "Technology / AI & Cloud",
+      "category": "Cloud Hyperscaler / Mag 7",
+      "latestFilingDate": "2026-08-10",
+      "latestForm": "8-K",
+      "hasProcessedFilings": true,
+      "filingsCount": 6,
+      "recentFilings": [
+        {
+          "date": "2026-08-10",
+          "form": "8-K",
+          "availableSections": [
+            "other_events"
+          ],
+          "filesCount": 3
+        },
+        {
+          "date": "2026-07-23",
+          "form": "10-Q",
+          "availableSections": [
+            "controls",
+            "financials",
+            "mdna",
+            "risk_factors"
+          ],
+          "filesCount": 6
+        },
+        {
+          "date": "2026-07-22",
+          "form": "8-K",
+          "availableSections": [
+            "earnings"
+          ],
+          "filesCount": 3
+        },
+        {
+          "date": "2026-06-11",
+          "form": "8-K",
+          "availableSections": [],
+          "filesCount": 2
+        },
+        {
+          "date": "2026-04-30",
+          "form": "10-Q",
+          "availableSections": [
+            "controls",
+            "financials",
+            "mdna",
+            "risk_factors"
+          ],
+          "filesCount": 6
+        }
+      ],
+      "metrics": {
+        "revenueRunRate": 80.1,
+        "rpo": 460.0,
+        "customSilicon": 24,
+        "latestCapex": 13.2
+      }
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon.com, Inc.",
+      "cik": "0001018724",
+      "sector": "Technology / Cloud & E-commerce",
+      "category": "Cloud Hyperscaler / Mag 7",
+      "latestFilingDate": "2026-07-31",
+      "latestForm": "10-Q",
+      "hasProcessedFilings": true,
+      "filingsCount": 7,
+      "recentFilings": [
+        {
+          "date": "2026-07-31",
+          "form": "10-Q",
+          "availableSections": [
+            "controls",
+            "financials",
+            "risk_factors"
+          ],
+          "filesCount": 5
+        },
+        {
+          "date": "2026-07-30",
+          "form": "8-K",
+          "availableSections": [
+            "earnings"
+          ],
+          "filesCount": 3
+        },
+        {
+          "date": "2026-07-09",
+          "form": "8-K",
+          "availableSections": [
+            "other_events"
+          ],
+          "filesCount": 3
+        },
+        {
+          "date": "2026-06-12",
+          "form": "8-K",
+          "availableSections": [
+            "other_events"
+          ],
+          "filesCount": 3
+        },
+        {
+          "date": "2026-06-10",
+          "form": "8-K",
+          "availableSections": [],
+          "filesCount": 2
+        }
+      ],
+      "metrics": {
+        "revenueRunRate": 150.4,
+        "rpo": 364.0,
+        "customSilicon": 14,
+        "latestCapex": 17.6
+      }
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron Technology",
+      "cik": "0000723125",
+      "sector": "Semiconductors / Memory",
+      "category": "AI Hardware & Memory",
+      "latestFilingDate": "N/A",
+      "latestForm": "N/A",
+      "hasProcessedFilings": false,
+      "filingsCount": 0,
+      "recentFilings": [],
+      "metrics": {
+        "revenueRunRate": null,
+        "rpo": null,
+        "customSilicon": null,
+        "latestCapex": null
+      }
+    },
+    {
+      "symbol": "HSAI",
+      "name": "Hesai Group",
+      "cik": "0001928267",
+      "sector": "Autonomous Vehicles / LiDAR",
+      "category": "FSD Vehicles and Robotics",
+      "latestFilingDate": "N/A",
+      "latestForm": "N/A",
+      "hasProcessedFilings": false,
+      "filingsCount": 0,
+      "recentFilings": [],
+      "metrics": {
+        "revenueRunRate": null,
+        "rpo": null,
+        "customSilicon": null,
+        "latestCapex": null
+      }
+    },
+    {
+      "symbol": "INVZ",
+      "name": "Innoviz Technologies",
+      "cik": "0001830188",
+      "sector": "Autonomous Vehicles / LiDAR",
+      "category": "FSD Vehicles and Robotics",
+      "latestFilingDate": "N/A",
+      "latestForm": "N/A",
+      "hasProcessedFilings": false,
+      "filingsCount": 0,
+      "recentFilings": [],
+      "metrics": {
+        "revenueRunRate": null,
+        "rpo": null,
+        "customSilicon": null,
+        "latestCapex": null
+      }
+    },
+    {
+      "symbol": "VXRT",
+      "name": "Vaxart, Inc.",
+      "cik": "0000072444",
+      "sector": "Biotechnology",
+      "category": "Healthcare & Biotech",
+      "latestFilingDate": "N/A",
+      "latestForm": "N/A",
+      "hasProcessedFilings": false,
+      "filingsCount": 0,
+      "recentFilings": [],
+      "metrics": {
+        "revenueRunRate": null,
+        "rpo": null,
+        "customSilicon": null,
+        "latestCapex": null
+      }
+    },
+    {
+      "symbol": "INTC",
+      "name": "Intel Corp.",
+      "cik": "0000050863",
+      "sector": "Semiconductors / Foundry",
+      "category": "Compute & Foundry",
+      "latestFilingDate": "N/A",
+      "latestForm": "N/A",
+      "hasProcessedFilings": false,
+      "filingsCount": 0,
+      "recentFilings": [],
+      "metrics": {
+        "revenueRunRate": null,
+        "rpo": null,
+        "customSilicon": null,
+        "latestCapex": null
+      }
+    }
+  ]
+}

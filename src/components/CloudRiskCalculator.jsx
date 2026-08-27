@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 
-const PROVIDERS = [
+const DEFAULT_PROVIDERS = [
   {
     id: 'gcp',
     name: 'Google Cloud',
     shortName: 'GCP',
+    ticker: 'GOOGL',
     accent: 'border-sky-500/30 bg-sky-950/20',
     metricAccent: 'text-sky-300',
     revenueRunRate: 80.1,
@@ -12,11 +13,16 @@ const PROVIDERS = [
     customSilicon: 24,
     ownedInfra: 75,
     baselineRisk: 1.2,
+    latestCapex: 13.2,
+    filingSource: '10-Q / 10-K Pipeline',
+    highlights: 'TPU v5e/v6e scaling, Gemini infrastructure expansion, deep custom silicon vertical integration.',
+    capexExcerpts: [],
   },
   {
     id: 'azure',
     name: 'Microsoft Azure',
     shortName: 'Azure',
+    ticker: 'MSFT',
     accent: 'border-cyan-500/30 bg-cyan-950/20',
     metricAccent: 'text-cyan-300',
     revenueRunRate: 123.6,
@@ -24,11 +30,16 @@ const PROVIDERS = [
     customSilicon: 4,
     ownedInfra: 45,
     baselineRisk: 2.1,
+    latestCapex: 19.0,
+    filingSource: '10-K / 10-Q Pipeline',
+    highlights: 'Aggressive AI datacenters expansion, OpenAI partner compute commitments, ramping Maia accelerator.',
+    capexExcerpts: [],
   },
   {
     id: 'aws',
     name: 'Amazon Web Services',
     shortName: 'AWS',
+    ticker: 'AMZN',
     accent: 'border-amber-500/30 bg-amber-950/20',
     metricAccent: 'text-amber-300',
     revenueRunRate: 150.4,
@@ -36,10 +47,15 @@ const PROVIDERS = [
     customSilicon: 14,
     ownedInfra: 55,
     baselineRisk: 2.6,
+    latestCapex: 17.6,
+    filingSource: '10-Q / 10-K Pipeline',
+    highlights: 'Trainium2 and Inferentia2 enterprise rollouts, multi-gigawatt power commitments, Anthropic cloud backing.',
+    capexExcerpts: [],
   },
 ];
 
-const Q1_2026_LABEL = 'Q1 2026 baseline';
+const Q1_2026_LABEL = 'SEC Pipeline Baseline';
+
 
 function formatRunwayYears(rpo, revenueRunRate) {
   if (!revenueRunRate) return '—';
@@ -103,7 +119,10 @@ function ProviderCard({ provider, metrics, isHighestRisk }) {
     >
       <header className="flex items-start justify-between gap-3 border-b border-slate-800/80 pb-4">
         <div>
-          <p className="text-xs font-medium uppercase tracking-widest text-slate-500">{Q1_2026_LABEL}</p>
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs font-bold text-emerald-400">{provider.ticker || provider.shortName}</span>
+            <span className="text-xs text-slate-500 font-mono">· {provider.filingSource || Q1_2026_LABEL}</span>
+          </div>
           <h3 className="mt-1 text-lg font-semibold text-white">{provider.shortName}</h3>
           <p className="text-xs text-slate-400">{provider.name}</p>
         </div>
@@ -122,7 +141,7 @@ function ProviderCard({ provider, metrics, isHighestRisk }) {
           </dd>
         </div>
         <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-3 py-2.5">
-          <dt className="text-[10px] font-medium uppercase tracking-wider text-slate-500">RPO</dt>
+          <dt className="text-[10px] font-medium uppercase tracking-wider text-slate-500">RPO Backlog</dt>
           <dd className={`mt-0.5 font-mono font-semibold tabular-nums ${provider.metricAccent}`}>
             ${provider.rpo}B
           </dd>
@@ -136,6 +155,13 @@ function ProviderCard({ provider, metrics, isHighestRisk }) {
           <dd className="mt-0.5 font-mono font-semibold tabular-nums text-white">{provider.ownedInfra}%</dd>
         </div>
       </dl>
+
+      {provider.latestCapex && (
+        <div className="mt-3 flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-950/40 px-3 py-2 text-xs">
+          <span className="text-slate-400">Quarterly Capex:</span>
+          <span className="font-mono font-bold text-emerald-300">${provider.latestCapex}B</span>
+        </div>
+      )}
 
       <div className="mt-5 grid gap-3">
         <div
@@ -178,20 +204,63 @@ function ProviderCard({ provider, metrics, isHighestRisk }) {
         </div>
       </div>
 
-      <p className="mt-4 text-[11px] leading-relaxed text-slate-500">
-        Leased infra exposure: {100 - provider.ownedInfra}% · Third-party silicon exposure:{' '}
-        {100 - provider.customSilicon}%
+      {provider.highlights && (
+        <p className="mt-4 text-[11px] leading-relaxed text-slate-400 bg-slate-950/50 p-2.5 rounded-lg border border-slate-800/50">
+          <span className="font-semibold text-slate-300">SEC / Infra Notes: </span>
+          {provider.highlights}
+        </p>
+      )}
+
+      {provider.capexExcerpts && provider.capexExcerpts.length > 0 && (
+        <div className="mt-3 border-t border-slate-800/60 pt-2 text-[10px] text-slate-400">
+          <span className="font-mono uppercase text-slate-500 font-semibold block mb-1">Filings Excerpt:</span>
+          <p className="italic text-slate-400 line-clamp-3">"{provider.capexExcerpts[0]}"</p>
+        </div>
+      )}
+
+      <p className="mt-3 text-[10px] leading-relaxed text-slate-500">
+        Leased infra: {100 - provider.ownedInfra}% · Third-party silicon: {100 - provider.customSilicon}%
       </p>
     </article>
   );
 }
 
 export default function CloudRiskCalculator() {
+  const [providers, setProviders] = useState(DEFAULT_PROVIDERS);
+  const [pipelineMeta, setPipelineMeta] = useState(null);
   const [nvidiaMultiplier, setNvidiaMultiplier] = useState(1);
   const [rentInflationPercent, setRentInflationPercent] = useState(0);
 
+  useEffect(() => {
+    async function loadPipelineData() {
+      try {
+        const res = await fetch('/data/cloud_metrics.json');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.providers && data.providers.length > 0) {
+            setPipelineMeta({
+              lastUpdated: data.lastUpdated,
+              baselinePeriod: data.baselinePeriod,
+              summary: data.summary,
+            });
+            // Merge loaded data with client styles
+            setProviders((prev) =>
+              data.providers.map((p) => {
+                const existing = prev.find((item) => item.id === p.id) || {};
+                return { ...existing, ...p };
+              })
+            );
+          }
+        }
+      } catch (err) {
+        console.warn('Could not load /data/cloud_metrics.json, using baseline defaults', err);
+      }
+    }
+    loadPipelineData();
+  }, []);
+
   const providerMetrics = useMemo(() => {
-    return PROVIDERS.map((provider) => {
+    return providers.map((provider) => {
       const nvidiaStrainFactor = nvidiaMultiplier - 1;
       const rentInflationFactor = rentInflationPercent / 100;
       const thirdPartySiliconExposure = 100 - provider.customSilicon;
@@ -208,7 +277,7 @@ export default function CloudRiskCalculator() {
         rentDelta,
       };
     });
-  }, [nvidiaMultiplier, rentInflationPercent]);
+  }, [providers, nvidiaMultiplier, rentInflationPercent]);
 
   const highestRiskId = useMemo(() => {
     return providerMetrics.reduce((max, current) =>
@@ -221,19 +290,32 @@ export default function CloudRiskCalculator() {
       className="mt-12 rounded-2xl border border-slate-800 bg-slate-900/40 p-5 shadow-xl shadow-slate-950/50 sm:p-8"
       aria-labelledby="cloud-risk-calculator-heading"
     >
-      <header className="max-w-3xl">
-        <p className="text-xs font-medium uppercase tracking-widest text-emerald-400">Scenario lab</p>
-        <h2
-          id="cloud-risk-calculator-heading"
-          className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl"
-        >
-          Big Three cloud risk calculator
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">
-          Model backlog runway and dynamic risk for GCP, Azure, and AWS using Q1 2026 baseline inputs. Adjust supply
-          and rent stressors to see disproportionate impact on providers with lower custom silicon share or higher
-          leased infrastructure exposure.
-        </p>
+      <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 max-w-full">
+        <div>
+          <p className="text-xs font-medium uppercase tracking-widest text-emerald-400">Scenario lab</p>
+          <h2
+            id="cloud-risk-calculator-heading"
+            className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl"
+          >
+            Big Three cloud risk calculator
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-400 max-w-3xl">
+            Model backlog runway and dynamic risk for GCP, Azure, and AWS using real-time SEC pipeline outputs. Adjust supply
+            and rent stressors to see disproportionate impact on providers with lower custom silicon share or higher
+            leased infrastructure exposure.
+          </p>
+        </div>
+        {pipelineMeta && (
+          <div className="shrink-0 bg-slate-950/80 border border-slate-800 px-3.5 py-2 rounded-xl text-right">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 flex items-center justify-end gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              SEC Pipeline Synced
+            </span>
+            <p className="text-xs font-mono text-slate-400 mt-0.5">
+              {new Date(pipelineMeta.lastUpdated).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
+            </p>
+          </div>
+        )}
       </header>
 
       <div className="mt-8 grid gap-4 lg:grid-cols-2">
@@ -269,7 +351,7 @@ export default function CloudRiskCalculator() {
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {PROVIDERS.map((provider) => {
+        {providers.map((provider) => {
           const metrics = providerMetrics.find((m) => m.id === provider.id);
           return (
             <ProviderCard
@@ -284,3 +366,4 @@ export default function CloudRiskCalculator() {
     </section>
   );
 }
+

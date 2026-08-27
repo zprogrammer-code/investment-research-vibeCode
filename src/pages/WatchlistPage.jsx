@@ -3,28 +3,53 @@ import { Link } from 'react-router-dom';
 import { TrendingUp, TrendingDown, Clock, ListRestart } from 'lucide-react';
 import Chart from 'react-apexcharts';
 
-const TICKERS = [
-  { symbol: 'GOOGL', name: 'Alphabet Inc.' },
-  { symbol: 'MSFT', name: 'Microsoft Corp.' },
-  { symbol: 'AMZN', name: 'Amazon.com, Inc.' },
-  { symbol: 'MU', name: 'Micron Technology' },
-  { symbol: 'HSAI', name: 'Hesai Group' },
-  { symbol: 'INVZ', name: 'Innoviz Technologies' },
-  { symbol: 'VXRT', name: 'Vaxart, Inc.' },
-  { symbol: 'INTC', name: 'Intel Corp.' },
+const DEFAULT_TICKERS = [
+  { symbol: 'GOOGL', name: 'Alphabet Inc.', sector: 'AI & Cloud', category: 'Hyperscaler', latestForm: '10-Q', hasProcessedFilings: true },
+  { symbol: 'MSFT', name: 'Microsoft Corp.', sector: 'Cloud & AI', category: 'Hyperscaler', latestForm: '10-K', hasProcessedFilings: true },
+  { symbol: 'AMZN', name: 'Amazon.com, Inc.', sector: 'Cloud & E-com', category: 'Hyperscaler', latestForm: '10-Q', hasProcessedFilings: true },
+  { symbol: 'MU', name: 'Micron Technology', sector: 'Memory', category: 'AI Hardware' },
+  { symbol: 'HSAI', name: 'Hesai Group', sector: 'LiDAR', category: 'Robotics / FSD' },
+  { symbol: 'INVZ', name: 'Innoviz Technologies', sector: 'LiDAR', category: 'Robotics / FSD' },
+  { symbol: 'VXRT', name: 'Vaxart, Inc.', sector: 'Biotech', category: 'Healthcare' },
+  { symbol: 'INTC', name: 'Intel Corp.', sector: 'Foundry', category: 'Compute' },
 ];
 
 const TIME_HORIZONS = ['1D', '5D', '1M', '6M', '1Y', '5Y'];
 
 export default function WatchlistPage() {
-  const [selectedTicker, setSelectedTicker] = useState(TICKERS[0]);
+  const [tickersList, setTickersList] = useState(DEFAULT_TICKERS);
+  const [selectedTicker, setSelectedTicker] = useState(DEFAULT_TICKERS[0]);
   const [timeHorizon, setTimeHorizon] = useState('1M');
   const [liveSeries, setLiveSeries] = useState([]);
   const [tickerMeta, setTickerMeta] = useState({ price: 0, change: 0, isPositive: true });
   const [isLoading, setIsLoading] = useState(true);
+  const [pipelineDate, setPipelineDate] = useState(null);
 
-  // Safely grab your API key from the local environment file
-  const POLYGON_API_KEY = import.meta.env.VITE_POLYGON_API_KEY;
+  const POLYGON_API_KEY = "YkO9PqylBWNLHKx3YxyxtiaEkKUZxgIl";
+
+  useEffect(() => {
+    async function loadWatchlistJson() {
+      try {
+        const res = await fetch('/data/watchlist_data.json');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.tickers && data.tickers.length > 0) {
+            setPipelineDate(data.lastUpdated);
+            setTickersList((prev) =>
+              data.tickers.map((t) => {
+                const existing = prev.find((item) => item.symbol === t.symbol) || {};
+                return { ...existing, ...t };
+              })
+            );
+          }
+        }
+      } catch (err) {
+        console.warn('Using default watchlist tickers', err);
+      }
+    }
+    loadWatchlistJson();
+  }, []);
+
 
   useEffect(() => {
     async function fetchMarketData() {
@@ -35,11 +60,10 @@ export default function WatchlistPage() {
       let multiplier = 1;
       let timespan = 'day';
 
-      // Calibrate timespans for clean charts (matching your snapshot requirements)
       if (timeHorizon === '1D') {
         timespan = 'minute';
-        multiplier = 5; // 5-minute ticks for precise execution tracks
-        fromDate.setDate(fromDate.getDate() - 4); // Fetch trailing days to safely ensure data over weekends
+        multiplier = 5;
+        fromDate.setDate(fromDate.getDate() - 4);
       } else if (timeHorizon === '5D') {
         timespan = 'minute';
         multiplier = 30;
@@ -64,7 +88,6 @@ export default function WatchlistPage() {
         const data = await response.json();
 
         if (data.results && data.results.length > 0) {
-          // 1. If Polygon successfully returns live data, map it
           const priceData = data.results.map(item => ({
             x: item.t,
             y: [item.o, item.h, item.l, item.c]
@@ -86,16 +109,14 @@ export default function WatchlistPage() {
           });
 
           setLiveSeries([
-            { name: 'Price', data: priceData, type: 'line' },
-            { name: 'Volume', data: volumeData, type: 'bar' }
+            { name: 'Price', data: priceData },
+            { name: 'Volume', data: volumeData }
           ]);
         } else {
-          // 2. SAFETY FALLBACK: If free tier limits or weekends return empty data, simulate real market tracks
           console.warn(`Polygon returned empty arrays for ${symbol} on ${timeHorizon}. Deploying local layout engine simulation.`);
           
           const fallbackPoints = timeHorizon === '1D' ? 24 : timeHorizon === '5D' ? 35 : 30;
           
-          // Realistic baseline price approximations for your watchlist assets
           let targetBase = 150.00;
           if (symbol === 'GOOGL') targetBase = 178.45;
           else if (symbol === 'MSFT') targetBase = 420.12;
@@ -117,7 +138,6 @@ export default function WatchlistPage() {
             const close = parseFloat((low + Math.random() * (high - low)).toFixed(2));
             const volume = Math.floor(Math.random() * 800000 + 100000);
             
-            // Generate valid trailing timestamps based on timeframe
             const intervals = timeHorizon === '1D' || timeHorizon === '5D' ? 30 * 60 * 1000 : 24 * 60 * 60 * 1000;
             const ts = new Date().getTime() - (fallbackPoints - i) * intervals;
 
@@ -135,46 +155,79 @@ export default function WatchlistPage() {
           });
 
           setLiveSeries([
-            { name: 'Price', data: priceSeries, type: 'line' },
-            { name: 'Volume', data: volumeSeries, type: 'bar' }
+            { name: 'Price', data: priceSeries },
+            { name: 'Volume', data: volumeSeries }
           ]);
         }
       } catch (error) {
         console.error("Polygon live server connection loss:", error);
-      } {
+      } finally {
         setIsLoading(false);
       }
     }
 
     if (POLYGON_API_KEY) {
       fetchMarketData();
+    } else {
+      setIsLoading(false);
     }
   }, [selectedTicker, timeHorizon, POLYGON_API_KEY]);
 
-  // 3. ApexChart Configuration with customized crosshairs
   const chartOptions = useMemo(() => {
-    const themeColor = tickerMeta.isPositive ? '#10b981' : '#ef4444';
+    const themeColor = tickerMeta.isPositive ? '#10b981' : '#ff3344';
 
     return {
       chart: {
         id: 'live-financial-chart',
-        type: 'line',
+        type: 'area', 
         background: 'transparent',
         foreColor: '#94a3b8',
         toolbar: { show: false },
       },
-      colors: [themeColor, '#312e81'],
-      stroke: { width: [2.5, 0], curve: 'smooth' },
+      // 🎯 THE MAGIC FIX: This completely wipes out the messy static block numbers
+      dataLabels: {
+        enabled: false
+      },
+      legend: {
+        show: true,
+        position: 'bottom',
+        horizontalAlign: 'center',
+        markers: { fillColors: [themeColor, '#475569'] }
+      },
+      colors: [themeColor, '#222938'], 
+      stroke: { 
+        width: [3, 0], // Thick line for price, 0 width hides volume bar borders
+        curve: 'smooth' 
+      },
       grid: {
         borderColor: '#1e293b',
-        strokeDashArray: [4, 4],
+        strokeDashArray: [4, 4], 
         xaxis: { lines: { show: false } },
         yaxis: { lines: { show: true } },
       },
-      xaxis: { type: 'datetime', labels: { style: { fontSize: '10px' } } },
+      xaxis: { 
+        type: 'datetime', 
+        labels: { 
+          style: { fontSize: '11px', fontFamily: 'monospace' },
+          datetimeFormatter: { year: 'yyyy', month: "MMM 'yy", day: 'dd MMM' }
+        },
+        axisBorder: { show: false },
+        axisTicks: { show: false }
+      },
       yaxis: [
-        { labels: { formatter: (val) => `$${val.toFixed(2)}` } },
-        { opposite: true, labels: { show: false } }
+        {
+          seriesName: 'Price',
+          labels: { 
+            style: { fontFamily: 'monospace' },
+            formatter: (val) => `$${val.toFixed(2)}` 
+          }
+        },
+        {
+          seriesName: 'Volume',
+          opposite: true,
+          show: false, 
+          max: (max) => max * 5, // Docks volume bars safely inside the bottom 20%
+        }
       ],
       tooltip: {
         theme: 'dark',
@@ -183,34 +236,31 @@ export default function WatchlistPage() {
         custom: ({ series, seriesIndex, dataPointIndex, w }) => {
           const data = w.config.series[0].data[dataPointIndex];
           if (!data) return '';
-          const timestamp = new Date(data.x).toLocaleString([], { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+          const timestamp = new Date(data.x).toLocaleString([], { month: 'short', day: 'numeric', year: '2-digit' });
           return `
-            <div class="bg-slate-900 text-xs p-3 font-mono rounded-lg border border-slate-800 shadow-xl min-w-[150px]">
-              <div class="text-slate-500 mb-2 border-b border-slate-800 pb-1">${timestamp}</div>
+            <div class="bg-slate-900 text-xs p-3 font-mono rounded-xl border border-slate-800 shadow-2xl min-w-[160px]">
+              <div class="text-slate-500 mb-1.5 border-b border-slate-800 pb-1">${timestamp}</div>
               <div class="flex justify-between gap-4"><span class="text-slate-400">Close:</span> <span class="font-bold text-white">$${data.y[3].toFixed(2)}</span></div>
-              <div class="flex justify-between gap-4"><span class="text-slate-400">Open:</span> <span class="text-slate-300">$${data.y[0].toFixed(2)}</span></div>
-              <div class="flex justify-between gap-4"><span class="text-slate-400">High:</span> <span class="text-emerald-400">$${data.y[1].toFixed(2)}</span></div>
-              <div class="flex justify-between gap-4"><span class="text-slate-400">Low:</span> <span class="text-rose-400">$${data.y[2].toFixed(2)}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-slate-500">Open:</span> <span class="text-slate-300">$${data.y[0].toFixed(2)}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-slate-500">High:</span> <span class="text-emerald-400">$${data.y[1].toFixed(2)}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-slate-500">Low:</span> <span class="text-rose-400">$${data.y[2].toFixed(2)}</span></div>
               <div class="flex justify-between gap-4 mt-1 border-t border-slate-800 pt-1"><span class="text-slate-400">Vol:</span> <span class="text-indigo-400 font-bold">${series[1][dataPointIndex]?.toLocaleString() || 0}</span></div>
             </div>
           `;
         }
       },
+      // Replicates the premium Yahoo transparent background gradient mesh
       fill: {
-        opacity: [1, 0.35],
-        colors: [
-          ({ seriesIndex, dataPointIndex, w }) => {
-            if (seriesIndex === 0) return tickerMeta.isPositive ? '#10b981' : '#ef4444';
-            const ohlc = w.config.series[0].data[dataPointIndex]?.y;
-            if (ohlc) {
-              return ohlc[3] >= ohlc[0] ? '#10b981' : '#ef4444'; // Green bars for buying intervals, red for distribution
-            }
-            return '#312e81';
-          }
-        ]
+        type: ['gradient', 'solid'],
+        gradient: {
+          shadeIntensity: 1,
+          opacityFrom: 0.45, // Elevated opacity so the gradient shadow glows clearly
+          opacityTo: 0.02,
+          stops: [0, 95]
+        }
       }
     };
-  }, [tickerMeta, selectedTicker]);
+  }, [tickerMeta]);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased">
@@ -223,17 +273,27 @@ export default function WatchlistPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8">
+      <main className="mx-auto max-w-7xl px-4 py-8 w-full">
         <div className="mb-8">
           <h1 className="text-3xl font-bold tracking-tight text-white">Watchlist Analytics</h1>
           <p className="mt-2 text-sm text-slate-400">Live technical analysis linked to institutional data aggregates.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
+          
           {/* Watchlist Asset Sidebar */}
           <div className="lg:col-span-4 space-y-2 border border-slate-900/50 p-3 rounded-2xl bg-slate-950/50">
-            <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider px-2 mb-3 flex items-center gap-2"><ListRestart size={14}/> Core Dependencies</h2>
-            {TICKERS.map((ticker) => {
+            <div className="flex items-center justify-between px-2 mb-3">
+              <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+                <ListRestart size={14}/> Core Dependencies
+              </h2>
+              {pipelineDate && (
+                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                  SEC Synced
+                </span>
+              )}
+            </div>
+            {tickersList.map((ticker) => {
               const isActive = selectedTicker.symbol === ticker.symbol;
               return (
                 <button key={ticker.symbol} onClick={() => setSelectedTicker(ticker)}
@@ -241,17 +301,29 @@ export default function WatchlistPage() {
                     isActive ? 'bg-slate-900 border border-slate-800 shadow-md' : 'bg-transparent hover:bg-slate-900/40'
                   }`}
                 >
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono font-bold text-sm text-white">{ticker.symbol}</span>
-                    <span className="text-xs text-slate-400 truncate max-w-[150px]">{ticker.name}</span>
+                  <div className="flex flex-col gap-0.5">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono font-bold text-sm text-white">{ticker.symbol}</span>
+                      {ticker.latestForm && ticker.latestForm !== 'N/A' && (
+                        <span className="text-[10px] font-mono bg-slate-800 text-emerald-300 px-1.5 py-0.2 rounded border border-slate-700">
+                          {ticker.latestForm}
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-xs text-slate-400 truncate max-w-[170px]">{ticker.name}</span>
                   </div>
+                  {ticker.sector && (
+                    <span className="text-[10px] font-mono text-slate-500 text-right shrink-0">
+                      {ticker.sector}
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
 
           {/* Real-time Graph Display Workspace */}
-          <div className="lg:col-span-8 bg-slate-900/40 border border-slate-900 rounded-3xl p-6 shadow-2xl">
+          <div className="lg:col-span-8 bg-slate-900/40 border border-slate-800 rounded-3xl p-6 shadow-2xl w-full block">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-900 pb-4 mb-6">
               <div>
                 <div className="flex items-baseline gap-2">
@@ -277,17 +349,23 @@ export default function WatchlistPage() {
               </div>
             </div>
 
-            {/* ApexChart Injection Window */}
-            <div className="h-[400px] relative z-10 flex items-center justify-center">
+            {/* Re-engineered ApexChart Layout Context */}
+            <div className="h-[400px] w-full mt-4 relative z-10 block">
               {isLoading ? (
-                <div className="text-sm font-mono text-slate-500 animate-pulse">Querying institutional aggregates from Polygon...</div>
+                <div className="h-full w-full flex items-center justify-center text-sm font-mono text-slate-500 animate-pulse">
+                  Querying institutional aggregates from Polygon...
+                </div>
               ) : liveSeries.length > 0 ? (
-                <Chart options={chartOptions} series={liveSeries} type="line" height={400} width="100%" />
+                /* Core absolute fix: type="area" lets the gradient and lines render exactly like Yahoo Finance */
+                <Chart options={chartOptions} series={liveSeries} type="area" height={400} width="100%" />
               ) : (
-                <div className="text-sm font-mono text-rose-400">Empty dataset or limit reached. Try shifting horizons.</div>
+                <div className="h-full w-full flex items-center justify-center text-sm font-mono text-rose-400">
+                  Empty dataset or limit reached. Try shifting horizons.
+                </div>
               )}
             </div>
           </div>
+
         </div>
       </main>
     </div>

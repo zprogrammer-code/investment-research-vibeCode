@@ -1,0 +1,300 @@
+{
+  "lastUpdated": "2026-08-27T11:57:16.514345",
+  "baselinePeriod": "2026 YTD Pipeline Baseline",
+  "providers": [
+    {
+      "id": "gcp",
+      "name": "Google Cloud",
+      "shortName": "GCP",
+      "ticker": "GOOGL",
+      "secTicker": "GOOG",
+      "accent": "border-sky-500/30 bg-sky-950/20",
+      "metricAccent": "text-sky-300",
+      "revenueRunRate": 80.1,
+      "rpo": 460.0,
+      "customSilicon": 24,
+      "ownedInfra": 75,
+      "baselineRisk": 1.2,
+      "latestCapex": 13.2,
+      "filingSource": "10-Q / 10-K Pipeline",
+      "highlights": "TPU v5e/v6e scaling, Gemini infrastructure expansion, deep custom silicon vertical integration.",
+      "processedFilingsCount": 6,
+      "recentFilings": [
+        {
+          "date": "2026-08-10",
+          "form": "8-K",
+          "ticker": "GOOG",
+          "sections": {
+            "other_events": {
+              "length": 4194,
+              "preview": "Other Events. Alphabet Inc. U.S. Dollar-Denominated Senior Notes Offering On August&#160;10, 2026, Alphabet Inc. (&#8220;Alphabet&#8221;) closed its underwritten public offering of $25&#160;billion aggregate principal amount of U.S. dollar-denominate",
+              "capexHighlights": []
+            }
+          },
+          "files": [
+            "2026-08-10_8-K_GOOG_cleaned.txt",
+            "2026-08-10_8-K_GOOG_collapsed.txt",
+            "2026-08-10_8-K_GOOG_section_other_events.txt"
+          ]
+        },
+        {
+          "date": "2026-07-23",
+          "form": "10-Q",
+          "ticker": "GOOG",
+          "sections": {
+            "controls": {
+              "length": 19489,
+              "preview": "ITEM 4. CONTROLS AND PROCEDURES Evaluation of Disclosure Controls and Procedures Our management, with the participation of our chief executive officer and chief financial officer, evaluated the effectiveness of our disclosure controls and procedures",
+              "capexHighlights": [
+                "We have invested and expect to significantly expand our investment in property and equipment, including our technical infrastructure, and we expect these assets to benefit our business over their estimated useful lives.",
+                "These include certain financial guarantees, such as backstops to support the build-out of third-party data centers and power infrastructure."
+              ]
+            },
+            "financials": {
+              "length": 121395,
+              "preview": "ITEM 1. FINANCIAL STATEMENTS Alphabet Inc. CONSOLIDATED BALANCE SHEETS (in millions, except per share amounts) As of December 31, 2025 As of June 30, 2026 (unaudited) Assets Current assets: Cash and cash equivalents $ 30,708 &#160; $ 55,911 &#160; Ma",
+              "capexHighlights": [
+                "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
+                "These services provide access to solutions such as artificial intelligence (AI) offerings including our enterprise AI infrastructure, Vertex AI platform, and Gemini Enterprise; cybersecurity offerings; and data and analytics solutions."
+              ]
+            },
+            "mdna": {
+              "length": 176634,
+              "preview": "Management's Discussion and Analysis of Financial Condition and Results of Operations\" in this Quarterly Report on Form 10-Q and Part I, Item 1A, &#8220;Risk Factors&#8221; in our Annual Report on Form 10-K for the fiscal year ended December&#160;31,",
+              "capexHighlights": [
+                "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
+                "These services provide access to solutions such as artificial intelligence (AI) offerings including our enterprise AI infrastructure, Vertex AI platform, and Gemini Enterprise; cybersecurity offerings; and data and analytics solutions."
+              ]
+            },
+            "risk_factors": {
+              "length": 16711,
+              "preview": "ITEM 1A. RISK FACTORS &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160; Our operations and financial results are subject to various risks and uncertainties, including but not limited to those described i",
+              "capexHighlights": [
+                "We have invested and expect to significantly expand our investment in property and equipment, including our technical infrastructure, and we expect these assets to benefit our business over their estimated useful lives.",
+                "These include certain financial guarantees, such as backstops to support the build-out of third-party data centers and power infrastructure."
+              ]
+            }
+          },
+          "files": [
+            "2026-07-23_10-Q_GOOG_cleaned.txt",
+            "2026-07-23_10-Q_GOOG_collapsed.txt",
+            "2026-07-23_10-Q_GOOG_section_controls.txt",
+            "2026-07-23_10-Q_GOOG_section_financials.txt",
+            "2026-07-23_10-Q_GOOG_section_mdna.txt",
+            "2026-07-23_10-Q_GOOG_section_risk_factors.txt"
+          ]
+        },
+        {
+          "date": "2026-07-22",
+          "form": "8-K",
+          "ticker": "GOOG",
+          "sections": {
+            "earnings": {
+              "length": 1557,
+              "preview": "Item 2.02. &#160;&#160;&#160;&#160;Results of Operations and Financial Condition. On July&#160;22, 2026, Alphabet Inc. (&#8220; Alphabet &#8221; or the &#8220; Company &#8221;) is issuing a press release and holding a conference call regarding its fi",
+              "capexHighlights": []
+            }
+          },
+          "files": [
+            "2026-07-22_8-K_GOOG_cleaned.txt",
+            "2026-07-22_8-K_GOOG_collapsed.txt",
+            "2026-07-22_8-K_GOOG_section_earnings.txt"
+          ]
+        }
+      ],
+      "capexExcerpts": [
+        "We have invested and expect to significantly expand our investment in property and equipment, including our technical infrastructure, and we expect these assets to benefit our business over their estimated useful lives.",
+        "These include certain financial guarantees, such as backstops to support the build-out of third-party data centers and power infrastructure.",
+        "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
+        "These services provide access to solutions such as artificial intelligence (AI) offerings including our enterprise AI infrastructure, Vertex AI platform, and Gemini Enterprise; cybersecurity offerings; and data and analytics solutions."
+      ]
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "shortName": "Azure",
+      "ticker": "MSFT",
+      "secTicker": "MSFT",
+      "accent": "border-cyan-500/30 bg-cyan-950/20",
+      "metricAccent": "text-cyan-300",
+      "revenueRunRate": 123.6,
+      "rpo": 392.0,
+      "customSilicon": 4,
+      "ownedInfra": 45,
+      "baselineRisk": 2.1,
+      "latestCapex": 19.0,
+      "filingSource": "10-K / 10-Q Pipeline",
+      "highlights": "Aggressive AI datacenters expansion, OpenAI partner compute commitments, ramping Maia accelerator.",
+      "processedFilingsCount": 5,
+      "recentFilings": [
+        {
+          "date": "2026-07-29",
+          "form": "10-K",
+          "ticker": "MSFT",
+          "sections": {
+            "business": {
+              "length": 224,
+              "preview": "Business   &#160;   3   &#160;         &#160;   &#160;   &#160;       &#160;   &#160;   &#160;   &#160;   Information about our Executive Officers   &#160;   12   &#160;         &#160;   &#160;   &#160;       &#160;   &#160;",
+              "capexHighlights": []
+            },
+            "controls": {
+              "length": 8452,
+              "preview": "ITEM 9A. CONTROLS AND PROCEDURES Under the supervision and with the participation of our management, including the Chief Executive Officer and Chief Financial Officer, we have evaluated the effectiveness of our disclosure controls and procedures as r",
+              "capexHighlights": []
+            },
+            "financials": {
+              "length": 3366,
+              "preview": "financial statements of the registrant included in the filing reflect the correction of an error to previously issued financial statements. &#9744; Indicate by check mark whether any of those error corrections are restatements that required a recover",
+              "capexHighlights": []
+            },
+            "risk_factors": {
+              "length": 90,
+              "preview": "Risk Factors   &#160;   14   &#160;         &#160;   &#160;   &#160;       &#160;   &#160;",
+              "capexHighlights": []
+            }
+          },
+          "files": [
+            "2026-07-29_10-K_MSFT_cleaned.txt",
+            "2026-07-29_10-K_MSFT_collapsed.txt",
+            "2026-07-29_10-K_MSFT_section_business.txt",
+            "2026-07-29_10-K_MSFT_section_controls.txt",
+            "2026-07-29_10-K_MSFT_section_financials.txt",
+            "2026-07-29_10-K_MSFT_section_risk_factors.txt"
+          ]
+        },
+        {
+          "date": "2026-07-29",
+          "form": "8-K",
+          "ticker": "MSFT",
+          "sections": {
+            "earnings": {
+              "length": 1658,
+              "preview": "Item 2.02.   Results of Operations and Financial Condition     On July 29, 2026, Microsoft Corporation issued a press release announcing its financial results for the fiscal quarter and year ended June 30, 2026. A copy of the press release is furnish",
+              "capexHighlights": []
+            }
+          },
+          "files": [
+            "2026-07-29_8-K_MSFT_cleaned.txt",
+            "2026-07-29_8-K_MSFT_collapsed.txt",
+            "2026-07-29_8-K_MSFT_section_earnings.txt"
+          ]
+        },
+        {
+          "date": "2026-06-05",
+          "form": "8-K",
+          "ticker": "MSFT",
+          "sections": {},
+          "files": [
+            "2026-06-05_8-K_MSFT_cleaned.txt",
+            "2026-06-05_8-K_MSFT_collapsed.txt"
+          ]
+        }
+      ],
+      "capexExcerpts": []
+    },
+    {
+      "id": "aws",
+      "name": "Amazon Web Services",
+      "shortName": "AWS",
+      "ticker": "AMZN",
+      "secTicker": "AMZN",
+      "accent": "border-amber-500/30 bg-amber-950/20",
+      "metricAccent": "text-amber-300",
+      "revenueRunRate": 150.4,
+      "rpo": 364.0,
+      "customSilicon": 14,
+      "ownedInfra": 55,
+      "baselineRisk": 2.6,
+      "latestCapex": 17.6,
+      "filingSource": "10-Q / 10-K Pipeline",
+      "highlights": "Trainium2 and Inferentia2 enterprise rollouts, multi-gigawatt power commitments, Anthropic cloud backing.",
+      "processedFilingsCount": 7,
+      "recentFilings": [
+        {
+          "date": "2026-07-31",
+          "form": "10-Q",
+          "ticker": "AMZN",
+          "sections": {
+            "controls": {
+              "length": 201345,
+              "preview": "Controls and Procedures 37 PART&#160;II. OTHER INFORMATION Item&#160;1. Legal Proceedings 38 Item&#160;1A. Risk Factors 38 Item&#160;2. Unregistered Sales of Equity Securities and Use of Proceeds 50 Item&#160;3. Defaults Upon Senior Securities 50 Ite",
+              "capexHighlights": [
+                "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in &#8220; Property and equipment, net &#8221; and were $ 55.6 billion as of December&#160;31, 2025 and June&#160;30, 2026.",
+                "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets."
+              ]
+            },
+            "financials": {
+              "length": 201769,
+              "preview": "Financial Statements 3 Consolidated Statements of Cash Flows 3 Consolidated Statements of Operations 4 Consolidated Statements of Comprehensive Income 5 Consolidated Balance Sheets 6 Notes to Consolidated Financial Statements 7 Item&#160;2. Managemen",
+              "capexHighlights": [
+                "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in &#8220; Property and equipment, net &#8221; and were $ 55.6 billion as of December&#160;31, 2025 and June&#160;30, 2026.",
+                "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets."
+              ]
+            },
+            "risk_factors": {
+              "length": 201238,
+              "preview": "Risk Factors 38 Item&#160;2. Unregistered Sales of Equity Securities and Use of Proceeds 50 Item&#160;3. Defaults Upon Senior Securities 50 Item&#160;4. Mine Safety Disclosures 50 Item&#160;5. Other Information 50 Item&#160;6. Exhibits 51 Signatures",
+              "capexHighlights": [
+                "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in &#8220; Property and equipment, net &#8221; and were $ 55.6 billion as of December&#160;31, 2025 and June&#160;30, 2026.",
+                "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets."
+              ]
+            }
+          },
+          "files": [
+            "2026-07-31_10-Q_AMZN_cleaned.txt",
+            "2026-07-31_10-Q_AMZN_collapsed.txt",
+            "2026-07-31_10-Q_AMZN_section_controls.txt",
+            "2026-07-31_10-Q_AMZN_section_financials.txt",
+            "2026-07-31_10-Q_AMZN_section_risk_factors.txt"
+          ]
+        },
+        {
+          "date": "2026-07-30",
+          "form": "8-K",
+          "ticker": "AMZN",
+          "sections": {
+            "earnings": {
+              "length": 1491,
+              "preview": "RESULTS OF OPERATIONS AND FINANCIAL CONDITION. 3 ITEM&#160;9.01.&#160;&#160;FINANCIAL STATEMENTS AND EXHIBITS. 3 SIGNATURES 4 EXHIBIT 99.1 EXHIBIT 99.2 Table of Contents ITEM&#160;2.02.&#160;&#160;RESULTS OF OPERATIONS AND FINANCIAL CONDITION. On Jul",
+              "capexHighlights": []
+            }
+          },
+          "files": [
+            "2026-07-30_8-K_AMZN_cleaned.txt",
+            "2026-07-30_8-K_AMZN_collapsed.txt",
+            "2026-07-30_8-K_AMZN_section_earnings.txt"
+          ]
+        },
+        {
+          "date": "2026-07-09",
+          "form": "8-K",
+          "ticker": "AMZN",
+          "sections": {
+            "other_events": {
+              "length": 48,
+              "preview": "ITEM 8.01. OTHER EVENTS.   3     &#160;   &#160;",
+              "capexHighlights": []
+            }
+          },
+          "files": [
+            "2026-07-09_8-K_AMZN_cleaned.txt",
+            "2026-07-09_8-K_AMZN_collapsed.txt",
+            "2026-07-09_8-K_AMZN_section_other_events.txt"
+          ]
+        }
+      ],
+      "capexExcerpts": [
+        "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in &#8220; Property and equipment, net &#8221; and were $ 55.6 billion as of December&#160;31, 2025 and June&#160;30, 2026.",
+        "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets.",
+        "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in &#8220; Property and equipment, net &#8221; and were $ 55.6 billion and $ 56.4 billion as of December&#160;31, 2025 and March&#160;31, 2026.",
+        "As we continue to add fulfillment and data center capability or add new businesses with different requirements, our fulfillment and data center networks become increasingly complex and operating them becomes more challenging."
+      ]
+    }
+  ],
+  "summary": {
+    "totalCloudRunRate": 354.1,
+    "totalRPO": 1216.0,
+    "avgCustomSilicon": 14.0,
+    "avgOwnedInfra": 58.3
+  }
+}
