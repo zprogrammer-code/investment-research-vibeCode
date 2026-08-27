@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-08-27T11:57:16.564174",
+  "lastUpdated": "2026-08-27T15:27:59.522243",
   "totalTracked": 8,
   "tickers": [
     {
@@ -10,23 +10,28 @@
       "category": "Cloud Hyperscaler / Mag 7",
       "latestFilingDate": "2026-07-29",
       "latestForm": "10-K",
+      "latestTitle": "Annual Report (FY 2026 Form 10-K)",
       "hasProcessedFilings": true,
       "filingsCount": 5,
       "recentFilings": [
         {
           "date": "2026-07-29",
           "form": "10-K",
+          "title": "Annual Report (FY 2026 Form 10-K)",
+          "badge": "Annual 10-K",
           "availableSections": [
             "business",
-            "controls",
             "financials",
+            "mdna",
             "risk_factors"
           ],
-          "filesCount": 6
+          "filesCount": 7
         },
         {
           "date": "2026-07-29",
           "form": "8-K",
+          "title": "Earnings & Financial Results",
+          "badge": "Earnings 8-K",
           "availableSections": [
             "earnings"
           ],
@@ -35,29 +40,35 @@
         {
           "date": "2026-06-05",
           "form": "8-K",
+          "title": "Material Corporate Event (June 2026)",
+          "badge": "Corporate 8-K",
           "availableSections": [],
           "filesCount": 2
         },
         {
           "date": "2026-04-29",
           "form": "10-Q",
+          "title": "Quarterly Report (Q2 2026 Form 10-Q)",
+          "badge": "Quarterly 10-Q",
           "availableSections": [
-            "controls",
             "financials",
+            "mdna",
             "risk_factors"
           ],
-          "filesCount": 5
+          "filesCount": 6
         },
         {
           "date": "2025-07-30",
           "form": "10-K",
+          "title": "Annual Report (FY 2025 Form 10-K)",
+          "badge": "Annual 10-K",
           "availableSections": [
             "business",
-            "controls",
             "financials",
+            "mdna",
             "risk_factors"
           ],
-          "filesCount": 6
+          "filesCount": 7
         }
       ],
       "metrics": {
@@ -75,12 +86,15 @@
       "category": "Cloud Hyperscaler / Mag 7",
       "latestFilingDate": "2026-08-10",
       "latestForm": "8-K",
+      "latestTitle": "Material Corporate Event (August 2026)",
       "hasProcessedFilings": true,
       "filingsCount": 6,
       "recentFilings": [
         {
           "date": "2026-08-10",
           "form": "8-K",
+          "title": "Material Corporate Event (August 2026)",
+          "badge": "Corporate 8-K",
           "availableSections": [
             "other_events"
           ],
@@ -89,8 +103,9 @@
         {
           "date": "2026-07-23",
           "form": "10-Q",
+          "title": "Quarterly Report (Q3 2026 Form 10-Q)",
+          "badge": "Quarterly 10-Q",
           "availableSections": [
-            "controls",
             "financials",
             "mdna",
             "risk_factors"
@@ -100,6 +115,8 @@
         {
           "date": "2026-07-22",
           "form": "8-K",
+          "title": "Earnings & Financial Results",
+          "badge": "Earnings 8-K",
           "availableSections": [
             "earnings"
           ],
@@ -108,14 +125,17 @@
         {
           "date": "2026-06-11",
           "form": "8-K",
+          "title": "Material Corporate Event (June 2026)",
+          "badge": "Corporate 8-K",
           "availableSections": [],
           "filesCount": 2
         },
         {
           "date": "2026-04-30",
           "form": "10-Q",
+          "title": "Quarterly Report (Q2 2026 Form 10-Q)",
+          "badge": "Quarterly 10-Q",
           "availableSections": [
-            "controls",
             "financials",
             "mdna",
             "risk_factors"
@@ -138,22 +158,27 @@
       "category": "Cloud Hyperscaler / Mag 7",
       "latestFilingDate": "2026-07-31",
       "latestForm": "10-Q",
+      "latestTitle": "Quarterly Report (Q3 2026 Form 10-Q)",
       "hasProcessedFilings": true,
       "filingsCount": 7,
       "recentFilings": [
         {
           "date": "2026-07-31",
           "form": "10-Q",
+          "title": "Quarterly Report (Q3 2026 Form 10-Q)",
+          "badge": "Quarterly 10-Q",
           "availableSections": [
-            "controls",
             "financials",
+            "mdna",
             "risk_factors"
           ],
-          "filesCount": 5
+          "filesCount": 6
         },
         {
           "date": "2026-07-30",
           "form": "8-K",
+          "title": "Earnings & Financial Results",
+          "badge": "Earnings 8-K",
           "availableSections": [
             "earnings"
           ],
@@ -162,6 +187,8 @@
         {
           "date": "2026-07-09",
           "form": "8-K",
+          "title": "Material Corporate Event (July 2026)",
+          "badge": "Corporate 8-K",
           "availableSections": [
             "other_events"
           ],
@@ -170,6 +197,8 @@
         {
           "date": "2026-06-12",
           "form": "8-K",
+          "title": "Material Corporate Event (June 2026)",
+          "badge": "Corporate 8-K",
           "availableSections": [
             "other_events"
           ],
@@ -178,6 +207,8 @@
         {
           "date": "2026-06-10",
           "form": "8-K",
+          "title": "Material Corporate Event (June 2026)",
+          "badge": "Corporate 8-K",
           "availableSections": [],
           "filesCount": 2
         }
@@ -197,6 +228,7 @@
       "category": "AI Hardware & Memory",
       "latestFilingDate": "N/A",
       "latestForm": "N/A",
+      "latestTitle": "N/A",
       "hasProcessedFilings": false,
       "filingsCount": 0,
       "recentFilings": [],
@@ -215,6 +247,7 @@
       "category": "FSD Vehicles and Robotics",
       "latestFilingDate": "N/A",
       "latestForm": "N/A",
+      "latestTitle": "N/A",
       "hasProcessedFilings": false,
       "filingsCount": 0,
       "recentFilings": [],
@@ -233,6 +266,7 @@
       "category": "FSD Vehicles and Robotics",
       "latestFilingDate": "N/A",
       "latestForm": "N/A",
+      "latestTitle": "N/A",
       "hasProcessedFilings": false,
       "filingsCount": 0,
       "recentFilings": [],
@@ -251,6 +285,7 @@
       "category": "Healthcare & Biotech",
       "latestFilingDate": "N/A",
       "latestForm": "N/A",
+      "latestTitle": "N/A",
       "hasProcessedFilings": false,
       "filingsCount": 0,
       "recentFilings": [],
@@ -269,6 +304,7 @@
       "category": "Compute & Foundry",
       "latestFilingDate": "N/A",
       "latestForm": "N/A",
+      "latestTitle": "N/A",
       "hasProcessedFilings": false,
       "filingsCount": 0,
       "recentFilings": [],
