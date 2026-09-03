@@ -74,15 +74,15 @@ function riskBand(score) {
 
 function SliderControl({ id, label, hint, min, max, step, value, displayValue, onChange }) {
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
+    <div className="rounded-xl border border-white/[0.08] bg-[#0b0e14] p-4 sm:p-5 shadow-inner">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <label htmlFor={id} className="text-sm font-semibold text-white">
+          <label htmlFor={id} className="text-sm font-semibold text-[#f1f5f9]">
             {label}
           </label>
-          <p className="mt-1 max-w-xl text-xs leading-relaxed text-slate-400">{hint}</p>
+          <p className="mt-1 max-w-xl text-xs leading-relaxed text-[#94a3b8]">{hint}</p>
         </div>
-        <span className="shrink-0 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-sm font-medium tabular-nums text-emerald-300">
+        <span className="shrink-0 rounded-lg border border-white/[0.08] bg-[#151922] px-3 py-1.5 font-mono text-sm font-bold tabular-nums text-emerald-400 shadow-sm">
           {displayValue}
         </span>
       </div>
@@ -94,14 +94,14 @@ function SliderControl({ id, label, hint, min, max, step, value, displayValue, o
         step={step}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-full bg-slate-800 accent-emerald-500"
+        className="mt-4 h-2 w-full cursor-pointer appearance-none rounded-full bg-[#1e2430] accent-emerald-400 focus:outline-none"
         aria-valuemin={min}
         aria-valuemax={max}
         aria-valuenow={value}
       />
-      <div className="mt-1 flex justify-between font-mono text-[10px] uppercase tracking-wider text-slate-500">
-        <span>{min === 1 ? '1.0×' : `${min}%`}</span>
-        <span>{max === 2 ? '2.0×' : `${max}%`}</span>
+      <div className="mt-1.5 flex justify-between font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">
+        <span>{min === 1 ? '1.0× (Baseline)' : `${min}%`}</span>
+        <span>{max === 2 ? '2.0× (Extreme)' : `${max}%`}</span>
       </div>
     </div>
   );
@@ -112,85 +112,85 @@ function ProviderCard({ provider, metrics, isHighestRisk }) {
 
   return (
     <article
-      className={`flex flex-col rounded-2xl border p-5 shadow-lg shadow-slate-950/30 transition-colors sm:p-6 ${
-        provider.accent
-      } ${isHighestRisk ? 'ring-2 ring-emerald-500/50' : 'border-slate-800/90'}`}
+      className={`flex flex-col rounded-2xl border p-5 sm:p-6 shadow-xl transition-all duration-200 bg-[#151922] ${
+        isHighestRisk ? 'border-emerald-500/50 ring-1 ring-emerald-500/30' : 'border-white/[0.08]'
+      }`}
       aria-label={`${provider.shortName} risk metrics`}
     >
-      <header className="flex items-start justify-between gap-3 border-b border-slate-800/80 pb-4">
+      <header className="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-bold text-emerald-400">{provider.ticker || provider.shortName}</span>
-            <span className="text-xs text-slate-500 font-mono">· {provider.filingSource || Q1_2026_LABEL}</span>
+            <span className="text-xs text-[#94a3b8] font-mono">· {provider.filingSource || Q1_2026_LABEL}</span>
           </div>
-          <h3 className="mt-1 text-lg font-semibold text-white">{provider.shortName}</h3>
-          <p className="text-xs text-slate-400">{provider.name}</p>
+          <h3 className="mt-1 text-lg font-bold text-[#f1f5f9]">{provider.shortName}</h3>
+          <p className="text-xs text-[#94a3b8]">{provider.name}</p>
         </div>
         {isHighestRisk && (
-          <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-emerald-300 ring-1 ring-emerald-500/40">
+          <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-[10px] font-mono font-semibold uppercase tracking-wide text-emerald-400 border border-emerald-500/30">
             Highest strain
           </span>
         )}
       </header>
 
-      <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
-        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-3 py-2.5">
-          <dt className="text-[10px] font-medium uppercase tracking-wider text-slate-500">Run-rate</dt>
-          <dd className={`mt-0.5 font-mono font-semibold tabular-nums ${provider.metricAccent}`}>
+      <dl className="mt-4 grid grid-cols-2 gap-2.5 text-sm">
+        <div className="rounded-xl border border-white/[0.08] bg-[#0b0e14] px-3 py-2.5 shadow-inner">
+          <dt className="text-[10px] font-medium uppercase tracking-wider text-[#94a3b8]">Run-rate</dt>
+          <dd className={`mt-0.5 font-mono font-bold tabular-nums ${provider.metricAccent}`}>
             ${provider.revenueRunRate}B
           </dd>
         </div>
-        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-3 py-2.5">
-          <dt className="text-[10px] font-medium uppercase tracking-wider text-slate-500">RPO Backlog</dt>
-          <dd className={`mt-0.5 font-mono font-semibold tabular-nums ${provider.metricAccent}`}>
+        <div className="rounded-xl border border-white/[0.08] bg-[#0b0e14] px-3 py-2.5 shadow-inner">
+          <dt className="text-[10px] font-medium uppercase tracking-wider text-[#94a3b8]">RPO Backlog</dt>
+          <dd className={`mt-0.5 font-mono font-bold tabular-nums ${provider.metricAccent}`}>
             ${provider.rpo}B
           </dd>
         </div>
-        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-3 py-2.5">
-          <dt className="text-[10px] font-medium uppercase tracking-wider text-slate-500">Custom silicon</dt>
-          <dd className="mt-0.5 font-mono font-semibold tabular-nums text-white">{provider.customSilicon}%</dd>
+        <div className="rounded-xl border border-white/[0.08] bg-[#0b0e14] px-3 py-2.5 shadow-inner">
+          <dt className="text-[10px] font-medium uppercase tracking-wider text-[#94a3b8]">Custom silicon</dt>
+          <dd className="mt-0.5 font-mono font-bold tabular-nums text-white">{provider.customSilicon}%</dd>
         </div>
-        <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 px-3 py-2.5">
-          <dt className="text-[10px] font-medium uppercase tracking-wider text-slate-500">Owned infra</dt>
-          <dd className="mt-0.5 font-mono font-semibold tabular-nums text-white">{provider.ownedInfra}%</dd>
+        <div className="rounded-xl border border-white/[0.08] bg-[#0b0e14] px-3 py-2.5 shadow-inner">
+          <dt className="text-[10px] font-medium uppercase tracking-wider text-[#94a3b8]">Owned infra</dt>
+          <dd className="mt-0.5 font-mono font-bold tabular-nums text-white">{provider.ownedInfra}%</dd>
         </div>
       </dl>
 
       {provider.latestCapex && (
-        <div className="mt-3 flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-950/40 px-3 py-2 text-xs">
-          <span className="text-slate-400">Quarterly Capex:</span>
-          <span className="font-mono font-bold text-emerald-300">${provider.latestCapex}B</span>
+        <div className="mt-3 flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0b0e14] px-3 py-2 text-xs shadow-inner">
+          <span className="text-[#94a3b8]">Quarterly Capex:</span>
+          <span className="font-mono font-bold text-emerald-400">${provider.latestCapex}B</span>
         </div>
       )}
 
       <div className="mt-5 grid gap-3">
         <div
-          className={`rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 ${
+          className={`rounded-xl border border-white/[0.08] bg-[#0b0e14] px-4 py-3 shadow-inner ${
             isHighestRisk ? 'border-emerald-500/30' : ''
           }`}
         >
-          <p className="text-[10px] font-medium uppercase tracking-wider text-slate-500">Backlog runway</p>
-          <p className="mt-1 font-mono text-2xl font-semibold tabular-nums tracking-tight text-white">
+          <p className="text-[10px] font-medium uppercase tracking-wider text-[#94a3b8]">Backlog runway</p>
+          <p className="mt-1 font-mono text-2xl font-bold tabular-nums tracking-tight text-[#f1f5f9]">
             {metrics.backlogRunway}
           </p>
-          <p className="mt-0.5 text-xs text-slate-500">RPO ÷ revenue run-rate</p>
+          <p className="mt-0.5 text-xs text-[#94a3b8]">RPO ÷ revenue run-rate</p>
         </div>
 
         <div
-          className={`rounded-xl border px-4 py-3 ${
-            isHighestRisk ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-slate-800 bg-slate-950/60'
+          className={`rounded-xl border px-4 py-3 shadow-inner ${
+            isHighestRisk ? 'border-emerald-500/40 bg-emerald-500/5' : 'border-white/[0.08] bg-[#0b0e14]'
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[10px] font-medium uppercase tracking-wider text-slate-500">Dynamic risk score</p>
+            <p className="text-[10px] font-medium uppercase tracking-wider text-[#94a3b8]">Dynamic risk score</p>
             <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ring-1 ${band.className}`}>
               {band.label}
             </span>
           </div>
-          <p className="mt-1 font-mono text-3xl font-semibold tabular-nums tracking-tight text-white">
+          <p className="mt-1 font-mono text-3xl font-bold tabular-nums tracking-tight text-white">
             {formatRiskScore(metrics.dynamicRisk)}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#94a3b8]">
             Baseline {formatRiskScore(provider.baselineRisk)}
             {metrics.strainDelta > 0 || metrics.rentDelta > 0 ? (
               <>
@@ -205,20 +205,20 @@ function ProviderCard({ provider, metrics, isHighestRisk }) {
       </div>
 
       {provider.highlights && (
-        <p className="mt-4 text-[11px] leading-relaxed text-slate-400 bg-slate-950/50 p-2.5 rounded-lg border border-slate-800/50">
-          <span className="font-semibold text-slate-300">SEC / Infra Notes: </span>
+        <p className="mt-4 text-[11px] leading-relaxed text-[#94a3b8] bg-[#0b0e14] p-2.5 rounded-xl border border-white/[0.08] shadow-inner">
+          <span className="font-semibold text-slate-200">SEC / Infra Notes: </span>
           {provider.highlights}
         </p>
       )}
 
       {provider.capexExcerpts && provider.capexExcerpts.length > 0 && (
-        <div className="mt-3 border-t border-slate-800/60 pt-2 text-[10px] text-slate-400">
-          <span className="font-mono uppercase text-slate-500 font-semibold block mb-1">Filings Excerpt:</span>
-          <p className="italic text-slate-400 line-clamp-3">"{provider.capexExcerpts[0]}"</p>
+        <div className="mt-3 border-t border-white/[0.08] pt-2 text-[10px] text-[#94a3b8]">
+          <span className="font-mono uppercase text-[#94a3b8] font-semibold block mb-1">Filings Excerpt:</span>
+          <p className="italic text-[#94a3b8] line-clamp-3">"{provider.capexExcerpts[0]}"</p>
         </div>
       )}
 
-      <p className="mt-3 text-[10px] leading-relaxed text-slate-500">
+      <p className="mt-3 text-[10px] leading-relaxed text-[#94a3b8]">
         Leased infra: {100 - provider.ownedInfra}% · Third-party silicon: {100 - provider.customSilicon}%
       </p>
     </article>
@@ -287,31 +287,31 @@ export default function CloudRiskCalculator() {
 
   return (
     <section
-      className="mt-12 rounded-2xl border border-slate-800 bg-slate-900/40 p-5 shadow-xl shadow-slate-950/50 sm:p-8"
+      className="mt-12 rounded-2xl border border-white/[0.08] bg-[#151922] p-6 sm:p-8 shadow-xl"
       aria-labelledby="cloud-risk-calculator-heading"
     >
-      <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 max-w-full">
+      <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 max-w-full border-b border-white/[0.08] pb-6">
         <div>
-          <p className="text-xs font-medium uppercase tracking-widest text-emerald-400">Scenario lab</p>
+          <p className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400">Scenario lab</p>
           <h2
             id="cloud-risk-calculator-heading"
-            className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl"
+            className="mt-1 text-2xl font-bold tracking-tight text-[#f1f5f9] sm:text-3xl"
           >
-            Big Three cloud risk calculator
+            Big Three Cloud Risk Calculator
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-400 max-w-3xl">
+          <p className="mt-2 text-sm leading-relaxed text-[#94a3b8] max-w-3xl">
             Model backlog runway and dynamic risk for GCP, Azure, and AWS using real-time SEC pipeline outputs. Adjust supply
             and rent stressors to see disproportionate impact on providers with lower custom silicon share or higher
             leased infrastructure exposure.
           </p>
         </div>
         {pipelineMeta && (
-          <div className="shrink-0 bg-slate-950/80 border border-slate-800 px-3.5 py-2 rounded-xl text-right">
+          <div className="shrink-0 bg-[#0b0e14] border border-white/[0.08] px-4 py-2.5 rounded-xl text-right shadow-inner">
             <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-400 flex items-center justify-end gap-1.5">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               SEC Pipeline Synced
             </span>
-            <p className="text-xs font-mono text-slate-400 mt-0.5">
+            <p className="text-xs font-mono text-[#94a3b8] mt-0.5">
               {new Date(pipelineMeta.lastUpdated).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
             </p>
           </div>
@@ -343,8 +343,8 @@ export default function CloudRiskCalculator() {
         />
       </div>
 
-      <div className="mt-6 rounded-xl border border-slate-800/80 bg-slate-950/50 px-4 py-3 font-mono text-[11px] leading-relaxed text-slate-500 sm:text-xs">
-        <span className="text-slate-400">Formula · </span>
+      <div className="mt-6 rounded-xl border border-white/[0.08] bg-[#0b0e14] px-4 py-3 font-mono text-[11px] leading-relaxed text-[#94a3b8] shadow-inner sm:text-xs">
+        <span className="text-[#f1f5f9] font-bold">Formula · </span>
         Backlog runway = RPO ÷ run-rate · Dynamic risk = baseline + (strain factor × (100 − custom silicon %)) +
         (rent factor × (100 − owned infra %)), where strain factor = multiplier − 1 and rent factor = inflation % ÷
         100; contributions scaled ÷ 100 for readable scores.

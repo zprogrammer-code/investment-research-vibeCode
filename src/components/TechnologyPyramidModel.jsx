@@ -130,18 +130,18 @@ function BottleneckBlock({ layer }) {
 export default function TechnologyPyramidModel() {
   return (
     <section
-      className="mt-12 w-full rounded-2xl border border-slate-800 bg-slate-900/40 p-4 shadow-xl shadow-slate-950/50 sm:p-6 lg:p-8"
+      className="mt-12 w-full rounded-2xl border border-white/[0.08] bg-[#151922] p-5 shadow-xl sm:p-6 lg:p-8"
       aria-labelledby="tech-pyramid-heading"
     >
-      <header className="max-w-4xl">
-        <p className="text-xs font-medium uppercase tracking-widest text-emerald-400">Value stack model</p>
+      <header className="max-w-4xl border-b border-white/[0.08] pb-5">
+        <p className="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400">Value stack model</p>
         <h2
           id="tech-pyramid-heading"
-          className="mt-1 text-xl font-semibold tracking-tight text-white sm:text-2xl"
+          className="mt-1 text-2xl font-bold tracking-tight text-[#f1f5f9] sm:text-3xl"
         >
           Structural Technology Value Stack (1950–Present)
         </h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-400">
+        <p className="mt-2 text-sm leading-relaxed text-[#94a3b8]">
           Five structural layers from manufacturing foundations to sovereign automation — with hardware bottlenecks
           and structural risk increasing toward the base.
         </p>
@@ -151,22 +151,22 @@ export default function TechnologyPyramidModel() {
       <div className="mt-8 hidden lg:grid lg:grid-cols-[4.5rem_minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1fr)] lg:grid-rows-[auto_repeat(5,minmax(5.5rem,1fr))] lg:gap-x-4">
         {/* Header row — bottleneck column title */}
         <div aria-hidden />
-        <p className="pb-3 text-sm font-bold uppercase tracking-wide text-white">Bottlenecks</p>
+        <p className="pb-3 text-sm font-bold uppercase tracking-wide text-[#f1f5f9]">Bottlenecks</p>
         <div aria-hidden />
         <div aria-hidden />
 
         {/* Risk arrow — spans all layer rows */}
         <div className="col-start-1 row-start-2 row-span-5 flex flex-col items-center py-2">
-          <p className="mb-2 max-w-[4rem] text-center text-[10px] font-bold uppercase leading-tight tracking-wide text-emerald-400">
-            Lowest Structural Risk
+          <p className="mb-2 max-w-[4rem] text-center text-[10px] font-mono font-bold uppercase leading-tight tracking-wide text-emerald-400">
+            Lowest Risk
           </p>
           <div className="relative flex flex-1 flex-col items-center">
             <div className="absolute inset-y-3 w-1 rounded-full bg-gradient-to-b from-emerald-500/80 via-slate-500/60 to-rose-500/80" />
             <div className="absolute top-0 h-0 w-0 border-x-[7px] border-b-[10px] border-x-transparent border-b-emerald-400" />
             <div className="absolute bottom-0 h-0 w-0 border-x-[7px] border-t-[10px] border-x-transparent border-t-rose-400" />
           </div>
-          <p className="mt-2 max-w-[4rem] text-center text-[10px] font-bold uppercase leading-tight tracking-wide text-rose-400">
-            Highest Structural Risk
+          <p className="mt-2 max-w-[4rem] text-center text-[10px] font-mono font-bold uppercase leading-tight tracking-wide text-rose-400">
+            Highest Risk
           </p>
         </div>
 
@@ -188,46 +188,46 @@ export default function TechnologyPyramidModel() {
 
       {/* Mobile / small tablet: stacked layout */}
       <div className="mt-8 space-y-6 lg:hidden">
-        <div className="flex items-stretch gap-3 rounded-xl border border-slate-800 bg-slate-950/50 p-4">
+        <div className="flex items-stretch gap-3 rounded-xl border border-white/[0.08] bg-[#0b0e14] p-4 shadow-inner">
           <div className="flex w-10 shrink-0 flex-col items-center">
-            <p className="text-center text-[9px] font-bold uppercase leading-tight text-emerald-400">Low risk</p>
+            <p className="text-center text-[9px] font-mono font-bold uppercase leading-tight text-emerald-400">Low risk</p>
             <div className="relative my-2 flex flex-1 flex-col items-center">
               <div className="absolute inset-y-1 w-1 rounded-full bg-gradient-to-b from-emerald-500/80 to-rose-500/80" />
               <div className="absolute top-0 h-0 w-0 border-x-[5px] border-b-[8px] border-x-transparent border-b-emerald-400" />
               <div className="absolute bottom-0 h-0 w-0 border-x-[5px] border-t-[8px] border-x-transparent border-t-rose-400" />
             </div>
-            <p className="text-center text-[9px] font-bold uppercase leading-tight text-rose-400">High risk</p>
+            <p className="text-center text-[9px] font-mono font-bold uppercase leading-tight text-rose-400">High risk</p>
           </div>
-          <p className="text-xs leading-relaxed text-neutral-400">
+          <p className="text-xs leading-relaxed text-[#94a3b8]">
             Structural risk increases toward the manufacturing base — apex layers iterate faster; foundation layers
             require capital-intensive, multi-year replacement cycles.
           </p>
         </div>
 
-        <p className="text-sm font-bold uppercase tracking-wide text-white">Bottlenecks</p>
+        <p className="text-sm font-bold uppercase tracking-wide text-[#f1f5f9]">Bottlenecks</p>
 
         {LAYERS.map((layer, index) => (
           <article
             key={layer.level}
-            className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950/40"
+            className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#0b0e14] shadow-inner"
           >
-            <div className={`border-b border-slate-800 px-4 py-3 ${layer.accent}`}>
-              <p className={`text-xs font-bold uppercase tracking-wide ${layer.textAccent}`}>{layer.label}</p>
+            <div className={`border-b border-white/[0.08] px-4 py-3 ${layer.accent}`}>
+              <p className={`text-xs font-mono font-bold uppercase tracking-wide ${layer.textAccent}`}>{layer.label}</p>
             </div>
             <div className="space-y-4 px-4 py-4">
               <ul className="space-y-1 text-center">
                 {layer.companies.map((company) => (
-                  <li key={company} className="text-sm font-semibold text-white">
+                  <li key={company} className="text-sm font-semibold text-[#f1f5f9]">
                     {company}
                   </li>
                 ))}
               </ul>
-              <div className="border-t border-slate-800/80 pt-3">
-                <p className="text-xs font-bold text-white">
-                  <span className="text-slate-500">Bottleneck · </span>
+              <div className="border-t border-white/[0.08] pt-3">
+                <p className="text-xs font-bold text-[#f1f5f9]">
+                  <span className="text-[#94a3b8]">Bottleneck · </span>
                   {layer.bottleneck}
                 </p>
-                <p className="mt-1 text-xs leading-relaxed text-neutral-400">{layer.bottleneckDetail}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#94a3b8]">{layer.bottleneckDetail}</p>
               </div>
               {index < LAYERS.length - 1 && (
                 <div className="mx-auto h-0 w-0 border-x-[12px] border-t-[8px] border-x-transparent border-t-slate-700" />
@@ -238,11 +238,11 @@ export default function TechnologyPyramidModel() {
       </div>
 
       {/* Footer — CHIPS and Science Act */}
-      <footer className="mt-10 rounded-2xl border border-slate-800 bg-slate-950/60 p-5 sm:p-6">
-        <h3 className="text-base font-bold tracking-tight text-white sm:text-lg">
+      <footer className="mt-10 rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 sm:p-6 shadow-inner">
+        <h3 className="text-base font-bold tracking-tight text-[#f1f5f9] sm:text-lg">
           Foundations of Security: Main Goals of the CHIPS and Science Act
         </h3>
-        <p className="mt-3 text-sm leading-relaxed text-slate-400">
+        <p className="mt-3 text-sm leading-relaxed text-[#94a3b8]">
           Enacted in August 2022, the CHIPS and Science Act treats semiconductors as strategic infrastructure —
           coupling manufacturing incentives with R&D authorizations to rebuild U.S. resilience across the value stack
           illustrated above. Its core objectives:
@@ -250,8 +250,8 @@ export default function TechnologyPyramidModel() {
         <ul className="mt-5 space-y-5">
           {CHIPS_GOALS.map((goal, index) => (
             <li key={index} className="text-sm text-slate-300">
-              <p className="font-medium text-slate-200">{goal.intro}</p>
-              <blockquote className="mt-2 border-l-2 border-emerald-500/50 pl-4 text-sm italic leading-relaxed text-neutral-400">
+              <p className="font-semibold text-[#f1f5f9]">{goal.intro}</p>
+              <blockquote className="mt-2 border-l-2 border-emerald-500/50 pl-4 text-sm italic leading-relaxed text-[#94a3b8]">
                 {goal.quote}
               </blockquote>
             </li>

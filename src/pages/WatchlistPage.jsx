@@ -200,7 +200,7 @@ export default function WatchlistPage() {
         curve: 'smooth' 
       },
       grid: {
-        borderColor: '#1e293b',
+        borderColor: '#222734',
         strokeDashArray: [4, 4], 
         xaxis: { lines: { show: false } },
         yaxis: { lines: { show: true } },
@@ -208,7 +208,7 @@ export default function WatchlistPage() {
       xaxis: { 
         type: 'datetime', 
         labels: { 
-          style: { fontSize: '11px', fontFamily: 'monospace' },
+          style: { fontSize: '11px', fontFamily: 'monospace', colors: '#94a3b8' },
           datetimeFormatter: { year: 'yyyy', month: "MMM 'yy", day: 'dd MMM' }
         },
         axisBorder: { show: false },
@@ -218,7 +218,7 @@ export default function WatchlistPage() {
         {
           seriesName: 'Price',
           labels: { 
-            style: { fontFamily: 'monospace' },
+            style: { fontFamily: 'monospace', colors: '#94a3b8' },
             formatter: (val) => `$${val.toFixed(2)}` 
           }
         },
@@ -238,13 +238,13 @@ export default function WatchlistPage() {
           if (!data) return '';
           const timestamp = new Date(data.x).toLocaleString([], { month: 'short', day: 'numeric', year: '2-digit' });
           return `
-            <div class="bg-slate-900 text-xs p-3 font-mono rounded-xl border border-slate-800 shadow-2xl min-w-[160px]">
-              <div class="text-slate-500 mb-1.5 border-b border-slate-800 pb-1">${timestamp}</div>
-              <div class="flex justify-between gap-4"><span class="text-slate-400">Close:</span> <span class="font-bold text-white">$${data.y[3].toFixed(2)}</span></div>
-              <div class="flex justify-between gap-4"><span class="text-slate-500">Open:</span> <span class="text-slate-300">$${data.y[0].toFixed(2)}</span></div>
-              <div class="flex justify-between gap-4"><span class="text-slate-500">High:</span> <span class="text-emerald-400">$${data.y[1].toFixed(2)}</span></div>
-              <div class="flex justify-between gap-4"><span class="text-slate-500">Low:</span> <span class="text-rose-400">$${data.y[2].toFixed(2)}</span></div>
-              <div class="flex justify-between gap-4 mt-1 border-t border-slate-800 pt-1"><span class="text-slate-400">Vol:</span> <span class="text-indigo-400 font-bold">${series[1][dataPointIndex]?.toLocaleString() || 0}</span></div>
+            <div class="bg-[#151922] text-xs p-3 font-mono rounded-xl border border-white/[0.08] shadow-2xl min-w-[160px]">
+              <div class="text-[#94a3b8] mb-1.5 border-b border-white/[0.08] pb-1">${timestamp}</div>
+              <div class="flex justify-between gap-4"><span class="text-[#94a3b8]">Close:</span> <span class="font-bold text-[#f1f5f9]">$${data.y[3].toFixed(2)}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-[#94a3b8]">Open:</span> <span class="text-slate-300">$${data.y[0].toFixed(2)}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-[#94a3b8]">High:</span> <span class="text-emerald-400">$${data.y[1].toFixed(2)}</span></div>
+              <div class="flex justify-between gap-4"><span class="text-[#94a3b8]">Low:</span> <span class="text-rose-400">$${data.y[2].toFixed(2)}</span></div>
+              <div class="flex justify-between gap-4 mt-1 border-t border-white/[0.08] pt-1"><span class="text-[#94a3b8]">Vol:</span> <span class="text-indigo-400 font-bold">${series[1][dataPointIndex]?.toLocaleString() || 0}</span></div>
             </div>
           `;
         }
@@ -263,32 +263,38 @@ export default function WatchlistPage() {
   }, [tickerMeta]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased">
-      <header className="border-b border-slate-900 bg-slate-900/80 px-4 py-4 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <Link to="/" className="rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5 text-sm font-medium text-slate-200 transition hover:border-emerald-500/50 hover:text-white">
+    <div className="min-h-screen bg-[#0b0e14] text-[#f1f5f9] font-sans antialiased relative selection:bg-indigo-500/30 selection:text-indigo-200">
+      {/* Top Ambient Space Glow */}
+      <div 
+        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(ellipse_at_top,_rgba(99,102,241,0.12),_transparent_70%)]" 
+        aria-hidden="true" 
+      />
+
+      <header className="border-b border-white/[0.08] bg-[#0b0e14]/80 px-4 py-4 backdrop-blur sticky top-0 z-30">
+        <div className="mx-auto flex max-w-7xl items-center justify-between">
+          <Link to="/" className="rounded-lg border border-white/[0.08] bg-[#151922] px-3 py-1.5 text-sm font-medium text-[#f1f5f9] transition hover:border-indigo-500/40 hover:text-white">
             ← Home
           </Link>
-          <div className="text-xs text-slate-500 font-mono">FINANCIAL CORE ENGINE v2.0 // LIVE POLYGON FEED</div>
+          <div className="text-xs text-[#94a3b8] font-mono">// FINANCIAL CORE ENGINE v2.0 · LIVE POLYGON FEED</div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8 w-full">
+      <main className="relative mx-auto max-w-7xl px-4 py-8 w-full">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold tracking-tight text-white">Watchlist Analytics</h1>
-          <p className="mt-2 text-sm text-slate-400">Live technical analysis linked to institutional data aggregates.</p>
+          <h1 className="text-3xl font-bold tracking-tight text-[#f1f5f9]">Watchlist Analytics</h1>
+          <p className="mt-2 text-sm text-[#94a3b8] leading-relaxed">Live technical analysis linked to institutional data aggregates and SEC filings.</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start w-full">
           
           {/* Watchlist Asset Sidebar */}
-          <div className="lg:col-span-4 space-y-2 border border-slate-900/50 p-3 rounded-2xl bg-slate-950/50">
+          <div className="lg:col-span-4 space-y-2 border border-white/[0.08] p-3 rounded-2xl bg-[#151922] shadow-xl">
             <div className="flex items-center justify-between px-2 mb-3">
-              <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
+              <h2 className="text-xs font-semibold text-[#94a3b8] uppercase tracking-wider flex items-center gap-2">
                 <ListRestart size={14}/> Core Dependencies
               </h2>
               {pipelineDate && (
-                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                   SEC Synced
                 </span>
               )}
@@ -298,22 +304,22 @@ export default function WatchlistPage() {
               return (
                 <button key={ticker.symbol} onClick={() => setSelectedTicker(ticker)}
                   className={`w-full text-left flex items-center justify-between p-3 rounded-xl transition ${
-                    isActive ? 'bg-slate-900 border border-slate-800 shadow-md' : 'bg-transparent hover:bg-slate-900/40'
+                    isActive ? 'bg-[#1a1f2b] border border-white/[0.08] shadow-md ring-1 ring-indigo-500/30' : 'bg-transparent hover:bg-[#1a1f2b]/60'
                   }`}
                 >
                   <div className="flex flex-col gap-0.5">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-sm text-white">{ticker.symbol}</span>
+                      <span className="font-mono font-bold text-sm text-[#f1f5f9]">{ticker.symbol}</span>
                       {ticker.latestForm && ticker.latestForm !== 'N/A' && (
-                        <span className="text-[10px] font-mono bg-slate-800 text-emerald-300 px-1.5 py-0.2 rounded border border-slate-700">
+                        <span className="text-[10px] font-mono bg-[#0b0e14] text-emerald-400 px-1.5 py-0.5 rounded border border-white/[0.08]">
                           {ticker.latestForm}
                         </span>
                       )}
                     </div>
-                    <span className="text-xs text-slate-400 truncate max-w-[170px]">{ticker.name}</span>
+                    <span className="text-xs text-[#94a3b8] truncate max-w-[170px]">{ticker.name}</span>
                   </div>
                   {ticker.sector && (
-                    <span className="text-[10px] font-mono text-slate-500 text-right shrink-0">
+                    <span className="text-[10px] font-mono text-[#94a3b8] text-right shrink-0">
                       {ticker.sector}
                     </span>
                   )}
@@ -323,24 +329,24 @@ export default function WatchlistPage() {
           </div>
 
           {/* Real-time Graph Display Workspace */}
-          <div className="lg:col-span-8 bg-slate-900/40 border border-slate-800 rounded-3xl p-6 shadow-2xl w-full block">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-900 pb-4 mb-6">
+          <div className="lg:col-span-8 bg-[#151922] border border-white/[0.08] rounded-2xl p-6 shadow-xl w-full block">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4 mb-6">
               <div>
                 <div className="flex items-baseline gap-2">
-                  <h2 className="text-2xl font-mono font-bold text-white">${tickerMeta.price.toFixed(2)}</h2>
+                  <h2 className="text-2xl font-mono font-bold text-[#f1f5f9]">${tickerMeta.price.toFixed(2)}</h2>
                   <span className={`font-semibold font-mono text-sm ${tickerMeta.isPositive ? 'text-emerald-400' : 'text-rose-400'}`}>
                     {tickerMeta.change >= 0 ? '+' : ''}{tickerMeta.change}%
                   </span>
-                  <p className="text-xs text-slate-500 font-mono">/ {selectedTicker.symbol}</p>
+                  <p className="text-xs text-[#94a3b8] font-mono">/ {selectedTicker.symbol}</p>
                 </div>
               </div>
 
               {/* Time Intervals */}
-              <div className="flex bg-slate-950 p-1 rounded-xl border border-slate-900">
+              <div className="flex bg-[#0b0e14] p-1 rounded-xl border border-white/[0.08] shadow-inner">
                 {TIME_HORIZONS.map((horizon) => (
                   <button key={horizon} onClick={() => setTimeHorizon(horizon)}
                     className={`px-3 py-1.5 text-xs font-mono font-bold rounded-lg transition ${
-                      timeHorizon === horizon ? 'bg-slate-900 text-white border border-slate-800' : 'text-slate-400 hover:text-slate-200'
+                      timeHorizon === horizon ? 'bg-[#1e2430] text-white border border-indigo-500/40 shadow-sm' : 'text-[#94a3b8] hover:text-[#f1f5f9]'
                     }`}
                   >
                     {horizon}
@@ -352,7 +358,7 @@ export default function WatchlistPage() {
             {/* Re-engineered ApexChart Layout Context */}
             <div className="h-[400px] w-full mt-4 relative z-10 block">
               {isLoading ? (
-                <div className="h-full w-full flex items-center justify-center text-sm font-mono text-slate-500 animate-pulse">
+                <div className="h-full w-full flex items-center justify-center text-sm font-mono text-[#94a3b8] animate-pulse">
                   Querying institutional aggregates from Polygon...
                 </div>
               ) : liveSeries.length > 0 ? (

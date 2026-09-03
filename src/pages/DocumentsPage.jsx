@@ -134,25 +134,31 @@ export default function DocumentsPage() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased">
+    <div className="min-h-screen bg-[#0b0e14] text-[#f1f5f9] font-sans antialiased relative selection:bg-indigo-500/30 selection:text-indigo-200">
+      {/* Top Ambient Space Glow */}
+      <div 
+        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(ellipse_at_top,_rgba(99,102,241,0.12),_transparent_70%)]" 
+        aria-hidden="true" 
+      />
+
       {/* Header */}
-      <header className="border-b border-slate-900 bg-slate-900/80 px-4 py-4 backdrop-blur sticky top-0 z-20">
+      <header className="border-b border-white/[0.08] bg-[#0b0e14]/80 px-4 py-4 backdrop-blur sticky top-0 z-20">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <div className="flex items-center gap-4">
             <Link
               to="/"
-              className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm font-medium text-slate-200 transition hover:border-emerald-500/50 hover:text-white"
+              className="rounded-lg border border-white/[0.08] bg-[#151922] px-3 py-1.5 text-sm font-medium text-[#f1f5f9] transition hover:border-indigo-500/40 hover:text-white"
             >
               ← Home
             </Link>
-            <span className="hidden sm:inline-block text-xs font-mono text-slate-500">
+            <span className="hidden sm:inline-block text-xs font-mono text-[#94a3b8]">
               // INSTITUTIONAL EDGAR PARSER & RESEARCH REPOSITORY
             </span>
           </div>
           {data?.lastUpdated && (
             <div className="flex items-center gap-2 text-right">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span className="text-xs font-mono text-slate-400">
+              <span className="text-xs font-mono text-[#94a3b8]">
                 Pipeline Synced: {new Date(data.lastUpdated).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
               </span>
             </div>
@@ -160,24 +166,24 @@ export default function DocumentsPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-8">
+      <main className="relative mx-auto max-w-7xl px-4 py-8">
         {/* Title Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-900 pb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
           <div>
             <span className="text-xs font-semibold font-mono uppercase tracking-widest text-emerald-400">
               SEC Intelligence Base
             </span>
-            <h1 className="text-3xl font-bold tracking-tight text-white mt-1">
+            <h1 className="text-3xl font-bold tracking-tight text-[#f1f5f9] mt-1">
               Filing Documents & Institutional Summaries
             </h1>
-            <p className="mt-1.5 text-sm text-slate-400 max-w-2xl">
+            <p className="mt-1.5 text-sm text-[#94a3b8] max-w-2xl leading-relaxed">
               Digestible executive summaries, segment breakdowns, and risk factors extracted from 10-K, 10-Q, and 8-K filings with raw SEC text backup.
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 text-right">
-              <div className="text-xs text-slate-400 font-mono">Cataloged Sections</div>
-              <div className="text-lg font-mono font-bold text-emerald-300">
+            <div className="bg-[#151922] border border-white/[0.08] rounded-xl px-4 py-2 text-right shadow-md">
+              <div className="text-xs text-[#94a3b8] font-mono">Cataloged Sections</div>
+              <div className="text-lg font-mono font-bold text-emerald-400">
                 {data?.totalSectionsCount || 0}
               </div>
             </div>
@@ -195,20 +201,20 @@ export default function DocumentsPage() {
                 onClick={() => setSelectedTicker(t)}
                 className={`flex items-center gap-3 px-5 py-3 rounded-2xl border transition text-left ${
                   isSelected
-                    ? 'bg-slate-900 border-emerald-500/50 shadow-lg shadow-emerald-950/20'
-                    : 'bg-slate-950 border-slate-800/80 hover:bg-slate-900/50 text-slate-400'
+                    ? 'bg-[#1a1f2b] border-indigo-500/50 shadow-lg shadow-indigo-950/20 ring-1 ring-indigo-500/30'
+                    : 'bg-[#151922] border-white/[0.08] hover:border-white/[0.14] hover:bg-[#1a1f2b] text-[#94a3b8]'
                 }`}
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className={`font-mono font-bold text-base ${isSelected ? 'text-white' : 'text-slate-300'}`}>
+                    <span className={`font-mono font-bold text-base ${isSelected ? 'text-white' : 'text-[#f1f5f9]'}`}>
                       {t}
                     </span>
-                    <span className="text-xs font-mono bg-slate-800/80 text-emerald-400 px-2 py-0.5 rounded-full border border-slate-700">
+                    <span className="text-xs font-mono bg-[#0b0e14] text-emerald-400 px-2 py-0.5 rounded-full border border-white/[0.08]">
                       {count} filings
                     </span>
                   </div>
-                  <div className="text-xs text-slate-500 mt-0.5">
+                  <div className="text-xs text-[#94a3b8] mt-0.5">
                     {TICKER_NAMES[t] || t}
                   </div>
                 </div>
@@ -218,9 +224,9 @@ export default function DocumentsPage() {
         </div>
 
         {/* Form Filter Chips & Search Bar */}
-        <div className="mt-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-slate-900/50 p-3 rounded-2xl border border-slate-900">
+        <div className="mt-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-[#151922] p-3 rounded-2xl border border-white/[0.08] shadow-md">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-slate-500 font-mono uppercase px-2 flex items-center gap-1.5">
+            <span className="text-xs text-[#94a3b8] font-mono uppercase px-2 flex items-center gap-1.5">
               <Filter size={13} /> Filter:
             </span>
             {[
@@ -234,8 +240,8 @@ export default function DocumentsPage() {
                 onClick={() => setFormFilter(f.id)}
                 className={`px-3 py-1.5 text-xs font-mono rounded-lg transition ${
                   formFilter === f.id
-                    ? 'bg-slate-800 text-white font-bold border border-slate-700'
-                    : 'text-slate-400 hover:text-slate-200'
+                    ? 'bg-[#1e2430] text-white font-bold border border-indigo-500/50 shadow-sm'
+                    : 'text-[#94a3b8] hover:text-[#f1f5f9]'
                 }`}
               >
                 {f.label}
@@ -244,13 +250,13 @@ export default function DocumentsPage() {
           </div>
 
           <div className="relative min-w-[280px]">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94a3b8]" />
             <input
               type="text"
               placeholder="Search sections, keywords, items..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-3 py-1.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+              className="w-full bg-[#0b0e14] border border-white/[0.08] rounded-xl pl-10 pr-3 py-1.5 text-sm text-[#f1f5f9] placeholder-[#94a3b8] focus:outline-none focus:border-indigo-500"
             />
           </div>
         </div>
@@ -258,7 +264,7 @@ export default function DocumentsPage() {
         {/* Filings List Cards */}
         <div className="mt-8 space-y-6">
           {filteredFilings.length === 0 ? (
-            <div className="rounded-3xl border border-slate-900 bg-slate-900/20 p-12 text-center text-slate-500 font-mono text-sm">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#151922] p-12 text-center text-[#94a3b8] font-mono text-sm">
               No filings match your current filter or search criteria for {selectedTicker}.
             </div>
           ) : (
@@ -270,26 +276,26 @@ export default function DocumentsPage() {
               return (
                 <article
                   key={`${filing.date}_${filing.form}_${fIdx}`}
-                  className="rounded-3xl border border-slate-800/80 bg-slate-900/40 p-6 shadow-xl space-y-5 transition hover:border-slate-700/80"
+                  className="rounded-2xl border border-white/[0.08] bg-[#151922] p-6 shadow-xl space-y-5 transition hover:border-white/[0.14]"
                 >
                   {/* Filing Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
                     <div className="flex flex-wrap items-center gap-3">
                       <span className={`px-3 py-1 text-xs font-mono font-bold rounded-lg border uppercase tracking-wider ${badgeClass}`}>
                         {filing.badge || filing.form}
                       </span>
-                      <h2 className="text-lg font-bold text-white font-sans">
+                      <h2 className="text-lg font-bold text-[#f1f5f9] font-sans">
                         {filing.title}
                       </h2>
                     </div>
 
-                    <div className="flex items-center gap-3 text-xs font-mono text-slate-400">
-                      <div className="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">
-                        <Calendar size={13} className="text-slate-500" />
+                    <div className="flex items-center gap-3 text-xs font-mono text-[#94a3b8]">
+                      <div className="flex items-center gap-1.5 bg-[#0b0e14] px-2.5 py-1 rounded-lg border border-white/[0.08]">
+                        <Calendar size={13} className="text-[#94a3b8]" />
                         <span>Filed: {filing.date}</span>
                       </div>
-                      <div className="flex items-center gap-1.5 bg-slate-950 px-2.5 py-1 rounded-md border border-slate-800">
-                        <Layers size={13} className="text-slate-500" />
+                      <div className="flex items-center gap-1.5 bg-[#0b0e14] px-2.5 py-1 rounded-lg border border-white/[0.08]">
+                        <Layers size={13} className="text-[#94a3b8]" />
                         <span>{visibleSections.length} {visibleSections.length === 1 ? 'section' : 'sections'} parsed</span>
                       </div>
                     </div>
@@ -302,35 +308,35 @@ export default function DocumentsPage() {
                       const isBusiness = secKey === 'business';
                       const isRisk = secKey === 'risk_factors';
 
-                      let cardAccent = 'border-slate-800 bg-slate-950/70 hover:border-emerald-500/50 hover:bg-slate-900/90';
+                      let cardAccent = 'border-white/[0.08] bg-[#0b0e14] hover:border-indigo-500/40 hover:bg-[#10141d]';
                       if (isBusiness) {
-                        cardAccent = 'border-indigo-500/30 bg-indigo-950/15 hover:border-indigo-400/60 hover:bg-indigo-950/30';
+                        cardAccent = 'border-indigo-500/30 bg-indigo-950/20 hover:border-indigo-400/60 hover:bg-indigo-950/35';
                       } else if (isRisk) {
-                        cardAccent = 'border-rose-500/30 bg-rose-950/15 hover:border-rose-400/60 hover:bg-rose-950/30';
+                        cardAccent = 'border-rose-500/30 bg-rose-950/20 hover:border-rose-400/60 hover:bg-rose-950/35';
                       }
 
                       return (
                         <div
                           key={secKey}
                           onClick={() => handleOpenModal(filing, secKey, sec)}
-                          className={`group relative flex flex-col justify-between rounded-2xl border p-4 transition-all duration-200 cursor-pointer shadow-md hover:shadow-lg ${cardAccent}`}
+                          className={`group relative flex flex-col justify-between rounded-xl border p-4 transition-all duration-200 cursor-pointer shadow-md hover:shadow-[0_0_20px_rgba(99,102,241,0.12)] ${cardAccent}`}
                         >
                           <div className="space-y-2.5">
                             {/* Card Top Title & Icon */}
                             <div className="flex items-start justify-between gap-2">
                               <div className="flex items-center gap-2">
                                 {getSectionIcon(secKey)}
-                                <span className="font-mono text-xs font-bold uppercase text-slate-200 group-hover:text-emerald-300 transition">
+                                <span className="font-mono text-xs font-bold uppercase text-[#f1f5f9] group-hover:text-indigo-300 transition">
                                   {sec.name}
                                 </span>
                               </div>
-                              <Maximize2 size={13} className="text-slate-600 group-hover:text-emerald-400 transition shrink-0" />
+                              <Maximize2 size={13} className="text-[#94a3b8] group-hover:text-indigo-400 transition shrink-0" />
                             </div>
 
                             {/* Section item tag and metrics */}
-                            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-500">
+                            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#94a3b8]">
                               {sec.itemTag && (
-                                <span className="text-[10px] bg-slate-900 text-slate-300 px-1.5 py-0.5 rounded border border-slate-800 font-semibold">
+                                <span className="text-[10px] bg-[#151922] text-[#f1f5f9] px-1.5 py-0.5 rounded border border-white/[0.08] font-semibold">
                                   {sec.itemTag}
                                 </span>
                               )}
@@ -348,13 +354,13 @@ export default function DocumentsPage() {
                             </div>
 
                             {/* Clean Text or Summary Preview */}
-                            <div className="text-xs text-slate-400 leading-relaxed line-clamp-3 whitespace-pre-line">
+                            <div className="text-xs text-[#94a3b8] leading-relaxed line-clamp-3 whitespace-pre-line">
                               {sec.preview || 'Clean section extracted. Click to inspect executive takeaways.'}
                             </div>
                           </div>
 
                           {/* Card Footer action hint */}
-                          <div className="mt-4 pt-2.5 border-t border-slate-900 flex items-center justify-between text-[11px] font-mono text-slate-500 group-hover:text-emerald-400 transition">
+                          <div className="mt-4 pt-2.5 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-[#94a3b8] group-hover:text-indigo-400 transition">
                             <span>Read Executive Summary</span>
                             <ArrowRight size={13} className="group-hover:translate-x-1 transition" />
                           </div>
@@ -370,42 +376,42 @@ export default function DocumentsPage() {
       </main>
 
       {/* ========================================================================= */}
-      {/* INTERACTIVE DIGESTIBLE EXECUTIVE SUMMARY MODAL */}
+      {/* SECTION READER MODAL (Executive Takeaways & Raw Text) */}
       {/* ========================================================================= */}
       {activeModal && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-950/85 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0b0e14]/85 backdrop-blur-md"
           onClick={() => setActiveModal(null)}
         >
           <div
-            className="relative flex flex-col w-full max-w-5xl max-h-[92vh] bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden"
+            className="relative flex flex-col w-full max-w-5xl max-h-[92vh] bg-[#151922] border border-white/[0.08] rounded-2xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 p-5 bg-slate-950/70">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] p-5 bg-[#0b0e14]">
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-1.5">
                   <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 rounded-md">
                     {activeModal.filing.ticker}
                   </span>
-                  <span className="px-2.5 py-0.5 text-xs font-mono bg-slate-800 text-slate-300 border border-slate-700 rounded-md">
+                  <span className="px-2.5 py-0.5 text-xs font-mono bg-[#151922] text-[#f1f5f9] border border-white/[0.08] rounded-md">
                     {activeModal.filing.form}
                   </span>
                   {activeModal.section.itemTag && (
-                    <span className="px-2 py-0.5 text-[11px] font-mono bg-slate-900 text-slate-300 border border-slate-800 rounded-md">
+                    <span className="px-2 py-0.5 text-[11px] font-mono bg-[#151922] text-[#94a3b8] border border-white/[0.08] rounded-md">
                       {activeModal.section.itemTag}
                     </span>
                   )}
-                  <span className="text-xs font-mono text-slate-400 flex items-center gap-1">
-                    <Calendar size={12} className="text-slate-500" />
+                  <span className="text-xs font-mono text-[#94a3b8] flex items-center gap-1">
+                    <Calendar size={12} className="text-[#94a3b8]" />
                     {activeModal.filing.date}
                   </span>
                   <span className="text-xs text-slate-600">·</span>
-                  <span className="text-xs text-slate-400 font-mono">
+                  <span className="text-xs text-[#94a3b8] font-mono">
                     {activeModal.filing.title}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold text-white flex items-center gap-2">
+                <h3 className="text-xl font-bold text-[#f1f5f9] flex items-center gap-2">
                   {getSectionIcon(activeModal.sectionKey)}
                   {activeModal.section.name}
                 </h3>
@@ -415,7 +421,7 @@ export default function DocumentsPage() {
               <div className="flex items-center gap-2 self-end sm:self-center">
                 <button
                   onClick={() => setActiveModal(null)}
-                  className="p-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                  className="p-2 rounded-xl bg-[#151922] border border-white/[0.08] text-[#94a3b8] hover:text-white hover:bg-[#1e2430] transition"
                   aria-label="Close modal"
                 >
                   <X size={18} />
@@ -430,9 +436,9 @@ export default function DocumentsPage() {
               {activeModal.section.structuredSummary?.metrics && (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   {Object.entries(activeModal.section.structuredSummary.metrics).map(([mKey, mVal]) => (
-                    <div key={mKey} className="bg-slate-950/80 p-3 rounded-2xl border border-slate-800/80 shadow-sm">
-                      <div className="text-[11px] font-mono text-slate-400">{mKey}</div>
-                      <div className="text-base font-bold font-mono text-white mt-1">{mVal}</div>
+                    <div key={mKey} className="bg-[#0b0e14] p-3 rounded-xl border border-white/[0.08] shadow-inner">
+                      <div className="text-[11px] font-mono text-[#94a3b8]">{mKey}</div>
+                      <div className="text-base font-bold font-mono text-[#f1f5f9] mt-1">{mVal}</div>
                     </div>
                   ))}
                 </div>
@@ -444,11 +450,11 @@ export default function DocumentsPage() {
               {activeModal.sectionKey === 'business' && activeModal.section.structuredSummary && (
                 <div className="space-y-6">
                   {/* Core Business Model & Mission */}
-                  <div className="rounded-2xl border border-indigo-500/30 bg-indigo-950/20 p-5 space-y-3">
+                  <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
                     <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-300">
                       <Building2 size={15} /> Core Business Model & Mission
                     </div>
-                    <ul className="space-y-2 text-sm text-slate-200 leading-relaxed">
+                    <ul className="space-y-2 text-sm text-[#94a3b8] leading-relaxed">
                       {activeModal.section.structuredSummary.businessModel?.map((point, idx) => (
                         <li key={idx} className="flex items-start gap-2.5">
                           <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>
@@ -458,38 +464,33 @@ export default function DocumentsPage() {
                     </ul>
                   </div>
 
-                  {/* Strategic Revenue Drivers & Segment Breakdown */}
-                  {activeModal.section.structuredSummary.keySegments?.length > 0 && (
+                  {/* Primary Operating Segments */}
+                  {activeModal.section.structuredSummary.segments && (
                     <div className="space-y-3">
                       <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
-                        <PieChart size={15} className="text-sky-400" /> Strategic Revenue Drivers & Segment Breakdown
+                        <PieChart size={15} className="text-indigo-400" /> Revenue & Operating Segments
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        {activeModal.section.structuredSummary.keySegments.map((seg, sIdx) => (
-                          <div key={sIdx} className="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-1.5 shadow-sm">
-                            <div className="flex items-center justify-between">
-                              <span className="font-bold text-white text-sm">{seg.name}</span>
-                              <span className="text-xs font-mono font-bold text-sky-400 bg-sky-950/60 border border-sky-500/30 px-2 py-0.5 rounded-md">
-                                {seg.share}
-                              </span>
-                            </div>
-                            <p className="text-xs text-slate-400 leading-relaxed">{seg.focus}</p>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        {activeModal.section.structuredSummary.segments.map((seg, sIdx) => (
+                          <div key={sIdx} className="bg-[#0b0e14] p-4 rounded-xl border border-white/[0.08] space-y-2 shadow-inner">
+                            <div className="text-sm font-bold text-indigo-200">{seg.name}</div>
+                            <p className="text-xs text-[#94a3b8] leading-relaxed">{seg.description}</p>
                           </div>
                         ))}
                       </div>
                     </div>
                   )}
 
-                  {/* Strategic Initiatives & Risks */}
+                  {/* Strategic Priorities & Competitive Moats */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Initiatives */}
-                    <div className="rounded-2xl border border-emerald-500/25 bg-emerald-950/15 p-5 space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
-                        <Cpu size={15} /> Key Strategic AI & Infra Initiatives
+                    {/* Priorities */}
+                    <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
+                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+                        <Lightbulb size={15} /> Strategic Priorities
                       </div>
-                      <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
-                        {activeModal.section.structuredSummary.strategicInitiatives?.map((item, iIdx) => (
-                          <li key={iIdx} className="flex items-start gap-2">
+                      <ul className="space-y-2 text-xs text-[#94a3b8] leading-relaxed">
+                        {activeModal.section.structuredSummary.strategicPriorities?.map((item, pIdx) => (
+                          <li key={pIdx} className="flex items-start gap-2">
                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
                             <span>{item}</span>
                           </li>
@@ -497,15 +498,15 @@ export default function DocumentsPage() {
                       </ul>
                     </div>
 
-                    {/* Primary Risks */}
-                    <div className="rounded-2xl border border-rose-500/25 bg-rose-950/15 p-5 space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-rose-300">
-                        <AlertTriangle size={15} /> Primary Operational & Market Risks
+                    {/* Competitive Moats */}
+                    <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
+                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-400">
+                        <Shield size={15} /> Competitive Moats & Ecosystem
                       </div>
-                      <ul className="space-y-2 text-xs text-slate-300 leading-relaxed">
-                        {activeModal.section.structuredSummary.primaryRisks?.map((item, rIdx) => (
-                          <li key={rIdx} className="flex items-start gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-rose-400 mt-1.5 shrink-0"></span>
+                      <ul className="space-y-2 text-xs text-[#94a3b8] leading-relaxed">
+                        {activeModal.section.structuredSummary.competitiveMoats?.map((item, mIdx) => (
+                          <li key={mIdx} className="flex items-start gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
                             <span>{item}</span>
                           </li>
                         ))}
@@ -525,12 +526,12 @@ export default function DocumentsPage() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {activeModal.section.structuredSummary.riskCategories?.map((rc, rIdx) => (
-                      <div key={rIdx} className="bg-slate-950/70 p-4 rounded-2xl border border-rose-500/20 space-y-2">
+                      <div key={rIdx} className="bg-[#0b0e14] p-4 rounded-xl border border-rose-500/20 space-y-2 shadow-inner">
                         <div className="text-sm font-bold text-rose-300 flex items-center gap-2">
                           <span className="text-xs font-mono text-rose-400/80">0{rIdx + 1}.</span>
                           {rc.category}
                         </div>
-                        <p className="text-xs text-slate-300 leading-relaxed">{rc.details}</p>
+                        <p className="text-xs text-[#94a3b8] leading-relaxed">{rc.details}</p>
                       </div>
                     ))}
                   </div>
@@ -541,11 +542,11 @@ export default function DocumentsPage() {
               {/* 3. MD&A SECTION TAKEAWAYS */}
               {/* ========================================================================= */}
               {activeModal.sectionKey === 'mdna' && activeModal.section.structuredSummary && (
-                <div className="rounded-2xl border border-sky-500/30 bg-sky-950/20 p-5 space-y-3">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-300">
                     <TrendingUp size={15} /> Management's Discussion & Operational Highlights
                   </div>
-                  <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed">
+                  <ul className="space-y-2.5 text-sm text-[#94a3b8] leading-relaxed">
                     {activeModal.section.structuredSummary.keyDiscussionPoints?.map((pt, pIdx) => (
                       <li key={pIdx} className="flex items-start gap-2.5">
                         <span className="h-1.5 w-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
@@ -560,11 +561,11 @@ export default function DocumentsPage() {
               {/* 4. FINANCIAL STATEMENTS SECTION TAKEAWAYS */}
               {/* ========================================================================= */}
               {activeModal.sectionKey === 'financials' && activeModal.section.structuredSummary && (
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 space-y-3">
+                <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
                     <DollarSign size={15} /> Financial Position & Balance Sheet Health
                   </div>
-                  <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed">
+                  <ul className="space-y-2.5 text-sm text-[#94a3b8] leading-relaxed">
                     {activeModal.section.structuredSummary.financialHighlights?.map((pt, pIdx) => (
                       <li key={pIdx} className="flex items-start gap-2.5">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 mt-2 shrink-0"></span>
@@ -576,27 +577,27 @@ export default function DocumentsPage() {
               )}
 
               {/* ========================================================================= */}
-              {/* 5. EARNINGS / EVENT SECTION TAKEAWAYS */}
+              {/* 5. DEFAULT EXECUTIVE BULLETS (EARNINGS, 8-K, OTHER) */}
               {/* ========================================================================= */}
-              {activeModal.sectionKey === 'earnings' && activeModal.section.structuredSummary && (
-                <div className="rounded-2xl border border-amber-500/30 bg-amber-950/20 p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-300">
-                    <Activity size={15} /> Quarterly Results & Executive Commentary
+              {['earnings', 'other_events'].includes(activeModal.sectionKey) && activeModal.section.executiveBullets && (
+                <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
+                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-400">
+                    <Sparkles size={15} /> Key Disclosures & Earnings Takeaways
                   </div>
                   <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed">
-                    {activeModal.section.structuredSummary.earningsTakeaways?.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2.5">
+                    {activeModal.section.executiveBullets.map((bullet, bIdx) => (
+                      <li key={bIdx} className="flex items-start gap-2.5">
                         <span className="h-1.5 w-1.5 rounded-full bg-amber-400 mt-2 shrink-0"></span>
-                        <span>{pt}</span>
+                        <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
 
-              {/* CAPEX & INFRASTRUCTURE HIGHLIGHTS CALLOUT */}
+              {/* CAPEX EXCERPTS CALLOUT IF AVAILABLE */}
               {activeModal.section.capexHighlights && activeModal.section.capexHighlights.length > 0 && (
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 space-y-2.5">
+                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
                     <Sparkles size={14} /> Key Capex & Infrastructure Highlights Extracted:
                   </div>
@@ -613,46 +614,46 @@ export default function DocumentsPage() {
               {/* ========================================================================= */}
               {/* COLLAPSIBLE RAW SEC TEXT ACCORDION (Default Closed) */}
               {/* ========================================================================= */}
-              <div className="pt-2 border-t border-slate-800">
+              <div className="pt-2 border-t border-white/[0.08]">
                 <button
                   onClick={() => setShowRawText(!showRawText)}
-                  className="w-full flex items-center justify-between p-4 rounded-2xl bg-slate-950 border border-slate-800 hover:border-slate-700 hover:bg-slate-900/60 transition text-left"
+                  className="w-full flex items-center justify-between p-4 rounded-xl bg-[#0b0e14] border border-white/[0.08] hover:border-white/[0.14] hover:bg-[#1a1f2b] transition text-left shadow-inner"
                 >
                   <div className="flex items-center gap-3">
-                    <FileText size={16} className="text-slate-400" />
+                    <FileText size={16} className="text-[#94a3b8]" />
                     <div>
-                      <div className="text-xs font-mono font-bold text-slate-200 uppercase">
+                      <div className="text-xs font-mono font-bold text-[#f1f5f9] uppercase">
                         {showRawText ? 'Hide Raw SEC Filing Text' : 'View Raw SEC Filing Text'}
                       </div>
-                      <div className="text-[11px] font-mono text-slate-500">
+                      <div className="text-[11px] font-mono text-[#94a3b8]">
                         {activeModal.section.length.toLocaleString()} characters · {activeModal.section.wordCount?.toLocaleString() || 0} words
                       </div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#94a3b8]">
                     <span>{showRawText ? 'Collapse' : 'Expand'}</span>
                     {showRawText ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                   </div>
                 </button>
 
                 {showRawText && (
-                  <div className="mt-4 rounded-2xl border border-slate-800 bg-slate-950/90 p-5 space-y-4 shadow-inner">
+                  <div className="mt-4 rounded-xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-4 shadow-inner">
                     {/* Controls Bar inside Accordion */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-400 bg-slate-900/70 p-3 rounded-xl border border-slate-800">
+                    <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#94a3b8] bg-[#151922] p-3 rounded-xl border border-white/[0.08]">
                       <div className="flex items-center gap-3">
                         <button
                           onClick={() => setReaderFontMono(!readerFontMono)}
                           className={`px-3 py-1 rounded-lg border transition ${
                             readerFontMono
-                              ? 'bg-slate-800 text-emerald-300 border-slate-700'
-                              : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
+                              ? 'bg-[#1e2430] text-emerald-400 border-emerald-500/40'
+                              : 'bg-[#0b0e14] text-[#94a3b8] border-white/[0.08] hover:text-white'
                           }`}
                         >
                           {readerFontMono ? 'Mono: ON' : 'Mono: OFF'}
                         </button>
                         <button
                           onClick={() => handleCopyText(activeModal.section.content)}
-                          className="flex items-center gap-1.5 bg-slate-950 hover:bg-slate-800 text-slate-200 border border-slate-800 px-3 py-1 rounded-lg transition"
+                          className="flex items-center gap-1.5 bg-[#0b0e14] hover:bg-[#1e2430] text-[#f1f5f9] border border-white/[0.08] px-3 py-1 rounded-lg transition"
                         >
                           {copied ? (
                             <>
@@ -661,7 +662,7 @@ export default function DocumentsPage() {
                             </>
                           ) : (
                             <>
-                              <Copy size={13} className="text-slate-400" />
+                              <Copy size={13} className="text-[#94a3b8]" />
                               <span>Copy Text</span>
                             </>
                           )}
@@ -669,20 +670,20 @@ export default function DocumentsPage() {
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <Search size={13} className="text-slate-500" />
+                        <Search size={13} className="text-[#94a3b8]" />
                         <input
                           type="text"
                           placeholder="Find in section..."
                           value={modalSearch}
                           onChange={(e) => setModalSearch(e.target.value)}
-                          className="bg-slate-950 border border-slate-800 rounded px-2.5 py-0.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500"
+                          className="bg-[#0b0e14] border border-white/[0.08] rounded px-2.5 py-0.5 text-xs text-[#f1f5f9] placeholder-slate-600 focus:outline-none focus:border-indigo-500"
                         />
                       </div>
                     </div>
 
                     {/* Clean Raw Content */}
                     <div
-                      className={`text-sm leading-relaxed whitespace-pre-wrap max-h-[500px] overflow-y-auto p-4 bg-slate-950 rounded-xl border border-slate-900 ${
+                      className={`text-sm leading-relaxed whitespace-pre-wrap max-h-[500px] overflow-y-auto p-4 bg-[#0b0e14] rounded-xl border border-white/[0.08] ${
                         readerFontMono ? 'font-mono text-xs text-slate-300' : 'font-sans text-slate-200'
                       }`}
                     >
@@ -694,8 +695,8 @@ export default function DocumentsPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="border-t border-slate-800 px-6 py-3 bg-slate-950/60 flex items-center justify-between text-xs font-mono text-slate-500">
-              <span>Press <kbd className="bg-slate-800 px-1.5 py-0.5 rounded border border-slate-700 text-slate-300">ESC</kbd> to close</span>
+            <div className="border-t border-white/[0.08] px-6 py-3 bg-[#0b0e14] flex items-center justify-between text-xs font-mono text-[#94a3b8]">
+              <span>Press <kbd className="bg-[#151922] px-1.5 py-0.5 rounded border border-white/[0.08] text-[#f1f5f9]">ESC</kbd> to close</span>
               <span>Institutional SEC Filing Intelligence ({activeModal.filing.date})</span>
             </div>
           </div>
