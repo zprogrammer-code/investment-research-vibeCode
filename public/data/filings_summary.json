@@ -1,8 +1,48 @@
 {
-  "lastUpdated": "2026-08-31T14:13:49.826449",
-  "totalSectionsCount": 37,
+  "lastUpdated": "2026-09-08T12:34:10.271052",
+  "totalSectionsCount": 38,
   "tickers": {
     "MSFT": [
+      {
+        "date": "2026-09-02",
+        "form": "8-K",
+        "ticker": "MSFT",
+        "sections": {
+          "regfd": {
+            "name": "Regulation FD Disclosures",
+            "itemTag": "Item 7.01 \u00b7 Disclosure",
+            "rawKey": "regfd",
+            "length": 1383,
+            "wordCount": 213,
+            "preview": "\ud83d\udcc4 Event Disclosure (MSFT \u00b7 2026-09-02): Clean corporate update extracted from Form 8-K.",
+            "content": "Item\u20097.01. Regulation FD Disclosure On September 2, 2026, Microsoft Corporation (the \"Company\") posted presentation materials to its Investor Relations website titled \"FY27 Segments and Investor Metrics\" announcing a change in reportable segments and investor metrics. Beginning in fiscal year 2027, the Company will manage its operations under this updated reporting structure and report its financial performance based on two reportable segments: (1) Agents and Infra and (2) Devices and Consumer. A copy of the presentation materials is furnished as Exhibit 99.1 to this report. The exhibit furnished on this report under Regulation FD provides a description of our updated reporting structure and presents summary financial information and historical data on a basis consistent with the updated reporting structure. In accordance with General Instruction B.2 of Form 8-K, the information in this Current Report on Form 8-K, including Exhibit 99.1, shall not be deemed to be \"filed\" for purposes of Section 18 of the Securities Exchange Act of 1934, as amended (the \"Exchange Act\"), or otherwise subject to the liability of that section, and shall not be incorporated by reference into any registration statement or other document filed under the Securities Act of 1933, as amended, or the Exchange Act, except as shall be expressly set forth by specific reference in such filing.",
+            "structuredSummary": {
+              "title": "Microsoft Corp. \u00b7 Material Corporate Event Disclosure",
+              "metrics": {
+                "Filing Type": "Form 8-K",
+                "Filing Date": "2026-09-02",
+                "Ticker": "MSFT"
+              },
+              "eventHighlights": [
+                "Official SEC regulatory filing submitted on 2026-09-02.",
+                "Discloses institutional corporate updates, financing terms, or corporate governance actions.",
+                "Full clean text preserved in the raw filing viewer below."
+              ],
+              "previewText": "\ud83d\udcc4 Event Disclosure (MSFT \u00b7 2026-09-02): Clean corporate update extracted from Form 8-K."
+            },
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2026-09-02_8-K_MSFT_cleaned.txt",
+          "2026-09-02_8-K_MSFT_collapsed.txt",
+          "2026-09-02_8-K_MSFT_section_regfd.txt"
+        ],
+        "title": "Material Corporate Event (September 2026)",
+        "badge": "Corporate 8-K",
+        "eventCategory": "Material Events",
+        "badgeColor": "slate"
+      },
       {
         "date": "2026-07-29",
         "form": "10-K",

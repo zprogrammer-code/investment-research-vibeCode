@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Sliders, Layers, Zap, Sparkles } from 'lucide-react';
 import TechnologyPyramidModel from '../components/TechnologyPyramidModel.jsx';
 import CloudRiskCalculator from '../components/CloudRiskCalculator.jsx';
+import Navbar from '../components/Navbar.jsx';
 
 export default function ScenariosPage() {
   const [activeModel, setActiveModel] = useState('cloud-risk');
@@ -16,28 +17,7 @@ export default function ScenariosPage() {
       />
 
       {/* Sticky Header */}
-      <header className="border-b border-white/[0.08] bg-[#0b0e14]/80 px-4 py-4 backdrop-blur sticky top-0 z-30">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link
-              to="/"
-              className="rounded-lg border border-white/[0.08] bg-[#151922] px-3 py-1.5 text-sm font-medium text-[#f1f5f9] transition hover:border-indigo-500/40 hover:text-white"
-            >
-              ← Home
-            </Link>
-            <span className="hidden sm:inline-block text-xs font-mono text-[#94a3b8]">
-              // QUANTITATIVE SCENARIO LAB & STRESS-TEST ENGINE
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-mono font-medium text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Real-time Simulation Active
-            </span>
-          </div>
-        </div>
-      </header>
+      <Navbar backTo="/" contextBadge="// QUANTITATIVE SCENARIO LAB & STRESS-TEST ENGINE" />
 
       <main className="relative mx-auto max-w-7xl px-4 py-8 space-y-8">
         {/* Title Header */}

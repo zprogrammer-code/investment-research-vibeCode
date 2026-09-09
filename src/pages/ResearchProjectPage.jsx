@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import CloudRiskCalculator from '../components/CloudRiskCalculator.jsx';
 import StarPortfolioTracker from '../components/StarPortfolioTracker.jsx';
+import Navbar from '../components/Navbar.jsx';
 
 const TITLES = {
   'data-processing': 'AI, Data Processing and Cloud Computing',
@@ -106,19 +107,7 @@ export default function ResearchProjectPage() {
   if (projectId !== 'data-processing') {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased">
-        <header className="border-b border-slate-800 bg-slate-900/80 px-4 py-4 backdrop-blur sticky top-0 z-20">
-          <div className="mx-auto flex max-w-6xl items-center gap-4">
-            <Link
-              to="/"
-              className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm font-medium text-slate-200 transition hover:border-emerald-500/50 hover:text-white"
-            >
-              ← Home
-            </Link>
-            <span className="text-xs font-mono text-slate-500">
-              // INSTITUTIONAL RESEARCH REPOSITORY
-            </span>
-          </div>
-        </header>
+        <Navbar backTo="/" contextBadge="// INSTITUTIONAL RESEARCH REPOSITORY" />
         <main className="mx-auto max-w-6xl px-4 py-16 text-center">
           <div className="mx-auto max-w-xl rounded-3xl border border-slate-800 bg-slate-900/40 p-10 shadow-2xl">
             <h1 className="text-3xl font-bold tracking-tight text-white">{title}</h1>
@@ -147,28 +136,18 @@ export default function ResearchProjectPage() {
         aria-hidden="true" 
       />
 
-      {/* Sticky Header */}
-      <header className="border-b border-white/[0.08] bg-[#0b0e14]/80 px-4 py-4 backdrop-blur sticky top-0 z-30">
-        <div className="mx-auto flex max-w-6xl items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link
-              to="/"
-              className="rounded-lg border border-white/[0.08] bg-[#151922] px-3 py-1.5 text-sm font-medium text-[#f1f5f9] transition hover:border-indigo-500/40 hover:text-white"
-            >
-              ← Home
-            </Link>
-            <span className="hidden sm:inline-block text-xs font-mono text-[#94a3b8]">
-              // INSTITUTIONAL THESIS REPORT · SERIES 04
-            </span>
-          </div>
+      {/* Global Header */}
+      <Navbar backTo="/" contextBadge="// INSTITUTIONAL THESIS REPORT · SERIES 04" />
 
-          {/* Quick Chapter Anchors */}
-          <nav className="hidden lg:flex items-center gap-2 text-xs font-mono">
+      {/* Sticky Chapter Quick-Nav Sub-Bar */}
+      <div className="border-b border-white/[0.08] bg-[#0b0e14]/90 px-4 py-2.5 backdrop-blur sticky top-[65px] z-20 overflow-x-auto shadow-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+          <nav className="flex items-center gap-2 text-xs font-mono">
             {CHAPTERS.map((ch) => (
               <a
                 key={ch.id}
                 href={`#${ch.id}`}
-                className="rounded-lg px-2.5 py-1 text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#151922] transition"
+                className="whitespace-nowrap rounded-lg px-2.5 py-1 text-[#94a3b8] hover:text-[#f1f5f9] hover:bg-[#151922] transition"
               >
                 <span className="text-emerald-400 font-bold mr-1">{ch.number}</span>
                 {ch.title}
@@ -176,14 +155,14 @@ export default function ResearchProjectPage() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="hidden sm:flex items-center gap-2 shrink-0">
             <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span className="text-xs font-mono text-emerald-400 font-semibold">
               Live SEC Sync Active
             </span>
           </div>
         </div>
-      </header>
+      </div>
 
       <main className="relative mx-auto max-w-6xl px-4 py-10 space-y-16">
         {/* ========================================================================= */}

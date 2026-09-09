@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { TrendingUp, TrendingDown, Clock, ListRestart } from 'lucide-react';
 import Chart from 'react-apexcharts';
+import Navbar from '../components/Navbar.jsx';
 
 const DEFAULT_TICKERS = [
   { symbol: 'GOOGL', name: 'Alphabet Inc.', sector: 'AI & Cloud', category: 'Hyperscaler', latestForm: '10-Q', hasProcessedFilings: true },
@@ -270,14 +271,7 @@ export default function WatchlistPage() {
         aria-hidden="true" 
       />
 
-      <header className="border-b border-white/[0.08] bg-[#0b0e14]/80 px-4 py-4 backdrop-blur sticky top-0 z-30">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <Link to="/" className="rounded-lg border border-white/[0.08] bg-[#151922] px-3 py-1.5 text-sm font-medium text-[#f1f5f9] transition hover:border-indigo-500/40 hover:text-white">
-            ← Home
-          </Link>
-          <div className="text-xs text-[#94a3b8] font-mono">// FINANCIAL CORE ENGINE v2.0 · LIVE POLYGON FEED</div>
-        </div>
-      </header>
+      <Navbar backTo="/" contextBadge="// FINANCIAL CORE ENGINE v2.0 · LIVE POLYGON FEED" />
 
       <main className="relative mx-auto max-w-7xl px-4 py-8 w-full">
         <div className="mb-8">

@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-08-31T14:13:49.453739",
+  "lastUpdated": "2026-09-08T12:34:09.545474",
   "totalTracked": 8,
   "tickers": [
     {
@@ -8,12 +8,22 @@
       "cik": "0000789019",
       "sector": "Technology / Cloud & AI",
       "category": "Cloud Hyperscaler / Mag 7",
-      "latestFilingDate": "2026-07-29",
-      "latestForm": "10-K",
-      "latestTitle": "Annual Report (FY 2026 Form 10-K)",
+      "latestFilingDate": "2026-09-02",
+      "latestForm": "8-K",
+      "latestTitle": "Material Corporate Event (September 2026)",
       "hasProcessedFilings": true,
-      "filingsCount": 5,
+      "filingsCount": 6,
       "recentFilings": [
+        {
+          "date": "2026-09-02",
+          "form": "8-K",
+          "title": "Material Corporate Event (September 2026)",
+          "badge": "Corporate 8-K",
+          "availableSections": [
+            "regfd"
+          ],
+          "filesCount": 3
+        },
         {
           "date": "2026-07-29",
           "form": "10-K",
@@ -56,19 +66,6 @@
             "risk_factors"
           ],
           "filesCount": 6
-        },
-        {
-          "date": "2025-07-30",
-          "form": "10-K",
-          "title": "Annual Report (FY 2025 Form 10-K)",
-          "badge": "Annual 10-K",
-          "availableSections": [
-            "business",
-            "financials",
-            "mdna",
-            "risk_factors"
-          ],
-          "filesCount": 7
         }
       ],
       "metrics": {

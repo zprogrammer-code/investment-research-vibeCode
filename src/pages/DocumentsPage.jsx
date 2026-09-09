@@ -7,6 +7,7 @@ import {
   Maximize2, ChevronDown, ChevronUp, Cpu, BarChart3, 
   Building2, Shield, AlertTriangle, Lightbulb, PieChart
 } from 'lucide-react';
+import Navbar from '../components/Navbar.jsx';
 
 const TICKER_NAMES = {
   MSFT: 'Microsoft Corporation',
@@ -142,29 +143,10 @@ export default function DocumentsPage() {
       />
 
       {/* Header */}
-      <header className="border-b border-white/[0.08] bg-[#0b0e14]/80 px-4 py-4 backdrop-blur sticky top-0 z-20">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link
-              to="/"
-              className="rounded-lg border border-white/[0.08] bg-[#151922] px-3 py-1.5 text-sm font-medium text-[#f1f5f9] transition hover:border-indigo-500/40 hover:text-white"
-            >
-              ← Home
-            </Link>
-            <span className="hidden sm:inline-block text-xs font-mono text-[#94a3b8]">
-              // INSTITUTIONAL EDGAR PARSER & RESEARCH REPOSITORY
-            </span>
-          </div>
-          {data?.lastUpdated && (
-            <div className="flex items-center gap-2 text-right">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span className="text-xs font-mono text-[#94a3b8]">
-                Pipeline Synced: {new Date(data.lastUpdated).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}
-              </span>
-            </div>
-          )}
-        </div>
-      </header>
+      <Navbar 
+        backTo="/" 
+        contextBadge={data?.lastUpdated ? `// PIPELINE SYNCED: ${new Date(data.lastUpdated).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}` : "// INSTITUTIONAL EDGAR PARSER"} 
+      />
 
       <main className="relative mx-auto max-w-7xl px-4 py-8">
         {/* Title Section */}

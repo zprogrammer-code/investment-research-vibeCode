@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-08-31T14:13:49.019898",
+  "lastUpdated": "2026-09-08T12:34:09.073918",
   "baselinePeriod": "2026 YTD Pipeline Baseline",
   "providers": [
     {
@@ -118,8 +118,25 @@
       "latestCapex": 19.0,
       "filingSource": "10-K / 10-Q Pipeline",
       "highlights": "Aggressive AI datacenters expansion, OpenAI partner compute commitments, ramping Maia accelerator.",
-      "processedFilingsCount": 5,
+      "processedFilingsCount": 6,
       "recentFilings": [
+        {
+          "date": "2026-09-02",
+          "form": "8-K",
+          "title": "Material Corporate Event (September 2026)",
+          "badge": "Corporate 8-K",
+          "eventCategory": "Material Events",
+          "badgeColor": "slate",
+          "sections": {
+            "regfd": {
+              "name": "Regulation FD Disclosures",
+              "itemTag": "Item 7.01 \u00b7 Disclosure",
+              "length": 1383,
+              "preview": "\ud83d\udcc4 Event Disclosure (MSFT \u00b7 2026-09-02): Clean corporate update extracted from Form 8-K.",
+              "capexHighlights": []
+            }
+          }
+        },
         {
           "date": "2026-07-29",
           "form": "10-K",
@@ -183,15 +200,6 @@
               "capexHighlights": []
             }
           }
-        },
-        {
-          "date": "2026-06-05",
-          "form": "8-K",
-          "title": "Material Corporate Event (June 2026)",
-          "badge": "Corporate 8-K",
-          "eventCategory": "Material Events",
-          "badgeColor": "slate",
-          "sections": {}
         }
       ],
       "capexExcerpts": [

@@ -3,6 +3,7 @@ import {
   Zap, TrendingUp, FileText, Layers, ArrowUpRight, 
   ArrowRight, Cpu, Coins, BarChart3, Bot, Sparkles, Activity
 } from 'lucide-react';
+import Navbar from '../components/Navbar.jsx';
 
 const researchProjects = [
   {
@@ -57,36 +58,7 @@ export default function HomePage() {
       />
 
       {/* Top Header Navigation */}
-      <header className="border-b border-white/[0.08] bg-[#0b0e14]/80 backdrop-blur sticky top-0 z-30">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-indigo-500/30 bg-indigo-500/10 text-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.3)]">
-              <Zap size={16} />
-            </span>
-            <div>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
-                Institutional Workspace
-              </span>
-              <div className="text-sm font-mono text-[#94a3b8]">
-                // SEC EDGAR v2.4 Active
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-mono font-medium text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Live Feed Sync
-            </span>
-            <span className="rounded-full border border-white/[0.08] bg-[#151922] px-3 py-1 text-xs font-mono font-medium text-[#94a3b8]">
-              Vite 5 · Tailwind
-            </span>
-            <span className="rounded-full border border-white/[0.08] bg-[#151922] px-3 py-1 text-xs font-mono font-medium text-[#94a3b8]">
-              React 18
-            </span>
-          </div>
-        </div>
-      </header>
+      <Navbar contextBadge="// SEC EDGAR v2.4 · INSTITUTIONAL WORKSPACE" />
 
       <main className="relative mx-auto max-w-6xl px-4 py-10 space-y-12">
         {/* ========================================================================= */}
