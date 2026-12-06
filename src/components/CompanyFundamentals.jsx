@@ -68,8 +68,15 @@ function formatVs(value) {
 }
 
 function formatValuationValue(value, kind) {
+  if (kind === 'multiple' && Number.isFinite(value) && value < 0) return 'n/m';
   if (kind === 'percent') return formatMetric(value, 'percent');
   return formatMultiple(value);
+}
+
+function versusTone(versus, kind) {
+  if (versus == null || !Number.isFinite(versus) || versus === 0) return 'text-[#94a3b8]';
+  const cheaper = kind === 'percent' ? versus > 0 : versus < 0;
+  return cheaper ? 'text-emerald-400' : 'text-rose-400';
 }
 
 function priceStatusLabel(row) {
@@ -207,25 +214,93 @@ function PriceBlock({ quote, quoteState }) {
   );
 }
 
-function HistoryLines({ current, stats, kind, historyState }) {
+function HistoryLines({ current, stats, kind, historyState, compareMedian = false }) {
   const pending = historyState === 'loading' || historyState === 'idle';
-  const show = (value) => (pending ? '…' : formatValuationValue(value, kind));
+  const fiveCount = stats?.five?.count ?? 0;
+  const tenCount = stats?.ten?.count ?? 0;
+  const fiveBase = compareMedian ? stats?.five?.median : stats?.five?.mean;
+  const fiveNeeded = 5;
+  const tenNeeded = 10;
+  const fiveMinimum = compareMedian ? 4 : fiveNeeded;
+  const tenMinimum = compareMedian ? 8 : tenNeeded;
+  const fiveReady = !pending && fiveCount >= fiveMinimum && Number.isFinite(fiveBase);
+  const tenMedian = stats?.ten?.median;
+  const tenReady = !pending && tenCount >= tenMinimum && Number.isFinite(tenMedian);
+  const versus = fiveReady ? versusAverage(current, fiveBase) : null;
+  const fiveLabel = compareMedian ? '5-yr median' : '5-yr avg';
+  const versusLabel = compareMedian ? 'vs 5-yr median' : 'vs 5-yr avg';
+  const windowParts = (ready, count, needed, value) => {
+    if (pending) return { text: '…', note: '' };
+    if (!ready) return { text: `${NA} (${count} yrs)`, note: '' };
+    return {
+      text: formatValuationValue(value, kind),
+      note: count < needed ? `${count} of ${needed} yrs` : '',
+    };
+  };
+  const fiveParts = windowParts(fiveReady, fiveCount, fiveNeeded, fiveBase);
+  const tenParts = windowParts(tenReady, tenCount, tenNeeded, tenMedian);
+  const countLabel = (count) => (pending ? '…' : count > 0 ? `avg of ${count} yrs` : NA);
   return (
-    <div className="mt-2 space-y-0.5 font-mono text-[10px] leading-relaxed text-[#94a3b8]">
-      <div className="flex justify-between gap-3">
-        <span>5-yr avg</span>
-        <span>{show(stats?.avg5)}</span>
+    <div className="group/stats relative mt-2" tabIndex={0}>
+      <div className="cursor-help space-y-0.5 font-mono text-[10px] leading-relaxed text-[#94a3b8]">
+        <div className="flex justify-between gap-3">
+          <span>{fiveLabel}</span>
+          <span className="text-right">
+            {fiveParts.text}
+            {fiveParts.note ? <span className="mt-0.5 block text-[#64748b]">{fiveParts.note}</span> : null}
+          </span>
+        </div>
+        <div className="flex justify-between gap-3">
+          <span>{versusLabel}</span>
+          <span className={pending ? undefined : versusTone(versus, kind)}>{pending ? '…' : formatVs(versus)}</span>
+        </div>
+        <div className="flex justify-between gap-3">
+          <span>10-yr median</span>
+          <span className="text-right">
+            {tenParts.text}
+            {tenParts.note ? <span className="mt-0.5 block text-[#64748b]">{tenParts.note}</span> : null}
+          </span>
+        </div>
       </div>
-      <div className="flex justify-between gap-3">
-        <span>10-yr avg</span>
-        <span>{show(stats?.avg10)}</span>
-      </div>
-      <div className="flex justify-between gap-3">
-        <span>vs 5-yr avg</span>
-        <span>{pending ? '…' : formatVs(versusAverage(current, stats?.avg5))}</span>
+      <div className="pointer-events-none absolute bottom-full left-0 z-20 mb-1 hidden w-max rounded-lg border border-white/[0.08] bg-[#151922] px-2.5 py-2 font-mono text-[10px] leading-relaxed text-[#94a3b8] shadow-xl group-hover/stats:block group-focus-within/stats:block">
+        <div className="flex justify-between gap-4">
+          <span>5-yr mean</span>
+          <span>{pending ? '…' : formatValuationValue(stats?.five?.mean, kind)}</span>
+        </div>
+        <div>{countLabel(fiveCount)}</div>
+        <div className="mt-1 flex justify-between gap-4">
+          <span>10-yr mean</span>
+          <span>{pending ? '…' : formatValuationValue(stats?.ten?.mean, kind)}</span>
+        </div>
+        <div>{countLabel(tenCount)}</div>
       </div>
     </div>
   );
+}
+
+function Fold({ title, children, className = '' }) {
+  return (
+    <details className={`group/fold rounded-xl border border-white/[0.08] bg-[#0b0e14] ${className}`}>
+      <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-xs font-medium text-[#cbd5e1] [&::-webkit-details-marker]:hidden">
+        <span className="text-[10px] text-[#94a3b8] transition-transform group-open/fold:rotate-90" aria-hidden="true">
+          ▶
+        </span>
+        {title}
+      </summary>
+      <div className="px-3 pb-3">{children}</div>
+    </details>
+  );
+}
+
+const EXCLUDED_LABEL = { pe: 'P/E', pfcf: 'P/FCF', evEbit: 'EV/EBIT' };
+
+function sourceNotes(row) {
+  const notes = [];
+  if (row.sharesImplied) notes.push('Implied diluted shares');
+  if (row.excluded?.length) {
+    notes.push(`Excluded ${row.excluded.map((key) => EXCLUDED_LABEL[key] || key).join(', ')}`);
+  }
+  return notes.join('; ') || '—';
 }
 
 function historyCaption(history) {
@@ -235,16 +310,10 @@ function historyCaption(history) {
   const span = priced.length
     ? `${priced.length} of ${history.rows.length} fiscal years have a close (FY${priced[0].year}–FY${priced.at(-1).year}).`
     : 'None of these fiscal years have a close.';
-  if (history.historyLimited && history.historyFrom) {
-    return `Polygon daily history on this plan starts ${formatPeriodEnd(history.historyFrom)}. ${span} Earlier fiscal year ends are outside the plan.`;
-  }
-  if (history.historyLimited) {
-    return `This Polygon plan did not return daily prices for these fiscal year ends. ${span}`;
-  }
-  if (history.historyFrom) {
-    return `Split-adjusted daily closes are available back through ${formatPeriodEnd(history.historyFrom)}. ${span}`;
-  }
-  return span;
+  const from = history.historyFrom ? formatPeriodEnd(history.historyFrom) : null;
+  const to = history.historyTo ? formatPeriodEnd(history.historyTo) : null;
+  const window = from && to ? `Tiingo daily closes from ${from} through ${to}. ` : '';
+  return `${window}${span} Closes are the unadjusted last trade on or before each fiscal year end, scaled by our split factors.`;
 }
 
 const HISTORY_COLUMNS = [
@@ -295,6 +364,7 @@ function ValuationPanel({ model, quote, quoteState, history, historyState }) {
                   stats={history?.averages?.[key]}
                   kind={kind}
                   historyState={history?.status === 'mismatch' ? 'ready' : historyState}
+                  compareMedian={key === 'pe' || key === 'pfcf' || key === 'evEbit'}
                 />
               )}
             </div>
@@ -303,16 +373,24 @@ function ValuationPanel({ model, quote, quoteState, history, historyState }) {
       )}
       {valuation.status === 'ok' && (
         <div className="mt-5">
-          <p className="text-xs leading-relaxed text-[#94a3b8]">
-            {historyState === 'loading'
-              ? 'Loading the last close on or before each fiscal year end.'
-              : historyCaption(history)}
-          </p>
-          <p className="mt-1 text-xs leading-relaxed text-[#94a3b8]">
-            Each year uses that fiscal year end, not December 31. Market cap is the split-adjusted diluted
-            weighted-average share count from the 10-K times the split-adjusted close. EV/EBIT needs both debt and
-            cash. 5- and 10-year averages need every year in the window.
-          </p>
+          {history?.splitWarning ? (
+            <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-950/20 px-3 py-2 text-xs text-amber-200">
+              {history.splitWarning}
+            </p>
+          ) : null}
+          {model.shareFlags?.length ? (
+            <div className="mt-3 space-y-1">
+              {model.shareFlags.map((flag) => (
+                <p
+                  key={`${flag.year}-${flag.neighborYear}`}
+                  className="rounded-xl border border-amber-500/30 bg-amber-950/20 px-3 py-2 text-xs text-amber-200"
+                >
+                  FY{flag.year} implied diluted shares differ from FY{flag.neighborYear} by{' '}
+                  {(flag.change * 100).toFixed(1)}%.
+                </p>
+              ))}
+            </div>
+          ) : null}
           {showHistory && (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[720px] border-collapse text-left">
@@ -332,6 +410,7 @@ function ValuationPanel({ model, quote, quoteState, history, historyState }) {
                     <tr key={row.year} className="border-b border-white/[0.06] last:border-0">
                       <th className="px-2 py-2 text-left font-mono text-xs font-medium text-[#f1f5f9]" scope="row">
                         FY{row.year}
+                        {row.sharesImplied ? ' implied' : ''}
                         <div className="font-normal text-[10px] text-[#94a3b8]">{formatPeriodEnd(row.end)}</div>
                       </th>
                       <td className="px-2 py-2 text-right font-mono text-xs text-[#f1f5f9]">{priceStatusLabel(row)}</td>
@@ -345,6 +424,42 @@ function ValuationPanel({ model, quote, quoteState, history, historyState }) {
                 </tbody>
               </table>
             </div>
+          )}
+          {showHistory && (
+            <Fold title="Data sources" className="mt-3">
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[720px] border-collapse text-left">
+                  <thead>
+                    <tr className="border-b border-white/[0.08] text-[10px] font-mono uppercase tracking-wider text-[#94a3b8]">
+                      <th className="py-1.5 pr-3 font-medium">Year</th>
+                      <th className="py-1.5 pr-3 text-right font-medium">Total debt</th>
+                      <th className="py-1.5 pr-3 font-medium">Debt tags</th>
+                      <th className="py-1.5 pr-3 text-right font-medium">Cash</th>
+                      <th className="py-1.5 pr-3 font-medium">Cash tag</th>
+                      <th className="py-1.5 font-medium">Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {history.rows.map((row) => (
+                      <tr key={`tags-${row.year}`} className="border-b border-white/[0.06] last:border-0">
+                        <th className="py-1.5 pr-3 text-left font-mono text-[10px] font-medium text-[#f1f5f9]" scope="row">
+                          FY{row.year}
+                        </th>
+                        <td className="py-1.5 pr-3 text-right font-mono text-[10px] text-[#f1f5f9]">
+                          {formatMetric(row.debt, 'money', 'USD')}
+                        </td>
+                        <td className="py-1.5 pr-3 font-mono text-[10px] text-[#94a3b8]">{row.debtTag || NA}</td>
+                        <td className="py-1.5 pr-3 text-right font-mono text-[10px] text-[#f1f5f9]">
+                          {formatMetric(row.cash, 'money', 'USD')}
+                        </td>
+                        <td className="py-1.5 pr-3 font-mono text-[10px] text-[#94a3b8]">{row.cashTag || NA}</td>
+                        <td className="py-1.5 font-mono text-[10px] text-[#94a3b8]">{sourceNotes(row)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Fold>
           )}
         </div>
       )}
@@ -389,15 +504,32 @@ export default function CompanyFundamentals({
             </div>
           </dl>
         </div>
-        <p className="mt-4 text-xs leading-relaxed text-[#94a3b8]">
-          Figures are annual {model.annualForm || '10-K / 20-F / 40-F'} facts
-          {model.currency ? ` in ${model.currency}` : ''}. TTM adds the latest four fiscal quarters
-          {ttmEnded ? ` ending ${ttmEnded}` : ''}. Q4 is the annual total minus Q1–Q3. Cash flow uses year-to-date
-          facts from one tag: latest YTD plus the last fiscal year minus the prior year’s matching YTD, or the fiscal
-          year itself when the latest filing is a 10-K. Balance-sheet rows use the balance on that period-end date. A
-          missing or mismatched piece stays n/a. EPS and shares outstanding from before a split are scaled when that
-          fact was filed before the split. A later filing that already restated the year is left as reported.
-        </p>
+        <Fold title="How these numbers are calculated" className="mt-4">
+          <div className="space-y-2 text-xs leading-relaxed text-[#94a3b8]">
+            <p>
+              Figures are annual {model.annualForm || '10-K / 20-F / 40-F'} facts
+              {model.currency ? ` in ${model.currency}` : ''}. TTM adds the latest four fiscal quarters
+              {ttmEnded ? ` ending ${ttmEnded}` : ''}. Q4 is the annual total minus Q1–Q3. Cash flow uses year-to-date
+              facts from one tag: latest YTD plus the last fiscal year minus the prior year’s matching YTD, or the
+              fiscal year itself when the latest filing is a 10-K. Balance-sheet rows use the balance on that
+              period-end date. A missing or mismatched piece stays n/a. EPS and shares outstanding from before a split
+              are scaled when that fact was filed before the split. A later filing that already restated the year is
+              left as reported.
+            </p>
+            <p>
+              {historyState === 'loading' || historyState === 'idle'
+                ? 'Loading the last close on or before each fiscal year end.'
+                : historyCaption(history)}
+            </p>
+            <p>
+              Each year uses that fiscal year end, not December 31. Market cap is split-adjusted diluted shares, or
+              implied net income divided by diluted EPS when that tag is missing and EPS is at least $1, times the
+              scaled close. P/E, P/FCF, and EV/EBIT averages skip negative years. FCF yield and P/S average every
+              available year. P/E, P/FCF, and EV/EBIT are compared with the 5-year median. P/S and FCF yield use the
+              mean.
+            </p>
+          </div>
+        </Fold>
         {model.splitWarning ? (
           <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-950/20 px-3 py-2 text-xs text-amber-200">
             {model.splitWarning}

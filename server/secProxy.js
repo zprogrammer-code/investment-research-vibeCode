@@ -269,6 +269,157 @@ function waitForSlot() {
   return new Promise((resolve) => setTimeout(resolve, delay));
 }
 
+const SUBMISSIONS_DIR = path.resolve('server/cache/sec/submissions');
+const SUBMISSIONS_TTL_MS = 6 * 60 * 60 * 1000;
+const FILING_FORMS = new Set(['10-K', '10-Q', '8-K', '10-K/A', '10-Q/A', '8-K/A']);
+
+export function secMessage(status) {
+  if (status === 403) return 'SEC refused this request (403).';
+  if (status === 404) return 'SEC has no file for this request (404).';
+  if (status === 429) return 'SEC rate limit (429). Wait a moment and try again.';
+  return 'SEC request failed.';
+}
+
+export async function secGet(url) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    await waitForSlot();
+    let response;
+    try {
+      response = await fetch(url, {
+        headers: {
+          'User-Agent': USER_AGENT,
+          Accept: 'application/json, text/html;q=0.9, */*;q=0.8',
+        },
+      });
+    } catch {
+      const error = new Error('SEC request failed.');
+      error.status = 502;
+      throw error;
+    }
+    if (response.status === 429 && attempt < 2) {
+      const retryAfter = Number(response.headers.get('retry-after'));
+      await sleep(Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 1000);
+      continue;
+    }
+    const text = await response.text();
+    return { ok: response.ok, status: response.status, text };
+  }
+  const error = new Error(secMessage(429));
+  error.status = 429;
+  throw error;
+}
+
+function twoYearCutoff() {
+  const date = new Date();
+  date.setUTCFullYear(date.getUTCFullYear() - 2);
+  return date.toISOString().slice(0, 10);
+}
+
+function submissionsPath(name) {
+  return path.join(SUBMISSIONS_DIR, name);
+}
+
+function readSubmissionCache(name) {
+  try {
+    const payload = JSON.parse(fs.readFileSync(submissionsPath(name), 'utf8'));
+    const age = Date.now() - Date.parse(payload.fetchedAt);
+    if (!Number.isFinite(age) || age < 0 || age >= SUBMISSIONS_TTL_MS || !payload.data) return null;
+    return payload.data;
+  } catch {
+    return null;
+  }
+}
+
+function writeSubmissionCache(name, data) {
+  fs.mkdirSync(SUBMISSIONS_DIR, { recursive: true });
+  fs.writeFileSync(submissionsPath(name), JSON.stringify({ fetchedAt: new Date().toISOString(), data }));
+}
+
+async function loadSubmissionJson(name, url) {
+  const cached = readSubmissionCache(name);
+  if (cached) return cached;
+  const result = await secGet(url);
+  if (!result.ok) {
+    const error = new Error(secMessage(result.status));
+    error.status = result.status === 403 || result.status === 404 || result.status === 429 ? result.status : 502;
+    throw error;
+  }
+  let data;
+  try {
+    data = JSON.parse(result.text);
+  } catch {
+    const error = new Error('SEC returned an unreadable submissions file.');
+    error.status = 502;
+    throw error;
+  }
+  writeSubmissionCache(name, data);
+  return data;
+}
+
+function rowsFromRecent(recent) {
+  const count = recent?.form?.length || 0;
+  const rows = [];
+  for (let index = 0; index < count; index += 1) {
+    rows.push({
+      form: recent.form[index] || '',
+      filingDate: recent.filingDate[index] || '',
+      reportDate: recent.reportDate[index] || '',
+      accessionNumber: recent.accessionNumber[index] || '',
+      primaryDocument: recent.primaryDocument[index] || '',
+      items: recent.items?.[index] || '',
+    });
+  }
+  return rows;
+}
+
+function rowsFromSubmission(payload) {
+  if (payload?.filings?.recent) return rowsFromRecent(payload.filings.recent);
+  if (Array.isArray(payload?.form)) return rowsFromRecent(payload);
+  return [];
+}
+
+function filingUrl(cik, accessionNumber, primaryDocument) {
+  const bareCik = String(Number(cik));
+  const bareAccession = accessionNumber.replaceAll('-', '');
+  return `https://www.sec.gov/Archives/edgar/data/${bareCik}/${bareAccession}/${encodeURIComponent(primaryDocument)}`;
+}
+
+async function listFilings(cik) {
+  const main = await loadSubmissionJson(
+    `${cik}.json`,
+    `https://data.sec.gov/submissions/CIK${cik}.json`,
+  );
+  const cutoff = twoYearCutoff();
+  let rows = rowsFromSubmission(main);
+  let oldest = rows.at(-1)?.filingDate || '';
+  for (const file of main.filings?.files || []) {
+    if (oldest && oldest <= cutoff) break;
+    if (file.filingTo && file.filingTo < cutoff) continue;
+    if (!file.name) continue;
+    const extra = await loadSubmissionJson(file.name, `https://data.sec.gov/submissions/${file.name}`);
+    rows = rows.concat(rowsFromSubmission(extra));
+    const extraOldest = rows.at(-1)?.filingDate || '';
+    if (extraOldest && (!oldest || extraOldest < oldest)) oldest = extraOldest;
+  }
+  const seen = new Set();
+  const filings = [];
+  for (const row of rows) {
+    if (!FILING_FORMS.has(row.form) || row.filingDate < cutoff) continue;
+    if (!row.accessionNumber || !row.primaryDocument || seen.has(row.accessionNumber)) continue;
+    seen.add(row.accessionNumber);
+    filings.push({
+      ...row,
+      url: filingUrl(cik, row.accessionNumber, row.primaryDocument),
+    });
+  }
+  return {
+    cik,
+    name: main.name || '',
+    tickers: main.tickers || [],
+    filings,
+  };
+}
+
 function resolveTarget(url) {
   const path = url.split('?')[0];
   if (path === '/api/sec/company-tickers') {
@@ -347,6 +498,21 @@ export function secProxyPlugin() {
         }
 
         if (!req.url?.startsWith('/api/sec/')) return next();
+
+        const filingsMatch = pathOnly.match(/^\/api\/sec\/filings\/(\d{10})$/);
+        if (filingsMatch) {
+          try {
+            const payload = await listFilings(filingsMatch[1]);
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.end(JSON.stringify(payload));
+          } catch (error) {
+            res.statusCode = error.status || 502;
+            res.setHeader('Content-Type', 'application/json');
+            res.end(JSON.stringify({ error: error.message || secMessage(error.status) }));
+          }
+          return;
+        }
 
         const target = resolveTarget(req.url);
         if (!target) {

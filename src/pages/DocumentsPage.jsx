@@ -1,689 +1,559 @@
-import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { 
-  FileText, Calendar, Layers, Search, Copy, Check, X, 
-  BookOpen, Sparkles, Filter, ExternalLink, Activity, 
-  TrendingUp, ShieldAlert, DollarSign, Clock, ArrowRight,
-  Maximize2, ChevronDown, ChevronUp, Cpu, BarChart3, 
-  Building2, Shield, AlertTriangle, Lightbulb, PieChart
-} from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { Calendar, ExternalLink } from 'lucide-react';
 import Navbar from '../components/Navbar.jsx';
+import TickerSearch from '../components/TickerSearch.jsx';
+import {
+  EVENT_FILTERS,
+  formatEps,
+  formatMoney,
+  formatYoy,
+  itemLabel,
+  visibleItemCodes,
+} from '../lib/filingSummary.js';
+import {
+  fetchCachedSummaries,
+  fetchCompanyTickers,
+  fetchFilings,
+  fetchGeminiConfig,
+  summarizeFiling,
+} from '../lib/secClient.js';
 
-const TICKER_NAMES = {
-  MSFT: 'Microsoft Corporation',
-  GOOG: 'Alphabet Inc. (Google)',
-  AMZN: 'Amazon.com, Inc.'
-};
+const QUICK_PICKS = ['MSFT', 'GOOGL', 'MU'];
+const SECTIONS = [
+  { id: '10-K', title: '10-K' },
+  { id: '10-Q', title: '10-Q' },
+  { id: '8-K', title: '8-K' },
+];
+const RESULT_FIELDS = [
+  ['revenue', 'Revenue'],
+  ['operatingIncome', 'Operating income'],
+  ['netIncome', 'Net income'],
+  ['dilutedEps', 'Diluted EPS'],
+  ['operatingCashFlow', 'Operating cash flow'],
+  ['capex', 'Capex'],
+  ['freeCashFlow', 'Free cash flow'],
+];
+const QUARTER_FIELDS = RESULT_FIELDS.slice(0, 4);
 
-function getSectionIcon(rawKey) {
-  switch (rawKey) {
-    case 'financials':
-      return <DollarSign size={16} className="text-emerald-400 shrink-0" />;
-    case 'mdna':
-      return <TrendingUp size={16} className="text-sky-400 shrink-0" />;
-    case 'risk_factors':
-      return <ShieldAlert size={16} className="text-rose-400 shrink-0" />;
-    case 'earnings':
-      return <Activity size={16} className="text-amber-400 shrink-0" />;
-    case 'business':
-      return <BookOpen size={16} className="text-indigo-400 shrink-0" />;
-    case 'other_events':
-      return <Sparkles size={16} className="text-purple-400 shrink-0" />;
-    default:
-      return <FileText size={16} className="text-slate-400 shrink-0" />;
+function formatDate(iso) {
+  if (!iso) return 'n/a';
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  const date = match ? new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]))) : new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso;
+  const options = { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' };
+  if (!match) {
+    options.hour = 'numeric';
+    options.minute = '2-digit';
+    delete options.timeZone;
   }
+  return new Intl.DateTimeFormat('en-US', options).format(date);
 }
 
-function getBadgeStyles(badgeColor) {
-  switch (badgeColor) {
-    case 'emerald':
-      return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
-    case 'sky':
-      return 'bg-sky-500/15 text-sky-300 border-sky-500/30';
-    case 'amber':
-      return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
-    case 'purple':
-      return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
-    case 'indigo':
-      return 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30';
-    case 'blue':
-      return 'bg-blue-500/15 text-blue-300 border-blue-500/30';
-    default:
-      return 'bg-slate-800 text-slate-300 border-slate-700';
+function sectionId(form) {
+  if (form.startsWith('10-K')) return '10-K';
+  if (form.startsWith('10-Q')) return '10-Q';
+  return '8-K';
+}
+
+function hasMoney(item) {
+  return item && Number.isFinite(item.value);
+}
+
+function MoneyCard({ label, item, eps = false }) {
+  if (!hasMoney(item)) return null;
+  const amount = eps ? formatEps(item.value) : formatMoney(item.value, item.currency || 'USD');
+  if (!amount) return null;
+  return (
+    <div className="rounded-xl border border-white/[0.08] bg-[#0b0e14] px-3 py-2">
+      <dt className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">{label}</dt>
+      <dd className="mt-1 font-mono text-sm text-[#f1f5f9]">{amount}</dd>
+      {item.period ? <dd className="font-mono text-[10px] text-[#94a3b8]">{item.period}</dd> : null}
+      {Number.isFinite(item.yoyChangePercent) ? (
+        <dd className="font-mono text-[10px] text-[#94a3b8]">{formatYoy(item.yoyChangePercent)}</dd>
+      ) : null}
+      {item.source === 'calculated' ? <dd className="font-mono text-[10px] text-indigo-300">calculated</dd> : null}
+    </div>
+  );
+}
+
+function ResultGrid({ title, fields, data }) {
+  const cards = fields.filter(([key]) => hasMoney(data?.[key]));
+  if (!cards.length) return null;
+  return (
+    <section>
+      {title ? <h4 className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">{title}</h4> : null}
+      <dl className={`grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4 ${title ? 'mt-2' : ''}`}>
+        {cards.map(([key, label]) => (
+          <MoneyCard key={key} label={label} item={data[key]} eps={key === 'dilutedEps'} />
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+function TextSection({ title, text }) {
+  if (!text) return null;
+  return (
+    <section>
+      <h4 className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">{title}</h4>
+      <p className="mt-1 text-sm leading-relaxed text-[#cbd5e1]">{text}</p>
+    </section>
+  );
+}
+
+function mergedSegments(segments) {
+  const rows = [];
+  for (const segment of segments || []) {
+    if (!segment?.name || (!hasMoney(segment.revenue) && !hasMoney(segment.operatingIncome))) continue;
+    const existing = rows.find((row) => row.name === segment.name);
+    if (!existing) {
+      rows.push({ ...segment });
+      continue;
+    }
+    if (!hasMoney(existing.revenue) && hasMoney(segment.revenue)) existing.revenue = segment.revenue;
+    if (!hasMoney(existing.operatingIncome) && hasMoney(segment.operatingIncome)) existing.operatingIncome = segment.operatingIncome;
   }
+  return rows;
+}
+
+function Segments({ segments }) {
+  const rows = mergedSegments(segments);
+  if (!rows.length) return null;
+  return (
+    <section>
+      <h4 className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">Segments</h4>
+      <div className="mt-2 space-y-2">
+        {rows.map((segment) => (
+          <div key={segment.name} className="rounded-xl border border-white/[0.08] bg-[#0b0e14] px-3 py-2">
+            <div className="text-sm font-medium text-[#f1f5f9]">{segment.name}</div>
+            <dl className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <MoneyCard label="Revenue" item={segment.revenue} />
+              <MoneyCard label="Operating income" item={segment.operatingIncome} />
+            </dl>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function KeyTerms({ terms }) {
+  if (!terms) return null;
+  const blocks = [];
+  if (terms.debt) {
+    blocks.push({
+      title: 'Debt',
+      lines: [
+        hasMoney(terms.debt.amount) ? ['Amount', formatMoney(terms.debt.amount.value, terms.debt.amount.currency || 'USD')] : null,
+        terms.debt.interestRate ? ['Interest rate', terms.debt.interestRate] : null,
+        terms.debt.maturity ? ['Maturity', terms.debt.maturity] : null,
+        terms.debt.useOfProceeds ? ['Use of proceeds', terms.debt.useOfProceeds] : null,
+      ].filter(Boolean),
+    });
+  }
+  if (terms.leadership) {
+    blocks.push({
+      title: 'Leadership',
+      lines: [
+        terms.leadership.who ? ['Who', terms.leadership.who] : null,
+        terms.leadership.role ? ['Role', terms.leadership.role] : null,
+        terms.leadership.effectiveDate ? ['Effective', terms.leadership.effectiveDate] : null,
+      ].filter(Boolean),
+    });
+  }
+  if (terms.agreement) {
+    blocks.push({
+      title: 'Agreement',
+      lines: [
+        terms.agreement.parties ? ['Parties', terms.agreement.parties] : null,
+        hasMoney(terms.agreement.value)
+          ? ['Value', formatMoney(terms.agreement.value.value, terms.agreement.value.currency || 'USD')]
+          : null,
+        terms.agreement.term ? ['Term', terms.agreement.term] : null,
+      ].filter(Boolean),
+    });
+  }
+  if (terms.vote) {
+    blocks.push({
+      title: 'Vote',
+      lines: [
+        terms.vote.proposals ? ['Proposals', terms.vote.proposals] : null,
+        terms.vote.results ? ['Results', terms.vote.results] : null,
+      ].filter(Boolean),
+    });
+  }
+  const visible = blocks.filter((block) => block.lines.length);
+  if (!visible.length) return null;
+  return (
+    <section className="space-y-2">
+      <h4 className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">Key terms</h4>
+      {visible.map((block) => (
+        <div key={block.title} className="rounded-xl border border-white/[0.08] bg-[#0b0e14] px-3 py-2">
+          <div className="font-mono text-[10px] uppercase tracking-wider text-indigo-300">{block.title}</div>
+          <dl className="mt-1 space-y-1">
+            {block.lines.map(([label, value]) => (
+              <div key={label} className="text-sm text-[#cbd5e1]">
+                <dt className="inline font-mono text-[10px] uppercase text-[#94a3b8]">{label} </dt>
+                <dd className="inline">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function SummaryBody({ summary }) {
+  return (
+    <div className="space-y-4">
+      <h3 className="text-base font-semibold text-[#f1f5f9]">{summary.headline}</h3>
+      {summary.eventType ? (
+        <p className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">{summary.eventType}</p>
+      ) : null}
+      {summary.whatHappened?.length ? (
+        <section>
+          <h4 className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">What happened</h4>
+          <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed text-[#cbd5e1]">
+            {summary.whatHappened.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      <TextSection title="Business" text={summary.business} />
+      <ResultGrid
+        title={summary.form === '10-K' ? 'Full year' : 'Quarter'}
+        fields={summary.form === '10-K' ? RESULT_FIELDS : QUARTER_FIELDS}
+        data={summary.form === '10-K' ? summary.results : summary.quarterResults}
+      />
+      <Segments segments={summary.segments} />
+      <ResultGrid title="Capital returns" fields={[['buybacks', 'Buybacks'], ['dividends', 'Dividends']]} data={summary.capitalReturns} />
+      <ResultGrid title="Year to date" fields={[['operatingCashFlow', 'Operating cash flow'], ['capex', 'Capex'], ['freeCashFlow', 'Free cash flow']]} data={summary.ytd} />
+      <KeyTerms terms={summary.keyTerms} />
+      <TextSection title="Why it matters" text={summary.whyItMatters} />
+      <TextSection title="Outlook" text={summary.outlook} />
+      {summary.topRisks?.length ? (
+        <section>
+          <h4 className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">Top risks</h4>
+          <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-[#cbd5e1]">
+            {summary.topRisks.map((risk) => (
+              <li key={risk}>{risk}</li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+      <TextSection title="Risks" text={summary.riskUpdate} />
+      <TextSection title="What changed" text={summary.changesVsLastYear} />
+      {summary.earningsRelease ? <p className="text-sm text-amber-200">{summary.earningsRelease}</p> : null}
+    </div>
+  );
+}
+
+function SummaryBlock({ payload, pending, expanded, onToggle, onRegenerate }) {
+  return (
+    <div className="space-y-3 border-t border-white/[0.08] pt-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-[#94a3b8]">
+          AI summary - verify against the filing{' '}
+          <a href={payload.filingUrl} target="_blank" rel="noreferrer" className="text-indigo-300 underline decoration-indigo-500/40 underline-offset-2">
+            sec.gov
+          </a>
+        </p>
+        <div className="flex gap-2">
+          <button type="button" onClick={onToggle} className="rounded-lg border border-white/[0.08] px-2.5 py-1 font-mono text-[11px] text-[#f1f5f9]">
+            {expanded ? 'Collapse' : 'Expand'}
+          </button>
+          <button
+            type="button"
+            onClick={onRegenerate}
+            disabled={pending}
+            className="rounded-lg border border-white/[0.08] px-2.5 py-1 font-mono text-[11px] text-[#f1f5f9] disabled:opacity-50"
+          >
+            {pending ? 'Summarizing…' : 'Regenerate'}
+          </button>
+        </div>
+      </div>
+      <p className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">
+        {payload.model} · {formatDate(payload.generatedAt)}
+        {payload.exhibitIncluded ? ' · Exhibit 99.1 included' : ''}
+        {payload.truncated ? ' · filing text truncated' : ''}
+      </p>
+      {expanded ? <SummaryBody summary={payload.summary} /> : <h3 className="text-base font-semibold text-[#f1f5f9]">{payload.summary.headline}</h3>}
+    </div>
+  );
+}
+
+function FilingSection({ title, count, initiallyOpen, children }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (ref.current && initiallyOpen) ref.current.open = true;
+  }, [initiallyOpen]);
+  return (
+    <details ref={ref} className="group/fold rounded-2xl border border-white/[0.08] bg-[#151922] shadow-xl">
+      <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 [&::-webkit-details-marker]:hidden">
+        <span className="text-[10px] text-[#94a3b8] transition-transform group-open/fold:rotate-90" aria-hidden="true">▶</span>
+        <span className="text-sm font-semibold text-[#f1f5f9]">{title}</span>
+        <span className="rounded-full border border-white/[0.08] px-2 py-0.5 font-mono text-[10px] text-emerald-300">{count}</span>
+      </summary>
+      <div className="space-y-3 px-4 pb-4">{children}</div>
+    </details>
+  );
 }
 
 export default function DocumentsPage() {
-  const [data, setData] = useState(null);
-  const [selectedTicker, setSelectedTicker] = useState('MSFT');
-  const [formFilter, setFormFilter] = useState('ALL');
+  const { ticker: tickerParam } = useParams();
+  const navigate = useNavigate();
+  const [tickers, setTickers] = useState([]);
+  const [directoryError, setDirectoryError] = useState('');
+  const [directoryLoading, setDirectoryLoading] = useState(true);
+  const [company, setCompany] = useState(null);
+  const [filings, setFilings] = useState([]);
+  const [filingsState, setFilingsState] = useState('idle');
+  const [filingsError, setFilingsError] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
-  
-  // Section Reader Modal State
-  const [activeModal, setActiveModal] = useState(null); // { filing, sectionKey, section }
-  const [showRawText, setShowRawText] = useState(false); // Collapsible raw text accordion (default closed)
-  const [copied, setCopied] = useState(false);
-  const [readerFontMono, setReaderFontMono] = useState(false);
-  const [modalSearch, setModalSearch] = useState('');
+  const [eventFilter, setEventFilter] = useState('');
+  const [model, setModel] = useState('gemini-flash-latest');
+  const [summaries, setSummaries] = useState({});
+  const [expanded, setExpanded] = useState({});
+  const [pending, setPending] = useState({});
+  const [errors, setErrors] = useState({});
 
   useEffect(() => {
-    async function loadDocuments() {
-      try {
-        const res = await fetch('/data/filings_summary.json');
-        if (res.ok) {
-          const json = await res.json();
-          setData(json);
-        }
-      } catch (err) {
-        console.warn('Could not load filings_summary.json', err);
-      }
-    }
-    loadDocuments();
+    let cancelled = false;
+    fetchCompanyTickers()
+      .then((rows) => {
+        if (!cancelled) setTickers(rows);
+      })
+      .catch((error) => {
+        if (!cancelled) setDirectoryError(error.message || 'Could not load the SEC ticker list');
+      })
+      .finally(() => {
+        if (!cancelled) setDirectoryLoading(false);
+      });
+    fetchGeminiConfig()
+      .then((config) => {
+        if (!cancelled && config.defaultModel) setModel(config.defaultModel);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
-  // Keyboard shortcut (Esc) to close modal
   useEffect(() => {
-    function handleKeyDown(e) {
-      if (e.key === 'Escape' && activeModal) {
-        setActiveModal(null);
-        setShowRawText(false);
-      }
+    if (!tickerParam || directoryLoading) return undefined;
+    const match = tickers.find((row) => row.ticker === tickerParam.toUpperCase());
+    if (!match) {
+      setCompany(null);
+      setFilings([]);
+      setFilingsState('idle');
+      setFilingsError(directoryError ? '' : `No SEC company for ${tickerParam.toUpperCase()}.`);
+      return undefined;
     }
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeModal]);
+    let cancelled = false;
+    setCompany(match);
+    setFilingsState('loading');
+    setFilingsError('');
+    setFilings([]);
+    setSummaries({});
+    setErrors({});
+    setEventFilter('');
+    fetchFilings(match.cik)
+      .then(async (payload) => {
+        if (cancelled) return;
+        setFilings(payload.filings || []);
+        setCompany((current) => ({ ...current, name: payload.name || match.name }));
+        setFilingsState('ready');
+        const cached = await fetchCachedSummaries(match.cik);
+        if (cancelled) return;
+        setSummaries(Object.fromEntries(cached.map((item) => [item.accessionNumber, item])));
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        setFilingsState('error');
+        setFilingsError(error.message || 'SEC request failed.');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [tickerParam, tickers, directoryLoading, directoryError]);
 
-  const handleOpenModal = (filing, sectionKey, section) => {
-    setActiveModal({ filing, sectionKey, section });
-    setShowRawText(false); // Reset accordion to closed when opening a new section
-    setModalSearch('');
-  };
-
-  const handleCopyText = (text) => {
-    if (!text) return;
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const tickers = data?.tickers ? Object.keys(data.tickers) : ['MSFT', 'GOOG', 'AMZN'];
-  const filingsForTicker = (data?.tickers && data.tickers[selectedTicker]) || [];
-
-  // Filter filings by form & search query and exclude empty or controls-only filings
-  const filteredFilings = filingsForTicker.filter((f) => {
-    // Exclude controls from sections
-    const visibleSections = Object.entries(f.sections || {}).filter(([key]) => key !== 'controls');
-    if (visibleSections.length === 0) return false;
-
-    if (formFilter !== 'ALL' && f.form !== formFilter) {
-      return false;
+  async function runSummary(filing, regenerate) {
+    setPending((current) => ({ ...current, [filing.accessionNumber]: true }));
+    setErrors((current) => ({ ...current, [filing.accessionNumber]: '' }));
+    setExpanded((current) => ({ ...current, [filing.accessionNumber]: true }));
+    try {
+      const payload = await summarizeFiling({ ...filing, cik: company.cik }, { model, regenerate });
+      setSummaries((current) => ({ ...current, [filing.accessionNumber]: payload }));
+    } catch (error) {
+      setErrors((current) => ({ ...current, [filing.accessionNumber]: error.message || 'Gemini request failed.' }));
+    } finally {
+      setPending((current) => ({ ...current, [filing.accessionNumber]: false }));
     }
-    if (!searchQuery) return true;
-    const q = searchQuery.toLowerCase();
-    return (
-      f.form.toLowerCase().includes(q) ||
-      f.date.includes(q) ||
-      (f.title && f.title.toLowerCase().includes(q)) ||
-      (f.badge && f.badge.toLowerCase().includes(q)) ||
-      visibleSections.some(
-        ([key, sec]) =>
-          key.toLowerCase().includes(q) ||
-          (sec.name && sec.name.toLowerCase().includes(q)) ||
-          (sec.preview && sec.preview.toLowerCase().includes(q))
-      )
+  }
+
+  const searched = filings.filter((filing) => {
+    if (!searchQuery.trim()) return true;
+    const query = searchQuery.toLowerCase();
+    return [filing.form, filing.filingDate, filing.reportDate, filing.accessionNumber, filing.items].some((value) =>
+      String(value || '').toLowerCase().includes(query),
     );
   });
+  const eightCodes = new Set(searched.filter((filing) => sectionId(filing.form) === '8-K').flatMap((filing) => visibleItemCodes(filing.items)));
+  const eventChips = [
+    ...EVENT_FILTERS.filter((filter) => eightCodes.has(filter.code)),
+    ...[...eightCodes].filter((code) => !EVENT_FILTERS.some((filter) => filter.code === code)).map((code) => ({ code, label: code })),
+  ];
 
   return (
-    <div className="min-h-screen bg-[#0b0e14] text-[#f1f5f9] font-sans antialiased relative selection:bg-indigo-500/30 selection:text-indigo-200">
-      {/* Top Ambient Space Glow */}
-      <div 
-        className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(ellipse_at_top,_rgba(99,102,241,0.12),_transparent_70%)]" 
-        aria-hidden="true" 
-      />
-
-      {/* Header */}
-      <Navbar 
-        backTo="/" 
-        contextBadge={data?.lastUpdated ? `// PIPELINE SYNCED: ${new Date(data.lastUpdated).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}` : "// INSTITUTIONAL EDGAR PARSER"} 
-      />
-
+    <div className="min-h-screen bg-[#0b0e14] font-sans text-[#f1f5f9] antialiased">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[480px] bg-[radial-gradient(ellipse_at_top,_rgba(99,102,241,0.12),_transparent_70%)]" aria-hidden="true" />
+      <Navbar backTo="/" contextBadge="// SEC FILINGS" />
       <main className="relative mx-auto max-w-7xl px-4 py-8">
-        {/* Title Section */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.08] pb-6">
-          <div>
-            <span className="text-xs font-semibold font-mono uppercase tracking-widest text-emerald-400">
-              SEC Intelligence Base
-            </span>
-            <h1 className="text-3xl font-bold tracking-tight text-[#f1f5f9] mt-1">
-              Filing Documents & Institutional Summaries
-            </h1>
-            <p className="mt-1.5 text-sm text-[#94a3b8] max-w-2xl leading-relaxed">
-              Digestible executive summaries, segment breakdowns, and risk factors extracted from 10-K, 10-Q, and 8-K filings with raw SEC text backup.
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="bg-[#151922] border border-white/[0.08] rounded-xl px-4 py-2 text-right shadow-md">
-              <div className="text-xs text-[#94a3b8] font-mono">Cataloged Sections</div>
-              <div className="text-lg font-mono font-bold text-emerald-400">
-                {data?.totalSectionsCount || 0}
-              </div>
-            </div>
-          </div>
+        <div className="border-b border-white/[0.08] pb-6">
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest text-emerald-400">SEC filings</span>
+          <h1 className="mt-1 text-3xl font-bold tracking-tight">Filing documents</h1>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#94a3b8]">
+            10-K, 10-Q, and 8-K filings from the last two years. A summary is generated only when you ask for that filing.
+          </p>
         </div>
-
-        {/* Ticker Selector Tabs */}
-        <div className="mt-6 flex flex-wrap gap-3">
-          {tickers.map((t) => {
-            const count = data?.tickers ? (data.tickers[t] || []).length : 0;
-            const isSelected = selectedTicker === t;
-            return (
+        <section className="mt-6 rounded-2xl border border-white/[0.08] bg-[#151922] p-4 shadow-xl">
+          <TickerSearch
+            tickers={tickers}
+            loading={directoryLoading}
+            error={directoryError}
+            initialQuery={tickerParam || ''}
+            onSelect={(row) => navigate(`/documents/${row.ticker}`)}
+          />
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">Try</span>
+            {QUICK_PICKS.map((symbol) => (
               <button
-                key={t}
-                onClick={() => setSelectedTicker(t)}
-                className={`flex items-center gap-3 px-5 py-3 rounded-2xl border transition text-left ${
-                  isSelected
-                    ? 'bg-[#1a1f2b] border-indigo-500/50 shadow-lg shadow-indigo-950/20 ring-1 ring-indigo-500/30'
-                    : 'bg-[#151922] border-white/[0.08] hover:border-white/[0.14] hover:bg-[#1a1f2b] text-[#94a3b8]'
+                key={symbol}
+                type="button"
+                onClick={() => navigate(`/documents/${symbol}`)}
+                className={`rounded-lg border px-2.5 py-1 font-mono text-xs ${
+                  tickerParam?.toUpperCase() === symbol ? 'border-indigo-500/50 bg-[#1e2430] text-white' : 'border-white/[0.08] text-[#94a3b8]'
                 }`}
               >
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className={`font-mono font-bold text-base ${isSelected ? 'text-white' : 'text-[#f1f5f9]'}`}>
-                      {t}
-                    </span>
-                    <span className="text-xs font-mono bg-[#0b0e14] text-emerald-400 px-2 py-0.5 rounded-full border border-white/[0.08]">
-                      {count} filings
-                    </span>
-                  </div>
-                  <div className="text-xs text-[#94a3b8] mt-0.5">
-                    {TICKER_NAMES[t] || t}
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Form Filter Chips & Search Bar */}
-        <div className="mt-6 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-[#151922] p-3 rounded-2xl border border-white/[0.08] shadow-md">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-[#94a3b8] font-mono uppercase px-2 flex items-center gap-1.5">
-              <Filter size={13} /> Filter:
-            </span>
-            {[
-              { id: 'ALL', label: 'All Filings' },
-              { id: '10-K', label: '10-K (Annual)' },
-              { id: '10-Q', label: '10-Q (Quarterly)' },
-              { id: '8-K', label: '8-K (Events & Earnings)' },
-            ].map((f) => (
-              <button
-                key={f.id}
-                onClick={() => setFormFilter(f.id)}
-                className={`px-3 py-1.5 text-xs font-mono rounded-lg transition ${
-                  formFilter === f.id
-                    ? 'bg-[#1e2430] text-white font-bold border border-indigo-500/50 shadow-sm'
-                    : 'text-[#94a3b8] hover:text-[#f1f5f9]'
-                }`}
-              >
-                {f.label}
+                {symbol}
               </button>
             ))}
           </div>
-
-          <div className="relative min-w-[280px]">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#94a3b8]" />
-            <input
-              type="text"
-              placeholder="Search sections, keywords, items..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#0b0e14] border border-white/[0.08] rounded-xl pl-10 pr-3 py-1.5 text-sm text-[#f1f5f9] placeholder-[#94a3b8] focus:outline-none focus:border-indigo-500"
-            />
+        </section>
+        {company && (
+          <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="text-xl font-bold">{company.name}</h2>
+              <p className="mt-1 font-mono text-sm text-[#94a3b8]">
+                {company.ticker} · CIK {company.cik}
+              </p>
+            </div>
+            <label className="font-mono text-[11px] text-[#94a3b8]">
+              Model
+              <select value={model} onChange={(event) => setModel(event.target.value)} className="ml-2 rounded-lg border border-white/[0.08] bg-[#0b0e14] px-2 py-1 text-[#f1f5f9]">
+                <option value="gemini-flash-latest">gemini-flash-latest</option>
+                <option value="gemini-pro-latest">gemini-pro-latest</option>
+              </select>
+            </label>
           </div>
-        </div>
-
-        {/* Filings List Cards */}
-        <div className="mt-8 space-y-6">
-          {filteredFilings.length === 0 ? (
-            <div className="rounded-2xl border border-white/[0.08] bg-[#151922] p-12 text-center text-[#94a3b8] font-mono text-sm">
-              No filings match your current filter or search criteria for {selectedTicker}.
-            </div>
-          ) : (
-            filteredFilings.map((filing, fIdx) => {
-              const badgeClass = getBadgeStyles(filing.badgeColor);
-              // Filter out controls section from cards
-              const visibleSections = Object.entries(filing.sections || {}).filter(([key]) => key !== 'controls');
-
+        )}
+        {company && (
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
+            placeholder="Search form, date, or accession"
+            className="mt-4 w-full rounded-xl border border-white/[0.08] bg-[#151922] px-3 py-2 font-mono text-sm text-[#f1f5f9] placeholder-[#94a3b8] focus:border-indigo-500 focus:outline-none md:w-80"
+          />
+        )}
+        {filingsState === 'loading' && <p className="mt-6 font-mono text-sm text-[#94a3b8]">Loading filings…</p>}
+        {filingsError && <p className="mt-6 font-mono text-sm text-rose-300">{filingsError}</p>}
+        {filingsState === 'ready' && (
+          <div key={company?.cik} className="mt-6 space-y-4">
+            {SECTIONS.map((section) => {
+              const sectionRows = searched.filter((filing) => sectionId(filing.form) === section.id);
+              const rows = section.id === '8-K' && eventFilter
+                ? sectionRows.filter((filing) => visibleItemCodes(filing.items).includes(eventFilter))
+                : sectionRows;
               return (
-                <article
-                  key={`${filing.date}_${filing.form}_${fIdx}`}
-                  className="rounded-2xl border border-white/[0.08] bg-[#151922] p-6 shadow-xl space-y-5 transition hover:border-white/[0.14]"
-                >
-                  {/* Filing Header */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className={`px-3 py-1 text-xs font-mono font-bold rounded-lg border uppercase tracking-wider ${badgeClass}`}>
-                        {filing.badge || filing.form}
-                      </span>
-                      <h2 className="text-lg font-bold text-[#f1f5f9] font-sans">
-                        {filing.title}
-                      </h2>
-                    </div>
-
-                    <div className="flex items-center gap-3 text-xs font-mono text-[#94a3b8]">
-                      <div className="flex items-center gap-1.5 bg-[#0b0e14] px-2.5 py-1 rounded-lg border border-white/[0.08]">
-                        <Calendar size={13} className="text-[#94a3b8]" />
-                        <span>Filed: {filing.date}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 bg-[#0b0e14] px-2.5 py-1 rounded-lg border border-white/[0.08]">
-                        <Layers size={13} className="text-[#94a3b8]" />
-                        <span>{visibleSections.length} {visibleSections.length === 1 ? 'section' : 'sections'} parsed</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Section Cards Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {visibleSections.map(([secKey, sec]) => {
-                      const hasCapex = sec.capexHighlights && sec.capexHighlights.length > 0;
-                      const isBusiness = secKey === 'business';
-                      const isRisk = secKey === 'risk_factors';
-
-                      let cardAccent = 'border-white/[0.08] bg-[#0b0e14] hover:border-indigo-500/40 hover:bg-[#10141d]';
-                      if (isBusiness) {
-                        cardAccent = 'border-indigo-500/30 bg-indigo-950/20 hover:border-indigo-400/60 hover:bg-indigo-950/35';
-                      } else if (isRisk) {
-                        cardAccent = 'border-rose-500/30 bg-rose-950/20 hover:border-rose-400/60 hover:bg-rose-950/35';
-                      }
-
-                      return (
-                        <div
-                          key={secKey}
-                          onClick={() => handleOpenModal(filing, secKey, sec)}
-                          className={`group relative flex flex-col justify-between rounded-xl border p-4 transition-all duration-200 cursor-pointer shadow-md hover:shadow-[0_0_20px_rgba(99,102,241,0.12)] ${cardAccent}`}
-                        >
-                          <div className="space-y-2.5">
-                            {/* Card Top Title & Icon */}
-                            <div className="flex items-start justify-between gap-2">
-                              <div className="flex items-center gap-2">
-                                {getSectionIcon(secKey)}
-                                <span className="font-mono text-xs font-bold uppercase text-[#f1f5f9] group-hover:text-indigo-300 transition">
-                                  {sec.name}
-                                </span>
-                              </div>
-                              <Maximize2 size={13} className="text-[#94a3b8] group-hover:text-indigo-400 transition shrink-0" />
-                            </div>
-
-                            {/* Section item tag and metrics */}
-                            <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-[#94a3b8]">
-                              {sec.itemTag && (
-                                <span className="text-[10px] bg-[#151922] text-[#f1f5f9] px-1.5 py-0.5 rounded border border-white/[0.08] font-semibold">
-                                  {sec.itemTag}
-                                </span>
-                              )}
-                              <span>{(sec.length / 1000).toFixed(1)}k chars</span>
-                              <span>·</span>
-                              <span>{sec.wordCount?.toLocaleString() || 0} words</span>
-                              {hasCapex && (
-                                <>
-                                  <span>·</span>
-                                  <span className="text-emerald-400 flex items-center gap-1 font-semibold">
-                                    <Sparkles size={10} /> Capex
-                                  </span>
-                                </>
-                              )}
-                            </div>
-
-                            {/* Clean Text or Summary Preview */}
-                            <div className="text-xs text-[#94a3b8] leading-relaxed line-clamp-3 whitespace-pre-line">
-                              {sec.preview || 'Clean section extracted. Click to inspect executive takeaways.'}
-                            </div>
-                          </div>
-
-                          {/* Card Footer action hint */}
-                          <div className="mt-4 pt-2.5 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-[#94a3b8] group-hover:text-indigo-400 transition">
-                            <span>Read Executive Summary</span>
-                            <ArrowRight size={13} className="group-hover:translate-x-1 transition" />
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </article>
-              );
-            })
-          )}
-        </div>
-      </main>
-
-      {/* ========================================================================= */}
-      {/* SECTION READER MODAL (Executive Takeaways & Raw Text) */}
-      {/* ========================================================================= */}
-      {activeModal && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0b0e14]/85 backdrop-blur-md"
-          onClick={() => setActiveModal(null)}
-        >
-          <div
-            className="relative flex flex-col w-full max-w-5xl max-h-[92vh] bg-[#151922] border border-white/[0.08] rounded-2xl shadow-2xl overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] p-5 bg-[#0b0e14]">
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span className="px-2.5 py-0.5 text-xs font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 rounded-md">
-                    {activeModal.filing.ticker}
-                  </span>
-                  <span className="px-2.5 py-0.5 text-xs font-mono bg-[#151922] text-[#f1f5f9] border border-white/[0.08] rounded-md">
-                    {activeModal.filing.form}
-                  </span>
-                  {activeModal.section.itemTag && (
-                    <span className="px-2 py-0.5 text-[11px] font-mono bg-[#151922] text-[#94a3b8] border border-white/[0.08] rounded-md">
-                      {activeModal.section.itemTag}
-                    </span>
-                  )}
-                  <span className="text-xs font-mono text-[#94a3b8] flex items-center gap-1">
-                    <Calendar size={12} className="text-[#94a3b8]" />
-                    {activeModal.filing.date}
-                  </span>
-                  <span className="text-xs text-slate-600">·</span>
-                  <span className="text-xs text-[#94a3b8] font-mono">
-                    {activeModal.filing.title}
-                  </span>
-                </div>
-                <h3 className="text-xl font-bold text-[#f1f5f9] flex items-center gap-2">
-                  {getSectionIcon(activeModal.sectionKey)}
-                  {activeModal.section.name}
-                </h3>
-              </div>
-
-              {/* Close Button */}
-              <div className="flex items-center gap-2 self-end sm:self-center">
-                <button
-                  onClick={() => setActiveModal(null)}
-                  className="p-2 rounded-xl bg-[#151922] border border-white/[0.08] text-[#94a3b8] hover:text-white hover:bg-[#1e2430] transition"
-                  aria-label="Close modal"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-            </div>
-
-            {/* Modal Body: Executive Takeaways View */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6">
-              
-              {/* TOP FINANCIAL & OPERATIONAL SCALE METRICS GRID */}
-              {activeModal.section.structuredSummary?.metrics && (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {Object.entries(activeModal.section.structuredSummary.metrics).map(([mKey, mVal]) => (
-                    <div key={mKey} className="bg-[#0b0e14] p-3 rounded-xl border border-white/[0.08] shadow-inner">
-                      <div className="text-[11px] font-mono text-[#94a3b8]">{mKey}</div>
-                      <div className="text-base font-bold font-mono text-[#f1f5f9] mt-1">{mVal}</div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* ========================================================================= */}
-              {/* 1. BUSINESS OVERVIEW SECTION TAKEAWAYS */}
-              {/* ========================================================================= */}
-              {activeModal.sectionKey === 'business' && activeModal.section.structuredSummary && (
-                <div className="space-y-6">
-                  {/* Core Business Model & Mission */}
-                  <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
-                    <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-300">
-                      <Building2 size={15} /> Core Business Model & Mission
-                    </div>
-                    <ul className="space-y-2 text-sm text-[#94a3b8] leading-relaxed">
-                      {activeModal.section.structuredSummary.businessModel?.map((point, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5">
-                          <span className="h-1.5 w-1.5 rounded-full bg-indigo-400 mt-2 shrink-0"></span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Primary Operating Segments */}
-                  {activeModal.section.structuredSummary.segments && (
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-400">
-                        <PieChart size={15} className="text-indigo-400" /> Revenue & Operating Segments
-                      </div>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        {activeModal.section.structuredSummary.segments.map((seg, sIdx) => (
-                          <div key={sIdx} className="bg-[#0b0e14] p-4 rounded-xl border border-white/[0.08] space-y-2 shadow-inner">
-                            <div className="text-sm font-bold text-indigo-200">{seg.name}</div>
-                            <p className="text-xs text-[#94a3b8] leading-relaxed">{seg.description}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Strategic Priorities & Competitive Moats */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {/* Priorities */}
-                    <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
-                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
-                        <Lightbulb size={15} /> Strategic Priorities
-                      </div>
-                      <ul className="space-y-2 text-xs text-[#94a3b8] leading-relaxed">
-                        {activeModal.section.structuredSummary.strategicPriorities?.map((item, pIdx) => (
-                          <li key={pIdx} className="flex items-start gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Competitive Moats */}
-                    <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
-                      <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-400">
-                        <Shield size={15} /> Competitive Moats & Ecosystem
-                      </div>
-                      <ul className="space-y-2 text-xs text-[#94a3b8] leading-relaxed">
-                        {activeModal.section.structuredSummary.competitiveMoats?.map((item, mIdx) => (
-                          <li key={mIdx} className="flex items-start gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* ========================================================================= */}
-              {/* 2. RISK FACTORS SECTION TAKEAWAYS */}
-              {/* ========================================================================= */}
-              {activeModal.sectionKey === 'risk_factors' && activeModal.section.structuredSummary && (
-                <div className="space-y-4">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-rose-400">
-                    <ShieldAlert size={15} /> Material Risk Factors & Vulnerability Analysis
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {activeModal.section.structuredSummary.riskCategories?.map((rc, rIdx) => (
-                      <div key={rIdx} className="bg-[#0b0e14] p-4 rounded-xl border border-rose-500/20 space-y-2 shadow-inner">
-                        <div className="text-sm font-bold text-rose-300 flex items-center gap-2">
-                          <span className="text-xs font-mono text-rose-400/80">0{rIdx + 1}.</span>
-                          {rc.category}
-                        </div>
-                        <p className="text-xs text-[#94a3b8] leading-relaxed">{rc.details}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* ========================================================================= */}
-              {/* 3. MD&A SECTION TAKEAWAYS */}
-              {/* ========================================================================= */}
-              {activeModal.sectionKey === 'mdna' && activeModal.section.structuredSummary && (
-                <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-sky-300">
-                    <TrendingUp size={15} /> Management's Discussion & Operational Highlights
-                  </div>
-                  <ul className="space-y-2.5 text-sm text-[#94a3b8] leading-relaxed">
-                    {activeModal.section.structuredSummary.keyDiscussionPoints?.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* ========================================================================= */}
-              {/* 4. FINANCIAL STATEMENTS SECTION TAKEAWAYS */}
-              {/* ========================================================================= */}
-              {activeModal.sectionKey === 'financials' && activeModal.section.structuredSummary && (
-                <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
-                    <DollarSign size={15} /> Financial Position & Balance Sheet Health
-                  </div>
-                  <ul className="space-y-2.5 text-sm text-[#94a3b8] leading-relaxed">
-                    {activeModal.section.structuredSummary.financialHighlights?.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 mt-2 shrink-0"></span>
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* ========================================================================= */}
-              {/* 5. DEFAULT EXECUTIVE BULLETS (EARNINGS, 8-K, OTHER) */}
-              {/* ========================================================================= */}
-              {['earnings', 'other_events'].includes(activeModal.sectionKey) && activeModal.section.executiveBullets && (
-                <div className="rounded-2xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-3 shadow-inner">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-400">
-                    <Sparkles size={15} /> Key Disclosures & Earnings Takeaways
-                  </div>
-                  <ul className="space-y-2.5 text-sm text-slate-200 leading-relaxed">
-                    {activeModal.section.executiveBullets.map((bullet, bIdx) => (
-                      <li key={bIdx} className="flex items-start gap-2.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-amber-400 mt-2 shrink-0"></span>
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {/* CAPEX EXCERPTS CALLOUT IF AVAILABLE */}
-              {activeModal.section.capexHighlights && activeModal.section.capexHighlights.length > 0 && (
-                <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-5 space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
-                    <Sparkles size={14} /> Key Capex & Infrastructure Highlights Extracted:
-                  </div>
-                  <div className="space-y-2 pl-4 border-l-2 border-emerald-500/40">
-                    {activeModal.section.capexHighlights.map((snippet, sIdx) => (
-                      <p key={sIdx} className="text-xs text-emerald-100/90 leading-relaxed italic">
-                        "{snippet}"
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* ========================================================================= */}
-              {/* COLLAPSIBLE RAW SEC TEXT ACCORDION (Default Closed) */}
-              {/* ========================================================================= */}
-              <div className="pt-2 border-t border-white/[0.08]">
-                <button
-                  onClick={() => setShowRawText(!showRawText)}
-                  className="w-full flex items-center justify-between p-4 rounded-xl bg-[#0b0e14] border border-white/[0.08] hover:border-white/[0.14] hover:bg-[#1a1f2b] transition text-left shadow-inner"
-                >
-                  <div className="flex items-center gap-3">
-                    <FileText size={16} className="text-[#94a3b8]" />
-                    <div>
-                      <div className="text-xs font-mono font-bold text-[#f1f5f9] uppercase">
-                        {showRawText ? 'Hide Raw SEC Filing Text' : 'View Raw SEC Filing Text'}
-                      </div>
-                      <div className="text-[11px] font-mono text-[#94a3b8]">
-                        {activeModal.section.length.toLocaleString()} characters · {activeModal.section.wordCount?.toLocaleString() || 0} words
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#94a3b8]">
-                    <span>{showRawText ? 'Collapse' : 'Expand'}</span>
-                    {showRawText ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                  </div>
-                </button>
-
-                {showRawText && (
-                  <div className="mt-4 rounded-xl border border-white/[0.08] bg-[#0b0e14] p-5 space-y-4 shadow-inner">
-                    {/* Controls Bar inside Accordion */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[#94a3b8] bg-[#151922] p-3 rounded-xl border border-white/[0.08]">
-                      <div className="flex items-center gap-3">
+                <FilingSection key={section.id} title={section.title} count={sectionRows.length} initiallyOpen={section.id === '10-K'}>
+                  {section.id === '8-K' && eventChips.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {eventChips.map((chip) => (
                         <button
-                          onClick={() => setReaderFontMono(!readerFontMono)}
-                          className={`px-3 py-1 rounded-lg border transition ${
-                            readerFontMono
-                              ? 'bg-[#1e2430] text-emerald-400 border-emerald-500/40'
-                              : 'bg-[#0b0e14] text-[#94a3b8] border-white/[0.08] hover:text-white'
+                          key={chip.code}
+                          type="button"
+                          onClick={() => setEventFilter((current) => (current === chip.code ? '' : chip.code))}
+                          className={`rounded-full border px-2.5 py-1 font-mono text-[11px] ${
+                            eventFilter === chip.code ? 'border-indigo-500/50 bg-[#1e2430] text-white' : 'border-white/[0.08] text-[#94a3b8]'
                           }`}
                         >
-                          {readerFontMono ? 'Mono: ON' : 'Mono: OFF'}
+                          {chip.label}
                         </button>
-                        <button
-                          onClick={() => handleCopyText(activeModal.section.content)}
-                          className="flex items-center gap-1.5 bg-[#0b0e14] hover:bg-[#1e2430] text-[#f1f5f9] border border-white/[0.08] px-3 py-1 rounded-lg transition"
-                        >
-                          {copied ? (
-                            <>
-                              <Check size={13} className="text-emerald-400" />
-                              <span className="text-emerald-400">Copied!</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy size={13} className="text-[#94a3b8]" />
-                              <span>Copy Text</span>
-                            </>
+                      ))}
+                    </div>
+                  )}
+                  {rows.length === 0 ? <p className="font-mono text-xs text-[#94a3b8]">No filings in this section.</p> : null}
+                  {rows.map((filing) => {
+                    const summary = summaries[filing.accessionNumber];
+                    const busy = Boolean(pending[filing.accessionNumber]);
+                    const codes = section.id === '8-K' ? visibleItemCodes(filing.items) : [];
+                    return (
+                      <article key={filing.accessionNumber} className="rounded-xl border border-white/[0.08] bg-[#0b0e14] p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-xs font-bold text-emerald-300">
+                              {filing.form.replace('/A', '')}
+                            </span>
+                            {filing.form.endsWith('/A') ? (
+                              <span className="rounded-lg border border-amber-500/30 px-2 py-0.5 font-mono text-[10px] uppercase text-amber-200">Amended</span>
+                            ) : null}
+                            {codes.map((code) => (
+                              <span key={code} className="rounded-full border border-white/[0.08] px-2 py-0.5 font-mono text-[10px] text-[#cbd5e1]">
+                                {itemLabel(code)}
+                              </span>
+                            ))}
+                            <span className="flex items-center gap-1 font-mono text-xs text-[#94a3b8]">
+                              <Calendar size={12} /> Filed {formatDate(filing.filingDate)}
+                            </span>
+                            <span className="font-mono text-xs text-[#94a3b8]">Period {formatDate(filing.reportDate)}</span>
+                            <a href={filing.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-mono text-xs text-indigo-300">
+                              Filing <ExternalLink size={12} />
+                            </a>
+                          </div>
+                          {!summary && (
+                            <button
+                              type="button"
+                              onClick={() => runSummary(filing, false)}
+                              disabled={busy}
+                              className="rounded-lg border border-indigo-500/40 bg-indigo-500/10 px-2.5 py-1.5 font-mono text-xs text-indigo-200 disabled:opacity-50"
+                            >
+                              {busy ? 'Summarizing…' : 'Summarize'}
+                            </button>
                           )}
-                        </button>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <Search size={13} className="text-[#94a3b8]" />
-                        <input
-                          type="text"
-                          placeholder="Find in section..."
-                          value={modalSearch}
-                          onChange={(e) => setModalSearch(e.target.value)}
-                          className="bg-[#0b0e14] border border-white/[0.08] rounded px-2.5 py-0.5 text-xs text-[#f1f5f9] placeholder-slate-600 focus:outline-none focus:border-indigo-500"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Clean Raw Content */}
-                    <div
-                      className={`text-sm leading-relaxed whitespace-pre-wrap max-h-[500px] overflow-y-auto p-4 bg-[#0b0e14] rounded-xl border border-white/[0.08] ${
-                        readerFontMono ? 'font-mono text-xs text-slate-300' : 'font-sans text-slate-200'
-                      }`}
-                    >
-                      {activeModal.section.content || activeModal.section.preview || 'No text content available.'}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Modal Footer */}
-            <div className="border-t border-white/[0.08] px-6 py-3 bg-[#0b0e14] flex items-center justify-between text-xs font-mono text-[#94a3b8]">
-              <span>Press <kbd className="bg-[#151922] px-1.5 py-0.5 rounded border border-white/[0.08] text-[#f1f5f9]">ESC</kbd> to close</span>
-              <span>Institutional SEC Filing Intelligence ({activeModal.filing.date})</span>
-            </div>
+                        </div>
+                        {errors[filing.accessionNumber] ? <p className="mt-3 font-mono text-xs text-rose-300">{errors[filing.accessionNumber]}</p> : null}
+                        {summary ? (
+                          <SummaryBlock
+                            payload={summary}
+                            pending={busy}
+                            expanded={expanded[filing.accessionNumber] !== false}
+                            onToggle={() => setExpanded((current) => ({ ...current, [filing.accessionNumber]: current[filing.accessionNumber] === false }))}
+                            onRegenerate={() => runSummary(filing, true)}
+                          />
+                        ) : null}
+                      </article>
+                    );
+                  })}
+                </FilingSection>
+              );
+            })}
           </div>
-        </div>
-      )}
+        )}
+      </main>
     </div>
   );
 }

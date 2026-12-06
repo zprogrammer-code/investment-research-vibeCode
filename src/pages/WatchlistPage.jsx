@@ -4,9 +4,9 @@ import Navbar from '../components/Navbar.jsx';
 import TickerSearch from '../components/TickerSearch.jsx';
 import CompanyFundamentals from '../components/CompanyFundamentals.jsx';
 import { buildFundamentals } from '../lib/fundamentals.js';
-import { fetchCompanyFacts, fetchCompanyTickers, fetchQuote, fetchSplits, fetchYearEndCloses } from '../lib/secClient.js';
+import { fetchCompanyFacts, fetchCompanyTickers, fetchDailyPrices, fetchQuote, fetchSplits } from '../lib/secClient.js';
 import { applySplitAdjustments } from '../lib/splits.js';
-import { buildValuationHistory, fiscalYearEnds } from '../lib/valuationHistory.js';
+import { buildValuationHistory } from '../lib/valuationHistory.js';
 
 const QUICK_PICKS = ['MSFT', 'GOOGL', 'MU', 'HSAI'];
 
@@ -104,20 +104,14 @@ export default function WatchlistPage() {
         setCompanyLoading(false);
 
         if (next.currency && next.currency !== 'USD') {
-          setHistory(buildValuationHistory(next, { closes: [] }));
-          setHistoryState('ready');
-          return;
-        }
-        const ends = fiscalYearEnds(next);
-        if (!ends.length) {
-          setHistory(buildValuationHistory(next, { closes: [] }));
+          setHistory(buildValuationHistory(next, { prices: [] }));
           setHistoryState('ready');
           return;
         }
         try {
-          const closes = await fetchYearEndCloses(match.ticker, ends);
+          const prices = await fetchDailyPrices(match.ticker);
           if (cancelled) return;
-          setHistory(buildValuationHistory(next, closes));
+          setHistory(buildValuationHistory(next, prices));
           setHistoryState('ready');
         } catch {
           if (cancelled) return;

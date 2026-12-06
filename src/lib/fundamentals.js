@@ -37,6 +37,8 @@ const CASH_TAGS = [
   'Cash',
 ];
 
+const MARKETABLE_SECURITIES_TAGS = ['MarketableSecuritiesCurrent'];
+
 const SHARES_TAGS = ['CommonStockSharesOutstanding', 'EntityCommonStockSharesOutstanding'];
 
 const DILUTED_SHARE_TAGS = ['WeightedAverageNumberOfDilutedSharesOutstanding'];
@@ -50,6 +52,11 @@ const NONCURRENT_DEBT_TAGS = ['LongTermDebtNoncurrent'];
 const CURRENT_DEBT_TAGS = ['LongTermDebtCurrent'];
 const DEBT_CURRENT_TAGS = ['DebtCurrent'];
 const LONG_TERM_DEBT_TAGS = ['LongTermDebt'];
+const SHORT_TERM_BORROWING_TAGS = ['ShortTermBorrowings'];
+const COMMERCIAL_PAPER_TAGS = ['CommercialPaper'];
+const LTD_AND_LEASE_TAGS = ['LongTermDebtAndCapitalLeaseObligations'];
+const DEBT_AND_LEASE_TAGS = ['DebtAndCapitalLeaseObligations'];
+const FINANCE_LEASE_TAGS = ['FinanceLeaseLiability'];
 
 function daysBetween(start, end) {
   const s = Date.parse(`${start}T00:00:00Z`);
@@ -198,60 +205,87 @@ function pointMeta(point) {
   };
 }
 
-function combineDebt(noncurrent, currentPortion, debtCurrent, longTerm) {
-  const years = new Set([
-    ...noncurrent.map((point) => point.year),
-    ...currentPortion.map((point) => point.year),
-    ...debtCurrent.map((point) => point.year),
-    ...longTerm.map((point) => point.year),
-  ]);
-  const noncurrentBy = byYear(noncurrent);
-  const currentBy = byYear(currentPortion);
-  const debtCurrentBy = byYear(debtCurrent);
-  const longTermBy = byYear(longTerm);
+function namedPart(point, name) {
+  if (!point || !Number.isFinite(point.value) || point.value === 0) return null;
+  return { ...point, name };
+}
+
+function shortTermPart(borrowings, paper) {
+  if (borrowings && Number.isFinite(borrowings.value) && borrowings.value !== 0) {
+    return namedPart(borrowings, 'ShortTermBorrowings');
+  }
+  return namedPart(paper, 'CommercialPaper');
+}
+
+function sumParts(parts) {
+  const present = parts.filter(Boolean);
+  if (!present.length) return null;
+  return {
+    value: present.reduce((sum, part) => sum + part.value, 0),
+    tag: present.map((part) => part.name).join(' + '),
+    meta: pointMeta(present[0]),
+  };
+}
+
+function combineDebt(series) {
+  const lookup = Object.fromEntries(Object.entries(series).map(([key, points]) => [key, byYear(points)]));
+  const years = new Set(Object.values(series).flatMap((points) => points.map((point) => point.year)));
   const points = [];
 
   for (const year of [...years].sort((a, b) => a - b)) {
-    const nc = noncurrentBy.get(year);
-    const cur = currentBy.get(year);
-    const dc = debtCurrentBy.get(year);
-    const ltd = longTermBy.get(year);
-    let value = null;
-    let tag = '';
-    let meta = null;
+    const noncurrent = lookup.noncurrent.get(year);
+    const currentPortion = lookup.currentPortion.get(year);
+    const debtCurrent = lookup.debtCurrent.get(year);
+    const longTerm = lookup.longTerm.get(year);
+    const leasesInDebt = lookup.ltdAndLeases.get(year);
+    const debtAndLeases = lookup.debtAndLeases.get(year);
+    const financeLease = lookup.financeLease.get(year);
+    const shortTerm = shortTermPart(lookup.shortTerm.get(year), lookup.commercialPaper.get(year));
+    let chosen = null;
 
-    if (nc && cur) {
-      value = nc.value + cur.value;
-      tag = 'LongTermDebtNoncurrent + LongTermDebtCurrent';
-      meta = pointMeta(nc);
-    } else if (nc && dc) {
-      value = nc.value + dc.value;
-      tag = 'LongTermDebtNoncurrent + DebtCurrent';
-      meta = pointMeta(nc);
-    } else if (ltd && !cur && dc) {
-      value = ltd.value + dc.value;
-      tag = 'LongTermDebt + DebtCurrent';
-      meta = pointMeta(ltd);
-    } else if (ltd) {
-      value = ltd.value;
-      tag = 'LongTermDebt';
-      meta = pointMeta(ltd);
-    } else if (nc) {
-      value = nc.value;
-      tag = 'LongTermDebtNoncurrent';
-      meta = pointMeta(nc);
-    } else if (dc) {
-      value = dc.value;
-      tag = 'DebtCurrent';
-      meta = pointMeta(dc);
-    } else if (cur) {
-      value = cur.value;
-      tag = 'LongTermDebtCurrent';
-      meta = pointMeta(cur);
+    if (noncurrent && debtCurrent) {
+      chosen = sumParts([
+        namedPart(noncurrent, 'LongTermDebtNoncurrent'),
+        namedPart(debtCurrent, 'DebtCurrent'),
+      ]);
+    } else if (noncurrent) {
+      chosen = sumParts([
+        namedPart(noncurrent, 'LongTermDebtNoncurrent'),
+        namedPart(currentPortion, 'LongTermDebtCurrent'),
+        shortTerm,
+      ]);
+    } else if (longTerm) {
+      chosen = sumParts([namedPart(longTerm, 'LongTermDebt'), shortTerm]);
+    } else if (leasesInDebt) {
+      chosen = sumParts([
+        namedPart(leasesInDebt, 'LongTermDebtAndCapitalLeaseObligations'),
+        namedPart(debtCurrent, 'DebtCurrent'),
+      ]);
+    } else if (debtAndLeases) {
+      chosen = sumParts([namedPart(debtAndLeases, 'DebtAndCapitalLeaseObligations')]);
+    } else if (debtCurrent) {
+      chosen = sumParts([namedPart(debtCurrent, 'DebtCurrent')]);
+    } else if (currentPortion) {
+      chosen = sumParts([namedPart(currentPortion, 'LongTermDebtCurrent')]);
     }
 
-    if (value == null || !meta) continue;
-    points.push({ year, value, tag, ...meta, frame: '', start: '' });
+    if (
+      chosen &&
+      financeLease &&
+      financeLease.value !== 0 &&
+      !/Lease/i.test(chosen.tag) &&
+      (debtAndLeases == null ||
+        Math.abs(chosen.value + financeLease.value - debtAndLeases.value) <= Math.abs(chosen.value - debtAndLeases.value))
+    ) {
+      chosen = {
+        value: chosen.value + financeLease.value,
+        tag: `${chosen.tag} + FinanceLeaseLiability`,
+        meta: chosen.meta,
+      };
+    }
+
+    if (!chosen?.meta || !Number.isFinite(chosen.value)) continue;
+    points.push({ year, value: chosen.value, tag: chosen.tag, ...chosen.meta, frame: '', start: '' });
   }
 
   return points;
@@ -393,6 +427,23 @@ function collectAnchors(seriesList) {
   return anchors;
 }
 
+function withCashAlternate(cash, carrying, marketable) {
+  const filled = new Set(cash.map((point) => point.year));
+  const marketableBy = byYear(marketable);
+  const extra = [];
+  for (const point of carrying) {
+    if (filled.has(point.year)) continue;
+    const securities = marketableBy.get(point.year);
+    if (!securities) continue;
+    extra.push({
+      ...point,
+      value: point.value + securities.value,
+      tag: 'CashAndCashEquivalentsAtCarryingValue + MarketableSecuritiesCurrent',
+    });
+  }
+  return [...cash, ...extra].sort((a, b) => a.year - b.year);
+}
+
 function absSeries(series) {
   return series.map((point) => ({ ...point, value: Math.abs(point.value) }));
 }
@@ -474,7 +525,11 @@ export function buildFundamentals(companyfacts, meta = {}) {
   ]);
 
   const cash = moneyUnit
-    ? buildTaggedSeries(companyfacts, CASH_TAGS, moneyUnit, 'instant', anchors)
+    ? withCashAlternate(
+        buildTaggedSeries(companyfacts, CASH_TAGS, moneyUnit, 'instant', anchors),
+        buildTaggedSeries(companyfacts, ['CashAndCashEquivalentsAtCarryingValue'], moneyUnit, 'instant', anchors),
+        buildTaggedSeries(companyfacts, MARKETABLE_SECURITIES_TAGS, moneyUnit, 'instant', anchors),
+      )
     : [];
   const shares = buildTaggedSeries(companyfacts, SHARES_TAGS, shareUnit, 'instant', anchors);
   const dilutedUnit = pickUnit(companyfacts, DILUTED_SHARE_TAGS, 'shares') || 'shares';
@@ -483,12 +538,17 @@ export function buildFundamentals(companyfacts, meta = {}) {
     ? buildTaggedSeries(companyfacts, EQUITY_TAGS, moneyUnit, 'instant', anchors)
     : [];
   const debt = moneyUnit
-    ? combineDebt(
-        buildTaggedSeries(companyfacts, NONCURRENT_DEBT_TAGS, moneyUnit, 'instant', anchors),
-        buildTaggedSeries(companyfacts, CURRENT_DEBT_TAGS, moneyUnit, 'instant', anchors),
-        buildTaggedSeries(companyfacts, DEBT_CURRENT_TAGS, moneyUnit, 'instant', anchors),
-        buildTaggedSeries(companyfacts, LONG_TERM_DEBT_TAGS, moneyUnit, 'instant', anchors),
-      )
+    ? combineDebt({
+        noncurrent: buildTaggedSeries(companyfacts, NONCURRENT_DEBT_TAGS, moneyUnit, 'instant', anchors),
+        currentPortion: buildTaggedSeries(companyfacts, CURRENT_DEBT_TAGS, moneyUnit, 'instant', anchors),
+        debtCurrent: buildTaggedSeries(companyfacts, DEBT_CURRENT_TAGS, moneyUnit, 'instant', anchors),
+        longTerm: buildTaggedSeries(companyfacts, LONG_TERM_DEBT_TAGS, moneyUnit, 'instant', anchors),
+        shortTerm: buildTaggedSeries(companyfacts, SHORT_TERM_BORROWING_TAGS, moneyUnit, 'instant', anchors),
+        commercialPaper: buildTaggedSeries(companyfacts, COMMERCIAL_PAPER_TAGS, moneyUnit, 'instant', anchors),
+        ltdAndLeases: buildTaggedSeries(companyfacts, LTD_AND_LEASE_TAGS, moneyUnit, 'instant', anchors),
+        debtAndLeases: buildTaggedSeries(companyfacts, DEBT_AND_LEASE_TAGS, moneyUnit, 'instant', anchors),
+        financeLease: buildTaggedSeries(companyfacts, FINANCE_LEASE_TAGS, moneyUnit, 'instant', anchors),
+      })
     : [];
 
   const currency = moneyCurrency(moneyUnit);
@@ -515,6 +575,7 @@ export function buildFundamentals(companyfacts, meta = {}) {
     dilutedShares: metric('dilutedShares', 'Diluted weighted-average shares', 'shares', dilutedShares, null),
     splits: [],
     splitWarning: '',
+    shareFlags: [],
     metrics: [
       metric('revenue', 'Revenue', 'money', revenue, currency),
       metric('grossProfit', 'Gross profit', 'money', grossProfit, currency),
