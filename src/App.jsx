@@ -11,6 +11,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/watchlist" element={<WatchlistPage />} />
+      <Route path="/watchlist/:ticker" element={<WatchlistPage />} />
       <Route path="/documents" element={<DocumentsPage />} />
       <Route path="/scenarios" element={<ScenariosPage />} />
       <Route path="/equations" element={<FamousEquationsPage />} />

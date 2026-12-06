@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-09-08T12:34:09.073918",
+  "lastUpdated": "2026-12-01T10:26:40.529158",
   "baselinePeriod": "2026 YTD Pipeline Baseline",
   "providers": [
     {
@@ -18,12 +18,12 @@
       "latestCapex": 13.2,
       "filingSource": "10-Q / 10-K Pipeline",
       "highlights": "TPU v5e/v6e scaling, Gemini infrastructure expansion, deep custom silicon vertical integration.",
-      "processedFilingsCount": 6,
+      "processedFilingsCount": 10,
       "recentFilings": [
         {
-          "date": "2026-08-10",
+          "date": "2026-11-24",
           "form": "8-K",
-          "title": "Material Corporate Event (August 2026)",
+          "title": "Material Corporate Event (November 2026)",
           "badge": "Corporate 8-K",
           "eventCategory": "Material Events",
           "badgeColor": "slate",
@@ -31,16 +31,33 @@
             "other_events": {
               "name": "Material Events & Corporate Updates",
               "itemTag": "Item 8.01 \u00b7 Corporate",
-              "length": 1637,
-              "preview": "\ud83d\udcc4 Event Disclosure (GOOG \u00b7 2026-08-10): Clean corporate update extracted from Form 8-K.",
+              "length": 1241,
+              "preview": "\ud83d\udcc4 Event Disclosure (GOOG \u00b7 2026-11-24): Clean corporate update extracted from Form 8-K.",
               "capexHighlights": []
             }
           }
         },
         {
-          "date": "2026-07-23",
+          "date": "2026-11-05",
+          "form": "8-K",
+          "title": "Material Corporate Event (November 2026)",
+          "badge": "Corporate 8-K",
+          "eventCategory": "Material Events",
+          "badgeColor": "slate",
+          "sections": {
+            "other_events": {
+              "name": "Material Events & Corporate Updates",
+              "itemTag": "Item 8.01 \u00b7 Corporate",
+              "length": 1429,
+              "preview": "\ud83d\udcc4 Event Disclosure (GOOG \u00b7 2026-11-05): Clean corporate update extracted from Form 8-K.",
+              "capexHighlights": []
+            }
+          }
+        },
+        {
+          "date": "2026-10-29",
           "form": "10-Q",
-          "title": "Quarterly Report (Q3 2026 Form 10-Q)",
+          "title": "Quarterly Report (Q4 2026 Form 10-Q)",
           "badge": "Quarterly 10-Q",
           "eventCategory": "Quarterly Report",
           "badgeColor": "sky",
@@ -48,58 +65,41 @@
             "financials": {
               "name": "Financial Statements & Notes",
               "itemTag": "Item 8 / Item 1 \u00b7 Financials",
-              "length": 110323,
+              "length": 116728,
               "preview": "\ud83d\udcb0 Financial Statements (GOOG \u00b7 10-Q):\n\u2022 Balance Sheet: Robust cash generation, $460.0B in contracted RPO backlog, and high-margin operating efficiency.",
               "capexHighlights": [
-                "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
+                "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets, and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
                 "These services provide access to solutions such as artificial intelligence (AI) offerings including our enterprise AI infrastructure, Vertex AI platform, and Gemini Enterprise; cybersecurity offerings; and data and analytics solutions.",
-                "We also enter into derivatives as a result of agreements with certain third parties to backstop certain payment obligations related to data centers, which we account for as credit derivatives."
+                "(\"Blackstone\") to form a US-based joint venture entity to provide data center capacity, operations, networking, hardware, and software as a single compute-as-a-service offering."
               ]
             },
             "mdna": {
               "name": "Management's Discussion & Analysis (MD&A)",
               "itemTag": "Item 7 / Item 2 \u00b7 MD&A",
-              "length": 2838,
+              "length": 2915,
               "preview": "\ud83d\udcc8 MD&A Highlights (GOOG \u00b7 10-Q):\n\u2022 Growth Drivers: Strong enterprise cloud acceleration, AI workload adoption, and disciplined operating expense execution.",
               "capexHighlights": []
             },
             "risk_factors": {
               "name": "Risk Factors",
               "itemTag": "Item 1A \u00b7 Risks",
-              "length": 112201,
+              "length": 118606,
               "preview": "\u26a0\ufe0f Risk Disclosures (GOOG \u00b7 10-Q):\n\u2022 Key Risk Vectors: AI compute bottlenecks, datacenter power limits, cybersecurity threats, and global regulatory scrutiny.",
               "capexHighlights": [
-                "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
+                "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets, and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
                 "These services provide access to solutions such as artificial intelligence (AI) offerings including our enterprise AI infrastructure, Vertex AI platform, and Gemini Enterprise; cybersecurity offerings; and data and analytics solutions.",
-                "We also enter into derivatives as a result of agreements with certain third parties to backstop certain payment obligations related to data centers, which we account for as credit derivatives."
+                "(\"Blackstone\") to form a US-based joint venture entity to provide data center capacity, operations, networking, hardware, and software as a single compute-as-a-service offering."
               ]
-            }
-          }
-        },
-        {
-          "date": "2026-07-22",
-          "form": "8-K",
-          "title": "Earnings & Financial Results",
-          "badge": "Earnings 8-K",
-          "eventCategory": "Earnings Release",
-          "badgeColor": "amber",
-          "sections": {
-            "earnings": {
-              "name": "Earnings & Financial Results",
-              "itemTag": "Item 2.02 \u00b7 Current",
-              "length": 932,
-              "preview": "\u26a1 Earnings Results (Item 2.02 \u00b7 2026-07-22):\n\u2022 Quarterly highlights: Enterprise cloud expansion, generative AI pipeline scaling, and infrastructure investment updates.",
-              "capexHighlights": []
             }
           }
         }
       ],
       "capexExcerpts": [
-        "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
+        "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets, and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
         "These services provide access to solutions such as artificial intelligence (AI) offerings including our enterprise AI infrastructure, Vertex AI platform, and Gemini Enterprise; cybersecurity offerings; and data and analytics solutions.",
-        "We also enter into derivatives as a result of agreements with certain third parties to backstop certain payment obligations related to data centers, which we account for as credit derivatives.",
-        "We have entered into agreements with certain third parties to backstop certain payment obligations relating to data centers, which we account for as credit derivatives.",
-        "Our technical infrastructure allows us to use and offer our customers a range of AI accelerator options, including specialized Graphics Processing Units (GPUs) and our own custom-built Tensor Processing Units (TPUs), such as Ironwood, our seventh-generation TPU."
+        "(\"Blackstone\") to form a US-based joint venture entity to provide data center capacity, operations, networking, hardware, and software as a single compute-as-a-service offering.",
+        "On an ongoing basis, we evaluate our estimates, including those related to the allowance for credit losses; contingent liabilities; fair values of financial instruments, intangible assets and goodwill; income taxes; inventory; and useful lives of intangible assets and property and equipment, among others.",
+        "We also enter into derivatives as a result of agreements with certain third parties to backstop certain payment obligations related to data centers, which we account for as credit derivatives."
       ]
     },
     {
@@ -118,74 +118,59 @@
       "latestCapex": 19.0,
       "filingSource": "10-K / 10-Q Pipeline",
       "highlights": "Aggressive AI datacenters expansion, OpenAI partner compute commitments, ramping Maia accelerator.",
-      "processedFilingsCount": 6,
+      "processedFilingsCount": 9,
       "recentFilings": [
         {
-          "date": "2026-09-02",
+          "date": "2026-11-05",
           "form": "8-K",
-          "title": "Material Corporate Event (September 2026)",
+          "title": "Material Corporate Event (November 2026)",
           "badge": "Corporate 8-K",
           "eventCategory": "Material Events",
           "badgeColor": "slate",
-          "sections": {
-            "regfd": {
-              "name": "Regulation FD Disclosures",
-              "itemTag": "Item 7.01 \u00b7 Disclosure",
-              "length": 1383,
-              "preview": "\ud83d\udcc4 Event Disclosure (MSFT \u00b7 2026-09-02): Clean corporate update extracted from Form 8-K.",
-              "capexHighlights": []
-            }
-          }
+          "sections": {}
         },
         {
-          "date": "2026-07-29",
-          "form": "10-K",
-          "title": "Annual Report (FY 2026 Form 10-K)",
-          "badge": "Annual 10-K",
-          "eventCategory": "Annual Report",
-          "badgeColor": "emerald",
+          "date": "2026-10-28",
+          "form": "10-Q",
+          "title": "Quarterly Report (Q4 2026 Form 10-Q)",
+          "badge": "Quarterly 10-Q",
+          "eventCategory": "Quarterly Report",
+          "badgeColor": "sky",
           "sections": {
-            "business": {
-              "name": "Business Overview",
-              "itemTag": "Item 1 \u00b7 Annual",
-              "length": 35117,
-              "preview": "\ud83d\udcca Institutional Overview (MSFT \u00b7 10-K):\n\u2022 Scale: $123.6B Cloud Run-Rate | $392.0B RPO | $19.0B CapEx.\n\u2022 Core Segments: Intelligent Cloud, Productivity & Business Processes, More Personal Computing",
-              "capexHighlights": []
-            },
             "financials": {
               "name": "Financial Statements & Notes",
               "itemTag": "Item 8 / Item 1 \u00b7 Financials",
-              "length": 296967,
-              "preview": "\ud83d\udcb0 Financial Statements (MSFT \u00b7 10-K):\n\u2022 Balance Sheet: Robust cash generation, $392.0B in contracted RPO backlog, and high-margin operating efficiency.",
+              "length": 62618,
+              "preview": "\ud83d\udcb0 Financial Statements (MSFT \u00b7 10-Q):\n\u2022 Balance Sheet: Robust cash generation, $392.0B in contracted RPO backlog, and high-margin operating efficiency.",
               "capexHighlights": [
-                "These investments are being made at significant scale and on an accelerated timeline, require substantial and increasing capital expenditures and continued access to capital, and are in advance of fully developed revenue streams.",
-                "In addition to datacenters we own or operate, we rely on third-party providers, including colocation facilities, leased datacenters, and cloud infrastructure providers, to support portions of our operations.",
-                "We have made it a top corporate priority to protect the computing environment used by our customers and employees and to support the resiliency of our cloud infrastructure and services, products, devices, and our internal corporate resources from determined adversaries."
+                "As of September 30, 2026 and June 30, 2026, purchases of property and equipment remaining in accounts payable were $ 26.5 billion and $ 26.7 billion, respectively.",
+                "Operating expenses that are allocated primarily include those relating to our investments in AI infrastructure and training, as well as marketing of products and services, from which multiple segments benefit and are generally allocated based on relative gross margin."
               ]
             },
             "mdna": {
               "name": "Management's Discussion & Analysis (MD&A)",
               "itemTag": "Item 7 / Item 2 \u00b7 MD&A",
-              "length": 6690,
-              "preview": "\ud83d\udcc8 MD&A Highlights (MSFT \u00b7 10-K):\n\u2022 Growth Drivers: Strong enterprise cloud acceleration, AI workload adoption, and disciplined operating expense execution.",
+              "length": 63754,
+              "preview": "\ud83d\udcc8 MD&A Highlights (MSFT \u00b7 10-Q):\n\u2022 Growth Drivers: Strong enterprise cloud acceleration, AI workload adoption, and disciplined operating expense execution.",
               "capexHighlights": [
-                "The investments we are making in cloud and AI infrastructure and devices will continue to increase our operating costs and may decrease our operating margins."
+                "As of September 30, 2026 and June 30, 2026, purchases of property and equipment remaining in accounts payable were $ 26.5 billion and $ 26.7 billion, respectively.",
+                "Operating expenses that are allocated primarily include those relating to our investments in AI infrastructure and training, as well as marketing of products and services, from which multiple segments benefit and are generally allocated based on relative gross margin."
               ]
             },
             "risk_factors": {
               "name": "Risk Factors",
               "itemTag": "Item 1A \u00b7 Risks",
-              "length": 81248,
-              "preview": "\u26a0\ufe0f Risk Disclosures (MSFT \u00b7 10-K):\n\u2022 Key Risk Vectors: AI compute bottlenecks, datacenter power limits, cybersecurity threats, and global regulatory scrutiny.",
+              "length": 62793,
+              "preview": "\u26a0\ufe0f Risk Disclosures (MSFT \u00b7 10-Q):\n\u2022 Key Risk Vectors: AI compute bottlenecks, datacenter power limits, cybersecurity threats, and global regulatory scrutiny.",
               "capexHighlights": [
-                "These investments are being made at significant scale and on an accelerated timeline, require substantial and increasing capital expenditures and continued access to capital, and are in advance of fully developed revenue streams.",
-                "In addition to datacenters we own or operate, we rely on third-party providers, including colocation facilities, leased datacenters, and cloud infrastructure providers, to support portions of our operations."
+                "As of September 30, 2026 and June 30, 2026, purchases of property and equipment remaining in accounts payable were $ 26.5 billion and $ 26.7 billion, respectively.",
+                "Operating expenses that are allocated primarily include those relating to our investments in AI infrastructure and training, as well as marketing of products and services, from which multiple segments benefit and are generally allocated based on relative gross margin."
               ]
             }
           }
         },
         {
-          "date": "2026-07-29",
+          "date": "2026-10-28",
           "form": "8-K",
           "title": "Earnings & Financial Results",
           "badge": "Earnings 8-K",
@@ -195,19 +180,26 @@
             "earnings": {
               "name": "Earnings & Financial Results",
               "itemTag": "Item 2.02 \u00b7 Current",
-              "length": 844,
-              "preview": "\u26a1 Earnings Results (Item 2.02 \u00b7 2026-07-29):\n\u2022 Quarterly highlights: Enterprise cloud expansion, generative AI pipeline scaling, and infrastructure investment updates.",
+              "length": 892,
+              "preview": "\u26a1 Earnings Results (Item 2.02 \u00b7 2026-10-28):\n\u2022 Quarterly highlights: Enterprise cloud expansion, generative AI pipeline scaling, and infrastructure investment updates.",
+              "capexHighlights": []
+            },
+            "other_events": {
+              "name": "Material Events & Corporate Updates",
+              "itemTag": "Item 8.01 \u00b7 Corporate",
+              "length": 2918,
+              "preview": "\ud83d\udcc4 Event Disclosure (MSFT \u00b7 2026-10-28): Clean corporate update extracted from Form 8-K.",
               "capexHighlights": []
             }
           }
         }
       ],
       "capexExcerpts": [
+        "As of September 30, 2026 and June 30, 2026, purchases of property and equipment remaining in accounts payable were $ 26.5 billion and $ 26.7 billion, respectively.",
+        "Operating expenses that are allocated primarily include those relating to our investments in AI infrastructure and training, as well as marketing of products and services, from which multiple segments benefit and are generally allocated based on relative gross margin.",
         "These investments are being made at significant scale and on an accelerated timeline, require substantial and increasing capital expenditures and continued access to capital, and are in advance of fully developed revenue streams.",
         "In addition to datacenters we own or operate, we rely on third-party providers, including colocation facilities, leased datacenters, and cloud infrastructure providers, to support portions of our operations.",
-        "We have made it a top corporate priority to protect the computing environment used by our customers and employees and to support the resiliency of our cloud infrastructure and services, products, devices, and our internal corporate resources from determined adversaries.",
-        "The investments we are making in cloud and AI infrastructure and devices will continue to increase our operating costs and may decrease our operating margins.",
-        "As of March 31, 2026 and June 30, 2025, purchases of property and equipment remaining in accounts payable were $ 22.6 billion and $ 6.9 billion, respectively."
+        "We have made it a top corporate priority to protect the computing environment used by our customers and employees and to support the resiliency of our cloud infrastructure and services, products, devices, and our internal corporate resources from determined adversaries."
       ]
     },
     {
@@ -226,12 +218,12 @@
       "latestCapex": 17.6,
       "filingSource": "10-Q / 10-K Pipeline",
       "highlights": "Trainium2 and Inferentia2 enterprise rollouts, multi-gigawatt power commitments, Anthropic cloud backing.",
-      "processedFilingsCount": 7,
+      "processedFilingsCount": 10,
       "recentFilings": [
         {
-          "date": "2026-07-31",
+          "date": "2026-10-30",
           "form": "10-Q",
-          "title": "Quarterly Report (Q3 2026 Form 10-Q)",
+          "title": "Quarterly Report (Q4 2026 Form 10-Q)",
           "badge": "Quarterly 10-Q",
           "eventCategory": "Quarterly Report",
           "badgeColor": "sky",
@@ -239,11 +231,11 @@
             "financials": {
               "name": "Financial Statements & Notes",
               "itemTag": "Item 8 / Item 1 \u00b7 Financials",
-              "length": 76503,
+              "length": 81285,
               "preview": "\ud83d\udcb0 Financial Statements (AMZN \u00b7 10-Q):\n\u2022 Balance Sheet: Robust cash generation, $364.0B in contracted RPO backlog, and high-margin operating efficiency.",
               "capexHighlights": [
-                "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in \" Property and equipment, net \" and were $ 55.6 billion as of December 31, 2025 and June 30, 2026.",
-                "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets.",
+                "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in \" Property and equipment, net \" and were $ 55.6 billion and $ 56.4 billion as of December 31, 2025 and September 30, 2026.",
+                "(2) Includes unconditional purchase obligations related to long-term agreements to acquire property and equipment that are not reflected on the consolidated balance sheets.",
                 "Technology infrastructure assets, which are included in property and equipment, net, net additions, and the depreciation and amortization expense on these assets, are allocated among the segments based on usage, with the majority allocated to the AWS segment."
               ]
             },
@@ -257,18 +249,18 @@
             "risk_factors": {
               "name": "Risk Factors",
               "itemTag": "Item 1A \u00b7 Risks",
-              "length": 76760,
+              "length": 81542,
               "preview": "\u26a0\ufe0f Risk Disclosures (AMZN \u00b7 10-Q):\n\u2022 Key Risk Vectors: AI compute bottlenecks, datacenter power limits, cybersecurity threats, and global regulatory scrutiny.",
               "capexHighlights": [
-                "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in \" Property and equipment, net \" and were $ 55.6 billion as of December 31, 2025 and June 30, 2026.",
-                "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets.",
+                "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in \" Property and equipment, net \" and were $ 55.6 billion and $ 56.4 billion as of December 31, 2025 and September 30, 2026.",
+                "(2) Includes unconditional purchase obligations related to long-term agreements to acquire property and equipment that are not reflected on the consolidated balance sheets.",
                 "Technology infrastructure assets, which are included in property and equipment, net, net additions, and the depreciation and amortization expense on these assets, are allocated among the segments based on usage, with the majority allocated to the AWS segment."
               ]
             }
           }
         },
         {
-          "date": "2026-07-30",
+          "date": "2026-10-29",
           "form": "8-K",
           "title": "Earnings & Financial Results",
           "badge": "Earnings 8-K",
@@ -278,16 +270,16 @@
             "earnings": {
               "name": "Earnings & Financial Results",
               "itemTag": "Item 2.02 \u00b7 Current",
-              "length": 520,
-              "preview": "\u26a1 Earnings Results (Item 2.02 \u00b7 2026-07-30):\n\u2022 Quarterly highlights: Enterprise cloud expansion, generative AI pipeline scaling, and infrastructure investment updates.",
+              "length": 521,
+              "preview": "\u26a1 Earnings Results (Item 2.02 \u00b7 2026-10-29):\n\u2022 Quarterly highlights: Enterprise cloud expansion, generative AI pipeline scaling, and infrastructure investment updates.",
               "capexHighlights": []
             }
           }
         },
         {
-          "date": "2026-07-09",
+          "date": "2026-09-14",
           "form": "8-K",
-          "title": "Material Corporate Event (July 2026)",
+          "title": "Material Corporate Event (September 2026)",
           "badge": "Corporate 8-K",
           "eventCategory": "Material Events",
           "badgeColor": "slate",
@@ -295,19 +287,19 @@
             "other_events": {
               "name": "Material Events & Corporate Updates",
               "itemTag": "Item 8.01 \u00b7 Corporate",
-              "length": 3231,
-              "preview": "\ud83d\udcc4 Event Disclosure (AMZN \u00b7 2026-07-09): Clean corporate update extracted from Form 8-K.",
+              "length": 2486,
+              "preview": "\ud83d\udcc4 Event Disclosure (AMZN \u00b7 2026-09-14): Clean corporate update extracted from Form 8-K.",
               "capexHighlights": []
             }
           }
         }
       ],
       "capexExcerpts": [
-        "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in \" Property and equipment, net \" and were $ 55.6 billion as of December 31, 2025 and June 30, 2026.",
-        "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets.",
+        "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in \" Property and equipment, net \" and were $ 55.6 billion and $ 56.4 billion as of December 31, 2025 and September 30, 2026.",
+        "(2) Includes unconditional purchase obligations related to long-term agreements to acquire property and equipment that are not reflected on the consolidated balance sheets.",
         "Technology infrastructure assets, which are included in property and equipment, net, net additions, and the depreciation and amortization expense on these assets, are allocated among the segments based on usage, with the majority allocated to the AWS segment.",
-        "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in \" Property and equipment, net \" and were $ 55.6 billion and $ 56.4 billion as of December 31, 2025 and March 31, 2026.",
-        "As we continue to add fulfillment and data center capability or add new businesses with different requirements, our fulfillment and data center networks become increasingly complex and operating them becomes more challenging."
+        "Gross assets acquired under finance leases, including those where title transfers at the end of the lease, are recorded in \" Property and equipment, net \" and were $ 55.6 billion as of December 31, 2025 and June 30, 2026.",
+        "(2) Includes unconditional purchase obligations related to long-term agreements to procure energy, acquire and license digital media content, acquire property and equipment, and license software that are not reflected on the consolidated balance sheets."
       ]
     }
   ],

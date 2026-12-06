@@ -88,7 +88,7 @@ export default function HomePage() {
           {[
             { 
               title: 'Watchlist', 
-              body: 'Real-time multi-ticker tracking, target price metrics, and fundamental key notes in one view.', 
+              body: 'Search any SEC company for annual and trailing-twelve-month fundamentals, live price, and current valuation.', 
               to: '/watchlist', 
               icon: TrendingUp,
               accent: 'text-emerald-400',
