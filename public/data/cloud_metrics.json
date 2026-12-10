@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T10:26:40.529158",
+  "lastUpdated": "2026-12-07T13:56:21.498473",
   "baselinePeriod": "2026 YTD Pipeline Baseline",
   "providers": [
     {
@@ -218,8 +218,25 @@
       "latestCapex": 17.6,
       "filingSource": "10-Q / 10-K Pipeline",
       "highlights": "Trainium2 and Inferentia2 enterprise rollouts, multi-gigawatt power commitments, Anthropic cloud backing.",
-      "processedFilingsCount": 10,
+      "processedFilingsCount": 11,
       "recentFilings": [
+        {
+          "date": "2026-12-04",
+          "form": "8-K",
+          "title": "Material Corporate Event (December 2026)",
+          "badge": "Corporate 8-K",
+          "eventCategory": "Material Events",
+          "badgeColor": "slate",
+          "sections": {
+            "other_events": {
+              "name": "Material Events & Corporate Updates",
+              "itemTag": "Item 8.01 \u00b7 Corporate",
+              "length": 1583,
+              "preview": "\ud83d\udcc4 Event Disclosure (AMZN \u00b7 2026-12-04): Clean corporate update extracted from Form 8-K.",
+              "capexHighlights": []
+            }
+          }
+        },
         {
           "date": "2026-10-30",
           "form": "10-Q",
@@ -272,23 +289,6 @@
               "itemTag": "Item 2.02 \u00b7 Current",
               "length": 521,
               "preview": "\u26a1 Earnings Results (Item 2.02 \u00b7 2026-10-29):\n\u2022 Quarterly highlights: Enterprise cloud expansion, generative AI pipeline scaling, and infrastructure investment updates.",
-              "capexHighlights": []
-            }
-          }
-        },
-        {
-          "date": "2026-09-14",
-          "form": "8-K",
-          "title": "Material Corporate Event (September 2026)",
-          "badge": "Corporate 8-K",
-          "eventCategory": "Material Events",
-          "badgeColor": "slate",
-          "sections": {
-            "other_events": {
-              "name": "Material Events & Corporate Updates",
-              "itemTag": "Item 8.01 \u00b7 Corporate",
-              "length": 2486,
-              "preview": "\ud83d\udcc4 Event Disclosure (AMZN \u00b7 2026-09-14): Clean corporate update extracted from Form 8-K.",
               "capexHighlights": []
             }
           }

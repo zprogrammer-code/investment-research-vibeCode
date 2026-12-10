@@ -404,7 +404,7 @@ export default function DocumentsPage() {
   const eightCodes = new Set(searched.filter((filing) => sectionId(filing.form) === '8-K').flatMap((filing) => visibleItemCodes(filing.items)));
   const eventChips = [
     ...EVENT_FILTERS.filter((filter) => eightCodes.has(filter.code)),
-    ...[...eightCodes].filter((code) => !EVENT_FILTERS.some((filter) => filter.code === code)).map((code) => ({ code, label: code })),
+    ...[...eightCodes].filter((code) => !EVENT_FILTERS.some((filter) => filter.code === code)).map((code) => ({ code, label: itemLabel(code) })),
   ];
 
   return (

@@ -190,6 +190,7 @@ export function buildValuationHistory(model, payload) {
     averages,
     historyFrom: payload?.startDate || dated[0] || null,
     historyTo: payload?.endDate || dated.at(-1) || null,
+    lastTradeDate: dated.at(-1) || null,
     cache: payload?.cache || null,
     liveCall: Boolean(payload?.liveCall),
     splitWarning: splitDateWarning(model.splits, prices, payload?.startDate, payload?.endDate),

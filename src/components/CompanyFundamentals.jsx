@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import {
   CartesianGrid,
   Line,
@@ -7,6 +8,8 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import AnalystForecast from './AnalystForecast.jsx';
+import InfoTooltip from './InfoTooltip.jsx';
 import { buildValuation } from '../lib/ttm.js';
 import { versusAverage } from '../lib/valuationHistory.js';
 
@@ -316,6 +319,33 @@ function historyCaption(history) {
   return `${window}${span} Closes are the unadjusted last trade on or before each fiscal year end, scaled by our split factors.`;
 }
 
+const TILE_HELP = {
+  'Market cap': {
+    label: 'What is market cap?',
+    text: "The total value of all the company's shares: share price x shares outstanding. It shows how big the company is in the stock market.",
+  },
+  'P/E': {
+    label: 'What is P/E?',
+    text: 'Share price divided by earnings per share over the last 12 months. It shows how much investors pay for each $1 of profit. The 5-yr comparison uses the median.',
+  },
+  'P/FCF': {
+    label: 'What is P/FCF?',
+    text: 'Share price divided by free cash flow per share over the last 12 months. It shows how much investors pay for each $1 of cash the business generates after its investments. The 5-yr comparison uses the median.',
+  },
+  'P/S': {
+    label: 'What is P/S?',
+    text: 'Share price divided by revenue per share over the last 12 months. It shows how much investors pay for each $1 of sales, and is useful when profits are small or negative. The 5-yr comparison uses the 5-yr average.',
+  },
+  'EV/EBIT': {
+    label: 'What is EV/EBIT?',
+    text: 'Enterprise value (market cap + debt - cash) divided by operating profit (EBIT) over the last 12 months. It compares the whole company, including its debt, with its operating profit. The 5-yr comparison uses the median.',
+  },
+  'FCF yield': {
+    label: 'What is FCF yield?',
+    text: 'Free cash flow over the last 12 months divided by market cap, shown as a percentage. It is the cash return the business generates relative to its market value; higher is generally cheaper. The 5-yr comparison uses the 5-yr average.',
+  },
+};
+
 const HISTORY_COLUMNS = [
   ['pe', 'P/E', 'multiple'],
   ['pfcf', 'P/FCF', 'multiple'],
@@ -324,7 +354,51 @@ const HISTORY_COLUMNS = [
   ['fcfYield', 'FCF yield', 'percent'],
 ];
 
+function ValuationTabs({ tab, onChange }) {
+  const tabs = [
+    ['valuation', 'Current valuation'],
+    ['analyst', 'Analyst forecast'],
+  ];
+  function onKeyDown(event) {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const next = tab === 'valuation' ? 'analyst' : 'valuation';
+    onChange(next);
+    document.getElementById(`${next}-tab`)?.focus();
+  }
+  return (
+    <div role="tablist" aria-label="Valuation views" className="flex items-end gap-1 px-2" onKeyDown={onKeyDown}>
+      {tabs.map(([id, label]) => {
+        const selected = tab === id;
+        return (
+          <button
+            key={id}
+            id={`${id}-tab`}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            aria-controls={`${id}-panel`}
+            tabIndex={selected ? 0 : -1}
+            onClick={() => onChange(id)}
+            className={`relative rounded-t-xl border px-3 py-2 text-sm ${
+              selected
+                ? 'z-10 -mb-px border-white/[0.08] border-b-[#151922] bg-[#151922] font-semibold text-[#f1f5f9]'
+                : 'border-transparent text-[#94a3b8] hover:text-[#f1f5f9]'
+            }`}
+          >
+            {label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 function ValuationPanel({ model, quote, quoteState, history, historyState }) {
+  const [tab, setTab] = useState('valuation');
+  useEffect(() => {
+    setTab('valuation');
+  }, [model.ticker]);
   if (quoteState === 'loading') return null;
   const valuation = quoteState === 'ready' ? buildValuation(model, quote) : { status: 'unavailable' };
   const cards = [
@@ -337,7 +411,18 @@ function ValuationPanel({ model, quote, quoteState, history, historyState }) {
   ];
   const showHistory = historyState === 'ready' && history?.status === 'ok';
   return (
-    <section className="rounded-2xl border border-white/[0.08] bg-[#151922] p-5 shadow-xl">
+    <section>
+      <ValuationTabs tab={tab} onChange={setTab} />
+      <div
+        role="tabpanel"
+        id={`${tab}-panel`}
+        aria-labelledby={`${tab}-tab`}
+        className="rounded-2xl border border-white/[0.08] bg-[#151922] p-5 shadow-xl"
+      >
+      {tab === 'analyst' ? (
+        <AnalystForecast ticker={model.ticker} price={quote?.price} priceAsOf={quote?.asOf} lastTradeDate={history?.lastTradeDate} />
+      ) : (
+      <>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-sm font-semibold text-[#f1f5f9]">Current valuation</h3>
         <p className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">
@@ -353,7 +438,8 @@ function ValuationPanel({ model, quote, quoteState, history, historyState }) {
       {valuation.status === 'ok' && (
         <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {cards.map(([label, key, value, kind]) => (
-            <div key={label} className="rounded-xl border border-white/[0.08] bg-[#0b0e14] px-3 py-3">
+            <div key={label} className="relative rounded-xl border border-white/[0.08] bg-[#0b0e14] px-3 py-3 pr-8">
+              <InfoTooltip label={TILE_HELP[label].label} text={TILE_HELP[label].text} />
               <dt className="font-mono text-[10px] uppercase tracking-wider text-[#94a3b8]">{label}</dt>
               <dd className="mt-1 font-mono text-sm font-semibold text-[#f1f5f9]">
                 {kind === 'money' ? formatMetric(value, 'money', 'USD') : formatValuationValue(value, kind)}
@@ -463,6 +549,9 @@ function ValuationPanel({ model, quote, quoteState, history, historyState }) {
           )}
         </div>
       )}
+      </>
+      )}
+      </div>
     </section>
   );
 }

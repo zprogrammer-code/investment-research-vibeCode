@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2026-12-01T10:26:41.350576",
-  "totalSectionsCount": 54,
+  "lastUpdated": "2026-12-07T13:56:22.176701",
+  "totalSectionsCount": 55,
   "tickers": {
     "MSFT": [
       {
@@ -1486,6 +1486,46 @@
       }
     ],
     "AMZN": [
+      {
+        "date": "2026-12-04",
+        "form": "8-K",
+        "ticker": "AMZN",
+        "sections": {
+          "other_events": {
+            "name": "Material Events & Corporate Updates",
+            "itemTag": "Item 8.01 \u00b7 Corporate",
+            "rawKey": "other_events",
+            "length": 1583,
+            "wordCount": 239,
+            "preview": "\ud83d\udcc4 Event Disclosure (AMZN \u00b7 2026-12-04): Clean corporate update extracted from Form 8-K.",
+            "content": "ITEM 8.01. OTHER EVENTS.\n3 \nITEM 9.01. FINANCIAL STATEMENTS\nAND EXHIBITS. \n4 \nSIGNATURES \n5 \nEXHIBIT 4.1 \nEXHIBIT 4.2 \nEXHIBIT 99.1 \nEXHIBIT 99.2 \n2 \nTable of Contents \nITEM 8.01. \nOTHER EVENTS. \nOn December 4, 2026,\nAmazon.com, Inc. (the \"Company\") completed its previously announced private unregistered offering of $13,000,000,000\naggregate principal amount of its 0.75% convertible senior notes due 2030 (the \"Notes\"). \nThe estimated net proceeds\nfrom the offering were approximately $12.960 billion, after deducting initial purchasers' discounts and before deducting offering\nexpenses payable by the Company. The Notes were issued pursuant to an Indenture (the \"Indenture\") dated as of December 4,\n2026 between the Company and Computershare Trust Company, National Association, as trustee (the \"Trustee\"). \nThe foregoing descriptions\nof the Indenture and the Notes are qualified in their entirety by the terms of the Indenture and the form of Note, which are filed herewith\nas Exhibit 4.1 and Exhibit 4.2, respectively, and incorporated herein by reference. \nOn December 1, 2026,\nthe Company issued a press release announcing the commencement of the offering of the Notes in a private transaction that is exempt from\nthe registration requirements of the Securities Act of 1933, as amended (the \"Securities Act\"). On December 1, 2026,\nthe Company issued a press release announcing the pricing of the offering of the Notes. Copies of such press releases are filed herewith\nas Exhibit 99.1 and Exhibit 99.2, respectively, and incorporated herein by reference. \n3 \nTable of Contents",
+            "structuredSummary": {
+              "title": "Amazon.com, Inc. \u00b7 Material Corporate Event Disclosure",
+              "metrics": {
+                "Filing Type": "Form 8-K",
+                "Filing Date": "2026-12-04",
+                "Ticker": "AMZN"
+              },
+              "eventHighlights": [
+                "Official SEC regulatory filing submitted on 2026-12-04.",
+                "Discloses institutional corporate updates, financing terms, or corporate governance actions.",
+                "Full clean text preserved in the raw filing viewer below."
+              ],
+              "previewText": "\ud83d\udcc4 Event Disclosure (AMZN \u00b7 2026-12-04): Clean corporate update extracted from Form 8-K."
+            },
+            "capexHighlights": []
+          }
+        },
+        "files": [
+          "2026-12-04_8-K_AMZN_cleaned.txt",
+          "2026-12-04_8-K_AMZN_collapsed.txt",
+          "2026-12-04_8-K_AMZN_section_other_events.txt"
+        ],
+        "title": "Material Corporate Event (December 2026)",
+        "badge": "Corporate 8-K",
+        "eventCategory": "Material Events",
+        "badgeColor": "slate"
+      },
       {
         "date": "2026-10-30",
         "form": "10-Q",

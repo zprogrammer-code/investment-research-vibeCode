@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-01T10:26:40.935377",
+  "lastUpdated": "2026-12-07T13:56:21.841643",
   "totalTracked": 8,
   "tickers": [
     {
@@ -154,12 +154,22 @@
       "cik": "0001018724",
       "sector": "Technology / Cloud & E-commerce",
       "category": "Cloud Hyperscaler / Mag 7",
-      "latestFilingDate": "2026-10-30",
-      "latestForm": "10-Q",
-      "latestTitle": "Quarterly Report (Q4 2026 Form 10-Q)",
+      "latestFilingDate": "2026-12-04",
+      "latestForm": "8-K",
+      "latestTitle": "Material Corporate Event (December 2026)",
       "hasProcessedFilings": true,
-      "filingsCount": 10,
+      "filingsCount": 11,
       "recentFilings": [
+        {
+          "date": "2026-12-04",
+          "form": "8-K",
+          "title": "Material Corporate Event (December 2026)",
+          "badge": "Corporate 8-K",
+          "availableSections": [
+            "other_events"
+          ],
+          "filesCount": 3
+        },
         {
           "date": "2026-10-30",
           "form": "10-Q",
@@ -203,16 +213,6 @@
             "risk_factors"
           ],
           "filesCount": 6
-        },
-        {
-          "date": "2026-07-30",
-          "form": "8-K",
-          "title": "Earnings & Financial Results",
-          "badge": "Earnings 8-K",
-          "availableSections": [
-            "earnings"
-          ],
-          "filesCount": 3
         }
       ],
       "metrics": {
